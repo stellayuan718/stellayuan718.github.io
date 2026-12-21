@@ -1,12 +1,14 @@
 # 天线研究图谱 · 固定入口与维护说明
 
+**[论文研究总纲](THESIS.md)** · [论文主线](https://stellayuan718.github.io/#thesis) · [帕累托专题](https://stellayuan718.github.io/#pareto) · [原有五篇对读](https://stellayuan718.github.io/#surveys)
+
 **[打开五篇综述导读](https://stellayuan718.github.io/#surveys)** · [图谱首页](https://stellayuan718.github.io/) · [全部文献](https://stellayuan718.github.io/#reviews) · [综述分期](https://stellayuan718.github.io/#periods) · [进展时间线](https://stellayuan718.github.io/#timeline) · [研究计划](https://stellayuan718.github.io/#plans)
 
 **[跨综述关联](https://stellayuan718.github.io/#connections)** · [分类图](https://stellayuan718.github.io/#overview)
 
 ## 阅读与保存
 
-浏览器打开首页，点击 A–E 切换主读综述。每页包括全文入口、章节、代表论文、局限与拟验证实验。「跨综述关联」区分两处共同引用的原始成果与本项目建议建立的方法联系。早期五篇保留在导读页底部的补充阅读中。无需登录。
+首页按论文阶段展示。选择「综述导读」，点击 A–E 切换主读综述。每页包括全文入口、章节、代表论文、局限与拟验证实验。「跨综述关联」区分两处共同引用的原始成果与本项目建议建立的方法联系。早期五篇保留在导读页底部的补充阅读中。无需登录。
 
 | 方向 | 主读综述与出版页 | 重点章节 |
 |---|---|---|
@@ -16,9 +18,11 @@
 | [D · 电磁可解释性与知识发现](https://stellayuan718.github.io/#surveys-D) | [Inverse Design in Nanophotonics via Representation Learning](https://doi.org/10.1002/adom.202502062) | 作者稿 v2 §2–5，图 2–4 |
 | [E · 生成式电磁逆向设计](https://stellayuan718.github.io/#surveys-E) | [Recent advances in the inverse design of silicon photonic devices and related platforms using deep generative models](https://doi.org/10.7717/peerj-cs.2895) | AE、GAN、RL、实验验证与讨论 |
 
-旧版浏览器草稿可通过「项目 → 导出旧版本地记录」备份。新版本的网页编辑只保存到当前浏览器。换设备或载入新版前，先用「项目」菜单导出 JSON 备份。若仍看到旧内容，刷新网页后选择「项目 → 载入线上版本」，该操作会替换浏览器中的项目。可随时[下载公开数据](https://stellayuan718.github.io/antenna_atlas.json)。
+旧版本地草稿继续保留，可通过「项目」菜单分别导出。合并修改前请先备份，避免直接覆盖。新版本的网页编辑只保存到当前浏览器。换设备或载入新版前，先用「项目」菜单导出 JSON 备份。若仍看到旧内容，刷新网页后选择「项目 → 载入线上版本」，该操作会替换浏览器中的项目。可随时[下载公开数据](https://stellayuan718.github.io/antenna_atlas.json)。
 
 ## 维护与发布
+
+保留 A–E 的所有 ID。F1–F5 是专题分类，pf0–pf3 对应专题综述，phase1–phase5 通过 reviewIds 关联已有文献。新增研究同时更新 THESIS.md。初版见 [Git 标签 atlas-five-reviews-v1](https://github.com/stellayuan718/stellayuan718.github.io/tree/atlas-five-reviews-v1)。
 
 [站点源码](https://github.com/stellayuan718/stellayuan718.github.io) 使用 GitHub Pages，发布源为 atlas-source 分支根目录。只提交可公开的资料。日常阅读无需执行以下命令。
 

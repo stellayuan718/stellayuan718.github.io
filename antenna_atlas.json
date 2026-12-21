@@ -1,7 +1,7 @@
 {
   "version": 1,
   "title": "天线机理研究图谱",
-  "description": "从天线任务、场求解、模式识别、物理解释到结构生成。五篇主读综述沿同一个问题展开：改变一个像素，哪个谐振会移动，为什么？",
+  "description": "从电磁响应、机理识别到结构生成，检验新设计能否拓展已知性能前沿。可按论文阶段或综述分类查阅同一批证据。",
   "reviews": [
     {
       "id": "readA",
@@ -314,6 +314,118 @@
       "year": 2020,
       "url": "https://doi.org/10.1038/s41524-020-0276-y",
       "summary": "两篇综述共同引用。通过学习结构和响应的低维表示缓和逆向问题的多解歧义。"
+    },
+    {
+      "id": "pf0",
+      "title": "Recent advances in rapid multiobjective optimization of expensive simulation models in microwave and antenna engineering by Pareto front exploration",
+      "authors": "Koziel、Bekasiewicz",
+      "year": 2018,
+      "url": "https://doi.org/10.1002/mmce.21190",
+      "summary": "专题综述 · International Journal of RF and Microwave Computer-Aided Engineering｜微波与天线工程专题。2017 在线，2018 卷期。"
+    },
+    {
+      "id": "pf1",
+      "title": "A survey on handling computationally expensive multiobjective optimization problems with evolutionary algorithms",
+      "authors": "Chugh、Sindhya、Hakanen、Miettinen",
+      "year": 2019,
+      "url": "https://doi.org/10.1007/s00500-017-2965-0",
+      "summary": "专题综述 · Soft Computing｜高成本进化优化。2017 在线，2019 卷期。纳入 2008–2016 年间的 45 种算法。"
+    },
+    {
+      "id": "pf2",
+      "title": "A Survey on the Hypervolume Indicator in Evolutionary Multiobjective Optimization",
+      "authors": "Shang、Ishibuchi、He、Pang",
+      "year": 2021,
+      "url": "https://doi.org/10.1109/tevc.2020.3013290",
+      "summary": "专题综述 · IEEE Transactions on Evolutionary Computation｜IEEE TEVC 专题。2020 年在线，2021 年卷期。"
+    },
+    {
+      "id": "pf3",
+      "title": "A Review of Evolutionary Multimodal Multiobjective Optimization",
+      "authors": "Tanabe、Ishibuchi",
+      "year": 2020,
+      "url": "https://doi.org/10.1109/tevc.2019.2909744",
+      "summary": "专题综述 · IEEE Transactions on Evolutionary Computation｜IEEE TEVC 多模态多目标优化综述。这里的多模态指多个决策解族。"
+    },
+    {
+      "id": "pf4",
+      "title": "A fast and elitist multiobjective genetic algorithm: NSGA-II",
+      "authors": "Deb、Pratap、Agarwal、Meyarivan",
+      "year": 2002,
+      "url": "https://doi.org/10.1109/4235.996017",
+      "summary": "IEEE Transactions on Evolutionary Computation｜利用非支配分层、拥挤距离和精英保留维持权衡解集。"
+    },
+    {
+      "id": "pf5",
+      "title": "MOEA/D: A Multiobjective Evolutionary Algorithm Based on Decomposition",
+      "authors": "Qingfu Zhang、Hui Li",
+      "year": 2007,
+      "url": "https://doi.org/10.1109/tevc.2007.892759",
+      "summary": "IEEE Transactions on Evolutionary Computation｜将多目标任务分成邻域协作的标量子问题。"
+    },
+    {
+      "id": "pf13",
+      "title": "Rapid Multiobjective Antenna Design Using Point-By-Point Pareto Set Identification and Local Surrogate Models",
+      "authors": "Koziel、Bekasiewicz",
+      "year": 2016,
+      "url": "https://doi.org/10.1109/tap.2016.2550034",
+      "summary": "IEEE Transactions on Antennas and Propagation｜结合逐点帕累托集识别和局部代理探索折中解。"
+    },
+    {
+      "id": "pf6",
+      "title": "Domain segmentation for low‐cost surrogate‐assisted multi‐objective design optimisation of antennas",
+      "authors": "Koziel、Bekasiewicz",
+      "year": 2018,
+      "url": "https://doi.org/10.1049/iet-map.2017.0635",
+      "summary": "IET Microwaves, Antennas & Propagation｜先通过单目标解收缩范围，再将邻接子域分别建模。原文以两种天线展示，并报告实验验证。"
+    },
+    {
+      "id": "pf7",
+      "title": "Multi‐fidelity EM simulations and constrained surrogate modelling for low‐cost multi‐objective design optimisation of antennas",
+      "authors": "Koziel、Sigurðsson",
+      "year": 2018,
+      "url": "https://doi.org/10.1049/iet-map.2018.5184",
+      "summary": "IET Microwaves, Antennas & Propagation｜用极端设计和反映前沿曲率的附加设计限定建模范围，以三目标超宽带单极子为例。"
+    },
+    {
+      "id": "pf12",
+      "title": "How to Specify a Reference Point in Hypervolume Calculation for Fair Performance Comparison",
+      "authors": "Ishibuchi、Imada、Setoguchi、Nojima",
+      "year": 2018,
+      "url": "https://doi.org/10.1162/evco_a_00226",
+      "summary": "Evolutionary Computation｜研究参考点选取如何影响不同近似集的比较。"
+    },
+    {
+      "id": "pf8",
+      "title": "Tradeoff Between Antenna Efficiency and Q-Factor",
+      "authors": "Gustafsson、Capek、Schab",
+      "year": 2019,
+      "url": "https://doi.org/10.1109/tap.2019.2891448",
+      "summary": "IEEE Transactions on Antennas and Propagation｜在指定小天线问题中，以电流优化研究辐射效率与 Q 的权衡。"
+    },
+    {
+      "id": "pf14",
+      "title": "Parallel Bayesian Optimization of Multiple Noisy Objectives with Expected Hypervolume Improvement",
+      "authors": "S. Daulton、M. Balandat、E. Bakshy",
+      "year": 2021,
+      "url": "https://proceedings.neurips.cc/paper/2021/hash/11704817e347269b7254e744b5e22dac-Abstract.html",
+      "summary": "NeurIPS｜考虑当前前沿的不确定性，按期望超体积改进选择并行评估点。"
+    },
+    {
+      "id": "pf15",
+      "title": "Pareto Set Learning for Expensive Multi-Objective Optimization",
+      "authors": "X. Lin、Z. Yang、X. Zhang、Q. Zhang",
+      "year": 2022,
+      "url": "https://proceedings.neurips.cc/paper_files/paper/2022/hash/7a583691ccfcf8945ab714b677ccbf0b-Abstract.html",
+      "summary": "NeurIPS｜在昂贵多目标优化中学习从偏好到近似帕累托解的模型。"
+    },
+    {
+      "id": "pf9",
+      "title": "Performance-constrained multi-objective optimization of antennas for miniaturization design",
+      "authors": "Yang、Wang、Peng",
+      "year": 2024,
+      "url": "https://doi.org/10.1038/s41598-024-72710-7",
+      "summary": "Scientific Reports｜以多端口网络构建低成本物理模型，把尺寸与回波损耗纳入受约束天线设计。"
     }
   ],
   "categories": [
@@ -472,6 +584,42 @@
       "name": "机理引导的新结构生成",
       "description": "比较方向图、复近场和显式模式条件。生成拓扑不同的结构后，独立复算模式、效率与扰动响应。",
       "parentId": "E"
+    },
+    {
+      "id": "F",
+      "name": "帕累托前沿与性能边界",
+      "description": "在相同可行域内评估新增的性能权衡，再比较不同拓扑、不同机理及物理可达界。对应论文阶段四与五。",
+      "parentId": ""
+    },
+    {
+      "id": "F1",
+      "name": "天线前沿搜索",
+      "description": "用局部代理、多保真电磁模型和约束搜索减少全波求解。",
+      "parentId": "F"
+    },
+    {
+      "id": "F2",
+      "name": "高成本多目标优化",
+      "description": "比较种群算法、批量采集以及从偏好到结构的映射。",
+      "parentId": "F"
+    },
+    {
+      "id": "F3",
+      "name": "前沿质量评价",
+      "description": "固定归一化与参考点，核查超体积增益来自哪里。",
+      "parentId": "F"
+    },
+    {
+      "id": "F4",
+      "name": "等性能多解与机理多样性",
+      "description": "同时保留目标空间相似、结构空间或模式空间不同的方案。",
+      "parentId": "F"
+    },
+    {
+      "id": "F5",
+      "name": "电磁界限与约束",
+      "description": "区分设计族经验边界和给定材料、区域及电流约束下的理论界限。",
+      "parentId": "F"
     }
   ],
   "mappings": [
@@ -1158,6 +1306,132 @@
       "observation": "比较压缩前后的响应重建与可行结构覆盖",
       "finding": "简化逆映射，减少等效结构带来的歧义。",
       "note": "两处引用合并为一条进展。"
+    },
+    {
+      "reviewId": "pf0",
+      "categoryId": "F1",
+      "section": "综述摘要与参考文献表",
+      "mechanism": "利用已知解预测前沿延伸方向，再做受约束的局部优化。",
+      "observation": "全波昂贵，怎样沿着已有前沿继续找解？",
+      "finding": "沿前沿逐点推进，用不同保真度的电磁模型、响应修正与空间映射压低搜索成本。",
+      "note": "相邻点延拓可能漏掉分离的拓扑族。保留多个探索起点，对新区域独立复算。"
+    },
+    {
+      "reviewId": "pf1",
+      "categoryId": "F2",
+      "section": "综述摘要与参考文献表",
+      "mechanism": "区分近似评价、选择真实评估点及更新代理三个决策。",
+      "observation": "怎样把有限仿真预算用在最有信息的结构上？",
+      "finding": "先固定真实评估预算，再比较近似模型怎样参与进化搜索。算法数量不能说明某类方法更优。",
+      "note": "训练样本、失败算例和复算成本都要入账。2021 年以后的贝叶斯与生成方法在下方独立补查。"
+    },
+    {
+      "reviewId": "pf2",
+      "categoryId": "F3",
+      "section": "综述摘要与参考文献表",
+      "mechanism": "围绕 HV 计算、点分布、子集选择、指标驱动搜索和扩展方法展开。",
+      "observation": "一个更大的超体积能说明什么？",
+      "finding": "HV 衡量有限非支配集相对参考点支配的体积，既能评分，也可用于选择下一个候选。",
+      "note": "参考点和尺度影响排名。预先固定主参考点，再以不同参考点作敏感性分析；单次正增益不能证明算法稳定占优。"
+    },
+    {
+      "reviewId": "pf3",
+      "categoryId": "F4",
+      "section": "综述摘要与参考文献表",
+      "mechanism": "把接近的目标向量与相距较远的决策向量配对考察。",
+      "observation": "性能几乎相同的两个设计是否都值得保留？",
+      "finding": "保留决策空间的多个等效解族，为约束变更或二次选择留下余地。",
+      "note": "优化中的多解不等于多个电磁特征模。用像素距离筛选后，仍需检查电流子空间和扰动响应。"
+    },
+    {
+      "reviewId": "pf4",
+      "categoryId": "F2",
+      "section": "专题 2 书目 DOI 对应 NSGA-II；专题 3 书目 DOI 对应 NSGA-II；专题 4 书目 DOI 对应 NSGA-II",
+      "mechanism": "NSGA-II · 保留多样的非支配解",
+      "observation": "仅按单一加权目标排序",
+      "finding": "利用非支配分层、拥挤距离和精英保留维持权衡解集。",
+      "note": "可用二值编码作像素基线，所有方法共享相同的可行性处理。"
+    },
+    {
+      "reviewId": "pf5",
+      "categoryId": "F2",
+      "section": "专题 2 书目 DOI 对应 MOEA/D；专题 3 书目 DOI 对应 MOEA/D；专题 4 书目 DOI 对应 MOEA/D",
+      "mechanism": "MOEA/D · 按偏好分解目标",
+      "observation": "一次只优化一个折中目标",
+      "finding": "将多目标任务分成邻域协作的标量子问题。",
+      "note": "提供按偏好分配搜索预算的基线。偏好均匀未必使前沿点均匀。"
+    },
+    {
+      "reviewId": "pf13",
+      "categoryId": "F1",
+      "section": "专题 1 书目 DOI 对应 10.1109/TAP.2016.2550034",
+      "mechanism": "逐点追踪天线帕累托集",
+      "observation": "大范围拟合整个设计域",
+      "finding": "结合逐点帕累托集识别和局部代理探索折中解。",
+      "note": "适合从已有设计附近精调，另设全局提案寻找分离分支。"
+    },
+    {
+      "reviewId": "pf6",
+      "categoryId": "F1",
+      "section": "独立补查，见原文摘要",
+      "mechanism": "天线设计域分段",
+      "observation": "在整个设计域拟合一个大代理",
+      "finding": "先通过单目标解收缩范围，再将邻接子域分别建模。原文以两种天线展示，并报告实验验证。",
+      "note": "缩小建模范围的收益需与漏解风险一起评价。"
+    },
+    {
+      "reviewId": "pf7",
+      "categoryId": "F1",
+      "section": "独立补查，见原文摘要",
+      "mechanism": "多保真天线搜索",
+      "observation": "所有候选均做精细网格求解",
+      "finding": "用极端设计和反映前沿曲率的附加设计限定建模范围，以三目标超宽带单极子为例。",
+      "note": "粗网格主要用于筛选。最终非支配关系应基于一致的精细网格。"
+    },
+    {
+      "reviewId": "pf12",
+      "categoryId": "F3",
+      "section": "专题 3 书目 DOI 对应 10.1162/evco_a_00226",
+      "mechanism": "检验 HV 参考点的公平性",
+      "observation": "直接采用随意设定的参考点",
+      "finding": "研究参考点选取如何影响不同近似集的比较。",
+      "note": "参考点策略有适用条件，不能把线性前沿上的结论直接套到非凸天线前沿。"
+    },
+    {
+      "reviewId": "pf8",
+      "categoryId": "F5",
+      "section": "独立补查，见原文摘要",
+      "mechanism": "电流可达界 · 效率与 Q",
+      "observation": "对有限几何参数直接搜索",
+      "finding": "在指定小天线问题中，以电流优化研究辐射效率与 Q 的权衡。",
+      "note": "给出物理层的参照。Q 与多谐振天线的 −10 dB 匹配带宽不能直接互换。"
+    },
+    {
+      "reviewId": "pf14",
+      "categoryId": "F2",
+      "section": "独立补查，见原文摘要",
+      "mechanism": "qNEHVI · 批量选择候选",
+      "observation": "基于观测值直接认定当前前沿",
+      "finding": "考虑当前前沿的不确定性，按期望超体积改进选择并行评估点。",
+      "note": "适合含噪或数值不稳定的评估。离散高维几何还要设计可行的候选集。"
+    },
+    {
+      "reviewId": "pf15",
+      "categoryId": "F2",
+      "section": "独立补查，见原文摘要",
+      "mechanism": "从偏好学习帕累托集",
+      "observation": "为每个偏好单独重跑优化",
+      "finding": "在昂贵多目标优化中学习从偏好到近似帕累托解的模型。",
+      "note": "可与条件生成结合。同一偏好下的多拓扑覆盖及断裂前沿仍要单独测量。"
+    },
+    {
+      "reviewId": "pf9",
+      "categoryId": "F1",
+      "section": "独立补查，见原文摘要",
+      "mechanism": "小型化与匹配的工程折中",
+      "observation": "只压缩体积或只改善匹配",
+      "finding": "以多端口网络构建低成本物理模型，把尺寸与回波损耗纳入受约束天线设计。",
+      "note": "可作为工程复核案例。固定外框时删减金属面积不等于缩小安装尺寸。"
     }
   ],
   "milestones": [
@@ -1657,6 +1931,177 @@
       "url": "https://doi.org/10.1038/s41524-020-0276-y",
       "baseline": "原始设计空间中多个几何对应相似响应",
       "magnitude": "D 从形状流形讨论复用，E 从反演歧义讨论降维。简化映射不保证原始几何唯一。"
+    },
+    {
+      "id": "pm4",
+      "title": "NSGA-II · 保留多样的非支配解",
+      "date": "2002",
+      "description": "利用非支配分层、拥挤距离和精英保留维持权衡解集。",
+      "baseline": "仅按单一加权目标排序",
+      "magnitude": "可用二值编码作像素基线，所有方法共享相同的可行性处理。",
+      "categoryIds": [
+        "F2"
+      ],
+      "reviewIds": [
+        "pf4",
+        "pf1",
+        "pf2",
+        "pf3"
+      ],
+      "sourceLocator": "专题 2 书目 DOI 对应 NSGA-II；专题 3 书目 DOI 对应 NSGA-II；专题 4 书目 DOI 对应 NSGA-II",
+      "url": "https://doi.org/10.1109/4235.996017"
+    },
+    {
+      "id": "pm5",
+      "title": "MOEA/D · 按偏好分解目标",
+      "date": "2007",
+      "description": "将多目标任务分成邻域协作的标量子问题。",
+      "baseline": "一次只优化一个折中目标",
+      "magnitude": "提供按偏好分配搜索预算的基线。偏好均匀未必使前沿点均匀。",
+      "categoryIds": [
+        "F2"
+      ],
+      "reviewIds": [
+        "pf5",
+        "pf1",
+        "pf2",
+        "pf3"
+      ],
+      "sourceLocator": "专题 2 书目 DOI 对应 MOEA/D；专题 3 书目 DOI 对应 MOEA/D；专题 4 书目 DOI 对应 MOEA/D",
+      "url": "https://doi.org/10.1109/tevc.2007.892759"
+    },
+    {
+      "id": "pm13",
+      "title": "逐点追踪天线帕累托集",
+      "date": "2016",
+      "description": "结合逐点帕累托集识别和局部代理探索折中解。",
+      "baseline": "大范围拟合整个设计域",
+      "magnitude": "适合从已有设计附近精调，另设全局提案寻找分离分支。",
+      "categoryIds": [
+        "F1"
+      ],
+      "reviewIds": [
+        "pf13",
+        "pf0"
+      ],
+      "sourceLocator": "专题 1 书目 DOI 对应 10.1109/TAP.2016.2550034",
+      "url": "https://doi.org/10.1109/tap.2016.2550034"
+    },
+    {
+      "id": "pm6",
+      "title": "天线设计域分段",
+      "date": "2018",
+      "description": "先通过单目标解收缩范围，再将邻接子域分别建模。原文以两种天线展示，并报告实验验证。",
+      "baseline": "在整个设计域拟合一个大代理",
+      "magnitude": "缩小建模范围的收益需与漏解风险一起评价。",
+      "categoryIds": [
+        "F1"
+      ],
+      "reviewIds": [
+        "pf6"
+      ],
+      "sourceLocator": "独立补查，见原文摘要",
+      "url": "https://doi.org/10.1049/iet-map.2017.0635"
+    },
+    {
+      "id": "pm7",
+      "title": "多保真天线搜索",
+      "date": "2018",
+      "description": "用极端设计和反映前沿曲率的附加设计限定建模范围，以三目标超宽带单极子为例。",
+      "baseline": "所有候选均做精细网格求解",
+      "magnitude": "粗网格主要用于筛选。最终非支配关系应基于一致的精细网格。",
+      "categoryIds": [
+        "F1"
+      ],
+      "reviewIds": [
+        "pf7"
+      ],
+      "sourceLocator": "独立补查，见原文摘要",
+      "url": "https://doi.org/10.1049/iet-map.2018.5184"
+    },
+    {
+      "id": "pm12",
+      "title": "检验 HV 参考点的公平性",
+      "date": "2018",
+      "description": "研究参考点选取如何影响不同近似集的比较。",
+      "baseline": "直接采用随意设定的参考点",
+      "magnitude": "参考点策略有适用条件，不能把线性前沿上的结论直接套到非凸天线前沿。",
+      "categoryIds": [
+        "F3"
+      ],
+      "reviewIds": [
+        "pf12",
+        "pf2"
+      ],
+      "sourceLocator": "专题 3 书目 DOI 对应 10.1162/evco_a_00226",
+      "url": "https://doi.org/10.1162/evco_a_00226"
+    },
+    {
+      "id": "pm8",
+      "title": "电流可达界 · 效率与 Q",
+      "date": "2019",
+      "description": "在指定小天线问题中，以电流优化研究辐射效率与 Q 的权衡。",
+      "baseline": "对有限几何参数直接搜索",
+      "magnitude": "给出物理层的参照。Q 与多谐振天线的 −10 dB 匹配带宽不能直接互换。",
+      "categoryIds": [
+        "F5"
+      ],
+      "reviewIds": [
+        "pf8"
+      ],
+      "sourceLocator": "独立补查，见原文摘要",
+      "url": "https://doi.org/10.1109/tap.2019.2891448"
+    },
+    {
+      "id": "pm14",
+      "title": "qNEHVI · 批量选择候选",
+      "date": "2021",
+      "description": "考虑当前前沿的不确定性，按期望超体积改进选择并行评估点。",
+      "baseline": "基于观测值直接认定当前前沿",
+      "magnitude": "适合含噪或数值不稳定的评估。离散高维几何还要设计可行的候选集。",
+      "categoryIds": [
+        "F2",
+        "F3"
+      ],
+      "reviewIds": [
+        "pf14"
+      ],
+      "sourceLocator": "独立补查，见原文摘要",
+      "url": "https://proceedings.neurips.cc/paper/2021/hash/11704817e347269b7254e744b5e22dac-Abstract.html"
+    },
+    {
+      "id": "pm15",
+      "title": "从偏好学习帕累托集",
+      "date": "2022",
+      "description": "在昂贵多目标优化中学习从偏好到近似帕累托解的模型。",
+      "baseline": "为每个偏好单独重跑优化",
+      "magnitude": "可与条件生成结合。同一偏好下的多拓扑覆盖及断裂前沿仍要单独测量。",
+      "categoryIds": [
+        "F2",
+        "F4"
+      ],
+      "reviewIds": [
+        "pf15"
+      ],
+      "sourceLocator": "独立补查，见原文摘要",
+      "url": "https://proceedings.neurips.cc/paper_files/paper/2022/hash/7a583691ccfcf8945ab714b677ccbf0b-Abstract.html"
+    },
+    {
+      "id": "pm9",
+      "title": "小型化与匹配的工程折中",
+      "date": "2024",
+      "description": "以多端口网络构建低成本物理模型，把尺寸与回波损耗纳入受约束天线设计。",
+      "baseline": "只压缩体积或只改善匹配",
+      "magnitude": "可作为工程复核案例。固定外框时删减金属面积不等于缩小安装尺寸。",
+      "categoryIds": [
+        "F1",
+        "F5"
+      ],
+      "reviewIds": [
+        "pf9"
+      ],
+      "sourceLocator": "独立补查，见原文摘要",
+      "url": "https://doi.org/10.1038/s41598-024-72710-7"
     }
   ],
   "plans": [
@@ -1868,6 +2313,107 @@
       "reviewIds": [
         "readE",
         "readA"
+      ]
+    },
+    {
+      "id": "phase1",
+      "title": "电磁响应的物理增强学习",
+      "date": "",
+      "status": "planned",
+      "description": "在未见拓扑上，复电流监督能否改善辐射预测？固定材料、馈电参考面与网格规则。按母结构划分数据，比较几何回归、复电流辅助监督和打乱电流标签三组。",
+      "deliverable": "导出数据规范、跨拓扑误差和仿真成本。若相位参考不一致，先修正数据。",
+      "categoryIds": [
+        "A",
+        "B"
+      ],
+      "reviewIds": [
+        "readA",
+        "readB",
+        "r4",
+        "pde"
+      ]
+    },
+    {
+      "id": "phase2",
+      "title": "电磁机理的智能解析与发现",
+      "date": "",
+      "status": "planned",
+      "description": "改变的是结构本征模式，还是馈电激励权重？固定辐射体换探针，固定探针改槽长。隐藏编辑后的结果，提前预测主模、频移方向和电流路径，用复算检验。",
+      "deliverable": "可复验的模式图谱。只有跨结构干预仍成立且能解释新现象的关系才进入发现候选。",
+      "categoryIds": [
+        "C",
+        "D"
+      ],
+      "reviewIds": [
+        "readC",
+        "readD",
+        "pc1",
+        "pc3",
+        "r5"
+      ]
+    },
+    {
+      "id": "phase3",
+      "title": "机理引导的生成式设计",
+      "date": "",
+      "status": "idea",
+      "description": "改变几何后能否保留指定模式与扰动响应？对同一目标和候选数，比较频谱、复场与显式模态条件生成，独立复算并进行拓扑去重。",
+      "deliverable": "匹配达标率、机理保持率和等性能异构解库。若只增加多样性，单独报告。",
+      "categoryIds": [
+        "D",
+        "E",
+        "F4"
+      ],
+      "reviewIds": [
+        "readE",
+        "readD",
+        "jung26",
+        "r3",
+        "pf15"
+      ]
+    },
+    {
+      "id": "phase4",
+      "title": "多目标性能边界探索与拓展",
+      "date": "",
+      "status": "idea",
+      "description": "固定可行域和预算，能否找到已知前沿以外的新权衡？锁定基线档案，比较 NSGA-II、MOEA/D、代理辅助搜索及机理条件生成。只将统一全波复核的可行解用于评价。",
+      "deliverable": "逐点复核清单、独立 HV、联合增益、预算曲线和重复试验区间。",
+      "categoryIds": [
+        "F1",
+        "F2",
+        "F3",
+        "F5"
+      ],
+      "reviewIds": [
+        "pf0",
+        "pf1",
+        "pf2",
+        "pf4",
+        "pf5",
+        "pf14",
+        "pf9"
+      ]
+    },
+    {
+      "id": "phase5",
+      "title": "极端性能结构的物理机理反演",
+      "date": "",
+      "status": "idea",
+      "description": "前沿拐点是否对应模态切换或新的耦合关系？选择两端、拐点及等性能异构对。交换几何局部、改变间距与馈点，排查归一化、采样密度、模式换序和网格误差。",
+      "deliverable": "形成可证伪的机制假设。在留出的新拓扑上验证后，把结果反馈到第二阶段和生成条件。",
+      "categoryIds": [
+        "F4",
+        "F5",
+        "C",
+        "D"
+      ],
+      "reviewIds": [
+        "pf3",
+        "pf8",
+        "readC",
+        "readD",
+        "r1"
       ]
     }
   ]
