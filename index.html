@@ -281,6 +281,34 @@ dialog::backdrop { background: #162a23a6; }
   .plan-date { margin-top: .12rem; }
   .editor-item { flex-wrap: wrap; }
 }
+
+.guide{line-height:1.75}
+.guide h3{font-size:1.17rem;margin:1.45rem 0 .55rem}
+.guide h4{font-size:1.03rem}
+.guide p{margin:.38rem 0}
+.guide small,.guide-tabs span{color:#52665e;display:block;font-size:.86rem;overflow-wrap:anywhere}
+.guide-tabs,.guide-grid{display:grid;gap:.75rem;grid-template-columns:repeat(5,minmax(0,1fr));margin:1rem 0}
+.guide-tabs a,.guide-grid section{border:1px solid var(--border);border-radius:10px;padding:.95rem;overflow-wrap:anywhere}
+.guide-tabs a{display:flex;flex-direction:column;text-decoration:none;gap:.38rem}
+.guide-tabs span{margin-top:auto}
+.guide-tabs a:hover{border-color:var(--green)}
+.guide-tabs a[aria-current]{background:var(--green-dark);color:white}
+.guide-tabs a[aria-current] :is(small,span){color:#c9eae1}
+.guide-intro h3{font-size:1.35rem}
+.guide .inline-actions{margin-top:.75rem;justify-content:start}
+.guide .guide-answer{background:#edf5ef;border-left:4px solid var(--green);padding:1rem 1.2rem;margin:1.35rem 0}
+.guide-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+.guide-grid section{padding:1.15rem}
+.guide-grid summary,.guide-more summary{font-weight:600;color:var(--green)}
+.guide-work,.guide-more{border-top:1px solid var(--border);padding:1.1rem 0;margin-top:.5rem}
+.guide-work{display:grid;grid-template-columns:4rem minmax(0,1fr)}
+.guide-work strong{color:var(--green)}
+.guide-work .source-link{white-space:normal;display:inline;overflow-wrap:anywhere}
+.guide-key{background:var(--green-soft);padding:.15rem .55rem;border-radius:5px;text-decoration:none;display:inline-block}
+.guide .compare section{background:#f6f6f1}
+.guide .compare section+section{background:#edf4f9}
+@media(max-width:1080px){.guide-tabs{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:680px){.guide-grid,.guide-work{grid-template-columns:minmax(0,1fr)}.guide-tabs{grid-template-columns:repeat(2,minmax(0,1fr))}.guide-tabs a{padding:.6rem}.guide-tabs a:last-child{grid-column:1/-1}.guide-tabs span{display:none}}
 </style>
   
   
@@ -295,6 +323,7 @@ dialog::backdrop { background: #162a23a6; }
       <nav id="navigation" class="navigation" aria-label="项目视图">
         <a href="#overview" data-view="overview"><span aria-hidden="true">◫</span>分类与进展</a>
         <a href="#surveys" data-view="surveys"><span aria-hidden="true">▥</span>综述导读</a>
+        <a href="#connections" data-view="connections"><span aria-hidden="true">◎</span>跨综述关联</a>
         <a href="#reviews" data-view="reviews"><span aria-hidden="true">▤</span>文献与分类</a>
         <a href="#periods" data-view="periods"><span aria-hidden="true">◧</span>综述分期</a>
         <a href="#timeline" data-view="timeline"><span aria-hidden="true">◷</span>进展时间线</a>
@@ -341,16 +370,56 @@ dialog::backdrop { background: #162a23a6; }
   <noscript><p class="noscript">启用 JavaScript 后即可使用研究图谱。</p></noscript>
 <script>window.ResearchAtlasDemo={
   "version": 1,
-  "title": "AI 辅助天线机理分析与生成 · 五篇综述导读",
-  "description": "先读文献页前五篇综述，再按分支对照十篇原始研究。三年分期采用原始研究公开年份，空白表示未收录。两篇 IEEE 综述同属一个专题。光子学仅供方法迁移。未核实统一检索截止日。",
+  "title": "天线机理研究图谱",
+  "description": "从天线任务、场求解、模式识别、物理解释到结构生成。五篇主读综述沿同一个问题展开：改变一个像素，哪个谐振会移动，为什么？",
   "reviews": [
+    {
+      "id": "readA",
+      "title": "A review on machine learning and deep learning for various antenna design applications",
+      "authors": "M. M. Khan、S. Hossain、P. Mozumdar、S. Akter、R. H. Ashique",
+      "year": 2022,
+      "url": "https://doi.org/10.1016/j.heliyon.2022.e09317",
+      "summary": "主读综述 · Heliyon｜应用型综述，未报告统一检索截止日。按毫米波、人体通信、太赫兹、卫星、无人机、织物与 GPS 七类场景组织。"
+    },
+    {
+      "id": "readB",
+      "title": "Advancements in Physics-Informed Neural Networks for Solving Maxwell’s Equations: A Systematic Literature Review",
+      "authors": "L. Schmeing、F. Pioch",
+      "year": 2026,
+      "url": "https://doi.org/10.3390/electronics15112424",
+      "summary": "主读综述 · Electronics｜系统综述，Scopus、WoS、IEEE Xplore，2020 至 2025-11-21。500 条记录去重至 292，纳入 139 篇。覆盖 PINN，未穷尽所有神经算子。"
+    },
+    {
+      "id": "readC",
+      "title": "A Review of Antenna Analysis Using Characteristic Modes",
+      "authors": "B. B. Qas Elias、P. J. Soh、A. A. Al-Hadi、P. Akkaraekthalin、G. A. E. Vandenbosch",
+      "year": 2021,
+      "url": "https://doi.org/10.1109/ACCESS.2021.3095422",
+      "summary": "主读综述 · IEEE Access｜天线专题综述，全文 98833–98862 页。§IV.A–H 覆盖方向图、馈电、匹配、MIMO、空间应用、超表面、平台与模式跟踪。未注明统一检索截止日。"
+    },
+    {
+      "id": "readD",
+      "title": "Inverse Design in Nanophotonics via Representation Learning",
+      "authors": "R. Marzban、A. Adibi、R. Pestourie",
+      "year": 2025,
+      "url": "https://doi.org/10.1002/adom.202502062",
+      "summary": "主读综述 · Advanced Optical Materials｜按 2025 年在线首发。章节与引文号按作者稿 v2（2025-10-14）。聚焦纳米光子学中的可解释表征，用于知识发现方向。未报告统一检索截止日，也未系统覆盖天线 XAI。"
+    },
+    {
+      "id": "readE",
+      "title": "Recent advances in the inverse design of silicon photonic devices and related platforms using deep generative models",
+      "authors": "S. J. Baek、M. Lee",
+      "year": 2025,
+      "url": "https://doi.org/10.7717/peerj-cs.2895",
+      "summary": "主读综述 · PeerJ Computer Science｜WoS 初检 216 条，作者限定 2019–2024 年。硅光及相关器件的逆向设计，排除仅讨论优化步骤的研究。"
+    },
     {
       "id": "s1",
       "title": "Characteristic Modes – Progress, Overview, and Emerging Topics",
       "authors": "Lau, Čapek & Hassan",
       "year": 2022,
       "url": "https://doi.org/10.1109/MAP.2022.3145719",
-      "summary": "综述 1 · IEEE Antennas and Propagation Magazine｜模式的物理意义与馈电选择。加入馈电可能改变原有模式。跨频跟踪有助于设计多频激励。"
+      "summary": "补充阅读 · 综述 1 · IEEE Antennas and Propagation Magazine｜模式的物理意义与馈电选择。加入馈电可能改变原有模式。跨频跟踪有助于设计多频激励。"
     },
     {
       "id": "s2",
@@ -358,7 +427,7 @@ dialog::backdrop { background: #162a23a6; }
       "authors": "Čapek & Schab",
       "year": 2022,
       "url": "https://doi.org/10.1109/MAP.2021.3127527",
-      "summary": "综述 2 · IEEE Antennas and Propagation Magazine｜模态计算、收敛与跨频跟踪。数值精度和模态叠加收敛决定可用模式范围。"
+      "summary": "补充阅读 · 综述 2 · IEEE Antennas and Propagation Magazine｜模态计算、收敛与跨频跟踪。数值精度和模态叠加收敛决定可用模式范围。"
     },
     {
       "id": "s3",
@@ -366,7 +435,7 @@ dialog::backdrop { background: #162a23a6; }
       "authors": "Sheriff, Abdul Rahim, Chattha & Geok",
       "year": 2023,
       "url": "https://doi.org/10.3390/s23020747",
-      "summary": "综述 3 · Sensors｜共用辐射体、多端口与隔离机制。同一辐射体可以支持多端口，评价需结合端口与系统指标。"
+      "summary": "补充阅读 · 综述 3 · Sensors｜共用辐射体、多端口与隔离机制。同一辐射体可以支持多端口，评价需结合端口与系统指标。"
     },
     {
       "id": "s4",
@@ -374,7 +443,7 @@ dialog::backdrop { background: #162a23a6; }
       "authors": "Gajbhiye, Singh & Sharma",
       "year": 2025,
       "url": "https://doi.org/10.1007/s44291-025-00084-9",
-      "summary": "综述 4 · Discover Electronics｜天线预测、优化与测量的任务分类。深度网络用于天线设计及性能建模，任务覆盖不同输入和目标。"
+      "summary": "补充阅读 · 综述 4 · Discover Electronics｜天线预测、优化与测量的任务分类。深度网络用于天线设计及性能建模，任务覆盖不同输入和目标。"
     },
     {
       "id": "s5",
@@ -382,7 +451,143 @@ dialog::backdrop { background: #162a23a6; }
       "authors": "Wiecha, Arbouet, Girard & Muskens",
       "year": 2021,
       "url": "https://doi.org/10.1364/PRJ.415960",
-      "summary": "综述 5 · Photonics Research｜跨领域方法参照 · 从隐变量提取知识与逆向设计。综述展示了用低维表示探查响应复杂性和隐含物理概念的案例。"
+      "summary": "补充阅读 · 综述 5 · Photonics Research｜跨领域方法参照 · 从隐变量提取知识与逆向设计。综述展示了用低维表示探查响应复杂性和隐含物理概念的案例。"
+    },
+    {
+      "id": "pa1",
+      "title": "Surrogate-based infill optimization applied to electromagnetic problems",
+      "authors": "I. Couckuyt 等",
+      "year": 2010,
+      "url": "https://doi.org/10.1002/mmce.20455",
+      "summary": "根据代理对搜索空间的评估迭代增加样本。 可把新增仿真分配给有希望或不确定的区域。"
+    },
+    {
+      "id": "pa2",
+      "title": "Support Vector Regression to Accelerate Design and Crosspolar Optimization of Shaped-Beam Reflectarray Antennas for Space Applications",
+      "authors": "D. R. Prado 等",
+      "year": 2019,
+      "url": "https://doi.org/10.1109/TAP.2018.2889029",
+      "summary": "用 SVR 支持赋形反射阵的交叉极化优化。 代理具有明确的单元级对象。综述列 2018，时间线按正式卷期 2019。"
+    },
+    {
+      "id": "pa3",
+      "title": "Machine Learning-Based Hybrid Random-Fuzzy Modeling Framework for Antenna Design",
+      "authors": "D. Kan 等",
+      "year": 2020,
+      "url": "https://doi.org/10.23919/EuCAP48036.2020.9135513",
+      "summary": "用混合随机与模糊模型描述天线设计不确定性。 为判断结构效应是否超过误差范围提供方法参照。"
+    },
+    {
+      "id": "pb1",
+      "title": "A Domain-Adaptive Physics-Informed Neural Network for Inverse Problems of Maxwell’s Equations in Heterogeneous Media",
+      "authors": "S. Piao 等",
+      "year": 2024,
+      "url": "https://doi.org/10.1109/LAWP.2024.3413851",
+      "summary": "采用分域自适应的物理信息网络处理 Maxwell 逆问题。 显式关注界面，2023 年已有预印本 arXiv:2308.06436。"
+    },
+    {
+      "id": "pb2",
+      "title": "Inverse Design Method for Horn Antennas Based on Knowledge-Embedded Physics-Informed Neural Networks",
+      "authors": "J. P. Liu 等",
+      "year": 2024,
+      "url": "https://doi.org/10.1109/LAWP.2024.3365690",
+      "summary": "把领域知识嵌入网络，针对不同口径场要求反求 H 面喇叭轮廓。 提供场约束设计实例，尚需单独验证像素化拓扑。"
+    },
+    {
+      "id": "pb3",
+      "title": "Hybrid Physics-Data-Driven Neural Network for Accurate Modeling of Scattering Problems",
+      "authors": "X. Zheng 等",
+      "year": 2025,
+      "url": "https://doi.org/10.1109/TAP.2025.3573475",
+      "summary": "在散射预测中联合使用物理与数据损失。 可直接设置去掉物理项的对照，尚不能推断受激电流的模式身份。"
+    },
+    {
+      "id": "pc1",
+      "title": "Characteristic Mode Analysis of Excitation Feed Probes in Microstrip Patch Antennas",
+      "authors": "M. M. Elsewe、D. Chatterjee",
+      "year": 2016,
+      "url": "https://doi.org/10.1109/APS.2016.7695725",
+      "summary": "对比不同探针对 U 槽天线的模式激励。 改变探针会改变参与辐射的模式组合。定性结论按综述图 25 转述。"
+    },
+    {
+      "id": "pc2",
+      "title": "Compact Multimode Multielement Antenna for Indoor UWB Massive MIMO",
+      "authors": "D. Manteuffel、R. Martens",
+      "year": 2016,
+      "url": "https://doi.org/10.1109/TAP.2016.2537388",
+      "summary": "将阵元结构模态与馈电网络分开设计。 以不同模式构造低相关端口。按综述图 46 转述。"
+    },
+    {
+      "id": "pc3",
+      "title": "Low-Profile Wideband Metasurface Antennas Using Characteristic Mode Analysis",
+      "authors": "F. H. Lin、Z. N. Chen",
+      "year": 2017,
+      "url": "https://doi.org/10.1109/TAP.2017.2671036",
+      "summary": "跟踪引入不对称结构后的模式变化。 把结构变化与两条模态轨迹联系起来。按综述图 59–61 转述。"
+    },
+    {
+      "id": "pc4",
+      "title": "Advanced Eigenvalue Tracking of Characteristic Modes",
+      "authors": "E. Safin、D. Manteuffel",
+      "year": 2016,
+      "url": "https://doi.org/10.1109/TAP.2016.2556698",
+      "summary": "研究跨频点的特征值配对。 提供跟踪基线，不能由此假定跨结构也保持同一模式编号。"
+    },
+    {
+      "id": "pd1",
+      "title": "Deep Learning Reveals Underlying Physics of Light–Matter Interactions in Nanophotonic Devices",
+      "authors": "Y. Kiarashinejad 等",
+      "year": 2019,
+      "url": "https://doi.org/10.1002/adts.201900088",
+      "summary": "借助降维分析输入自由度与响应之间的关系。 提供解释候选，但不能据此确定天线模态阶数。"
+    },
+    {
+      "id": "pd2",
+      "title": "Knowledge Discovery in Nanophotonics Using Geometric Deep Learning",
+      "authors": "Y. Kiarashinejad 等",
+      "year": 2020,
+      "url": "https://doi.org/10.1002/aisy.201900132",
+      "summary": "用自编码器压缩响应，再用凸包或单类 SVM 估计可达区域。 把可行性筛选移到生成之前。2019 年已有预印本 arXiv:1909.07330。"
+    },
+    {
+      "id": "pd3",
+      "title": "Manifold Learning for Knowledge Discovery and Intelligent Inverse Design of Photonic Nanostructures: Breaking the Geometric Complexity",
+      "authors": "M. Zandehshahvar 等",
+      "year": 2022,
+      "url": "https://doi.org/10.1021/acsphotonics.1c01888",
+      "summary": "对照不同设计复杂度覆盖的响应范围。 可先考察简单结构是否已足够。2021 年预印本 arXiv:2102.04454。"
+    },
+    {
+      "id": "pde",
+      "title": "High Speed Simulation and Freeform Optimization of Nanophotonic Devices with Physics-Augmented Deep Learning",
+      "authors": "M. Chen 等",
+      "year": 2022,
+      "url": "https://doi.org/10.1021/acsphotonics.2c00876",
+      "summary": "借助物理增强卷积模型预测电磁场并用于自由形状优化。 D 讨论它在优化环中的位置，E 讨论场预测和独立仿真。两处指向同一成果。"
+    },
+    {
+      "id": "pe1",
+      "title": "Inverse Design of Unidirectional Transmission Nanostructures Based on Unsupervised Machine Learning",
+      "authors": "Y. Li 等",
+      "year": 2022,
+      "url": "https://doi.org/10.1002/adom.202200127",
+      "summary": "通过压缩表示探索单向透射结构。 降低搜索维数，仍要核验解码后结构是否可制造。按综述 AE 小节转述。"
+    },
+    {
+      "id": "pe2",
+      "title": "Inverse Design of Nanophotonic Devices Using Generative Adversarial Networks",
+      "authors": "W. Kim 等",
+      "year": 2022,
+      "url": "https://doi.org/10.1016/j.engappai.2022.105259",
+      "summary": "围绕目标波长透射要求生成二维结构。 生成多样性、收敛和制造可行性需要分别检查。"
+    },
+    {
+      "id": "pe3",
+      "title": "Deep Reinforcement Learning with a Critic-Value-Based Branch Tree for the Inverse Design of Two-Dimensional Optical Devices",
+      "authors": "H. S. Hwang、M. Lee、J. Seok",
+      "year": 2022,
+      "url": "https://doi.org/10.1016/j.asoc.2022.109386",
+      "summary": "IDEA 结合强化学习与树状分支探索多个二维光学设计。 提供多解对照，不能直接外推到微波贴片。"
     },
     {
       "id": "r1",
@@ -463,41 +668,534 @@ dialog::backdrop { background: #162a23a6; }
       "year": 2026,
       "authors": "Leonardo Mörlein、Dirk Manteuffel",
       "summary": "把特征模用于耦合感知代理优化。在考虑互耦的同时以模式信息组织优化变量。没有直接验证单贴片的拓扑生成。"
+    },
+    {
+      "id": "jung26",
+      "title": "Generative Antenna Design With Accuracy, Diversity, and Explainability via Dynamic Pseudo-Labeling",
+      "year": 2026,
+      "authors": "H. Jung、V. C. do Nascimento、H. Liu、X. Wang、C.-K. Koh、D. Jiao",
+      "url": "https://doi.org/10.1109/JMMCT.2026.3690046",
+      "summary": "独立补查的天线原始研究。EAAD 将性能回归、生成设计和 SHAP 解释结合，不能仅凭参数重要性认定物理模式。"
+    },
+    {
+      "id": "dr20",
+      "title": "Deep learning approach based on dimensionality reduction for designing electromagnetic nanostructures",
+      "authors": "Y. Kiarashinejad、S. Abdollahramezani、A. Adibi",
+      "year": 2020,
+      "url": "https://doi.org/10.1038/s41524-020-0276-y",
+      "summary": "两篇综述共同引用。通过学习结构和响应的低维表示缓和逆向问题的多解歧义。"
     }
   ],
   "categories": [
     {
+      "id": "A",
+      "name": "AI 天线设计",
+      "description": "模型究竟在设计导体，还是在选择波束？ 先确定模型输入与可修改的物理量。对电磁机理最有用的是结构参数到单元响应的代理，以及误差随结构和环境的传播。",
+      "parentId": ""
+    },
+    {
+      "id": "B",
+      "name": "AI 计算电磁学",
+      "description": "怎样确认预测的电流满足电磁约束？ 把物理区域、维度、介质、网络和监督方式作为独立选择，分别检验内部方程、边界条件和实际观测量。",
+      "parentId": ""
+    },
+    {
+      "id": "C",
+      "name": "特征模与谐振机理",
+      "description": "为什么同一结构换一个馈点，匹配曲线就变了？ 结构允许的模态、馈电能激起的模态、最终端口匹配是三件事。先分解特征电流，再求激励权重，最后检查有馈电和基板的完整模型。",
+      "parentId": ""
+    },
+    {
+      "id": "D",
+      "name": "电磁可解释性与知识发现",
+      "description": "隐变量什么时候才值得称为物理模式？ 把输出侧的场代理、输入侧的结构流形和全局搜索拆开。低维坐标可揭示响应范围或设计自由度，物理命名还需跨样本、跨频率和干预证据。",
+      "parentId": ""
+    },
+    {
+      "id": "E",
+      "name": "生成式电磁逆向设计",
+      "description": "给定同一目标，能否得到多种真正可用的几何解？ 将预测器、低维生成器、对抗生成和顺序决策分开比较。生成候选后仍需回到独立场求解或实物验证。",
+      "parentId": ""
+    },
+    {
+      "id": "A1",
+      "name": "环境与波束决策",
+      "parentId": "A",
+      "description": "用信道、位置或场景训练波束选择与码本。"
+    },
+    {
+      "id": "A2",
+      "name": "单元代理与优化",
+      "parentId": "A",
+      "description": "以支持向量回归逼近单元响应，在代价高的区域增加全波样本。"
+    },
+    {
+      "id": "A3",
+      "name": "不确定性与可部署性",
+      "parentId": "A",
+      "description": "区分随机波动与知识不足，用概率和可能性描述不同来源的不确定性。"
+    },
+    {
+      "id": "B1",
+      "name": "方程与材料界面",
+      "parentId": "B",
+      "description": "区分静态、准静态和时变电磁场，再区分介质分区与边界表达。"
+    },
+    {
+      "id": "B2",
+      "name": "网络与求解维度",
+      "parentId": "B",
+      "description": "区分坐标到场值的前馈网络与网格到网格的卷积预测。"
+    },
+    {
+      "id": "B3",
+      "name": "监督方式与复现",
+      "parentId": "B",
+      "description": "将方程、初边值条件与有标签观测写成可单独消融的损失项。"
+    },
+    {
+      "id": "C1",
+      "name": "结构本征模与受激电流",
+      "parentId": "C",
+      "description": "将受激电流分解成特征电流的加权和。模态显著性描述潜在贡献，实际幅相还取决于馈电。"
+    },
+    {
+      "id": "C2",
+      "name": "馈电与多端口激励",
+      "parentId": "C",
+      "description": "比较垂直、L 形和 T 形探针对 U 槽贴片的模态激励系数。"
+    },
+    {
+      "id": "C3",
+      "name": "开槽、平台与模态分裂",
+      "parentId": "C",
+      "description": "在超表面引入不对称扰动，观察原先接近的正交模式如何分开。大型平台还要考虑整体导体响应。"
+    },
+    {
+      "id": "C4",
+      "name": "跨频跟踪",
+      "parentId": "C",
+      "description": "用相邻或参考频点的电流相关性追踪换序的模式。"
+    },
+    {
+      "id": "D1",
+      "name": "输出侧表征",
+      "parentId": "D",
+      "description": "可微代理负责求场或部分求解步骤，利用方程残差或求解器结构约束结果。"
+    },
+    {
+      "id": "D2",
+      "name": "输入流形与知识发现",
+      "parentId": "D",
+      "description": "将结构或响应压缩至低维空间，比较不同几何复杂度对应的可达区域。"
+    },
+    {
+      "id": "D3",
+      "name": "全局搜索与物理检验",
+      "parentId": "D",
+      "description": "把潜空间与贝叶斯优化、遗传搜索或强化学习结合。"
+    },
+    {
+      "id": "E1",
+      "name": "回归、串联网络与场代理",
+      "parentId": "E",
+      "description": "回归网络预测参数，串联网络以正向响应约束反演；CNN 利用空间结构。"
+    },
+    {
+      "id": "E2",
+      "name": "AE、VAE 与条件采样",
+      "parentId": "E",
+      "description": "AE 压缩设计，VAE 引入潜变量分布，条件模型进一步编码目标。"
+    },
+    {
+      "id": "E3",
+      "name": "GAN 与多候选搜索",
+      "parentId": "E",
+      "description": "比较对抗式生成与用价值函数探索多个设计分支。"
+    },
+    {
       "id": "c1",
       "name": "宽频复电流表征",
       "description": "保留受激表面电流的幅相、馈电参考和网格面积。比较跨频重建与远场重建，检查模型是否利用了电流的空间对应关系。",
-      "parentId": ""
+      "parentId": "B"
     },
     {
       "id": "c2",
       "name": "工作模式与谐振",
       "description": "沿频率跟踪模式，用远场和电流重叠交叉核对。区分匹配谷、输入电抗过零和特征值过零。",
-      "parentId": ""
+      "parentId": "C"
     },
     {
       "id": "c3",
       "name": "结构干预与电流路径",
       "description": "编辑枝节、缝隙和导体桥，测量同一模式的频移与电流重排，检验强电流区域是否决定谐振。",
-      "parentId": ""
+      "parentId": "D"
     },
     {
       "id": "c4",
       "name": "耦合与模态综合",
       "description": "从多端口阻抗和散射矩阵研究阵列互耦。向单贴片迁移时，用间距扫描和局部场验证区域之间的相互作用。",
-      "parentId": ""
+      "parentId": "C"
     },
     {
       "id": "c5",
       "name": "机理引导的新结构生成",
       "description": "比较方向图、复近场和显式模式条件。生成拓扑不同的结构后，独立复算模式、效率与扰动响应。",
-      "parentId": ""
+      "parentId": "E"
     }
   ],
   "mappings": [
+    {
+      "reviewId": "readA",
+      "categoryId": "A",
+      "section": "全文",
+      "mechanism": "先确定模型输入与可修改的物理量。对电磁机理最有用的是结构参数到单元响应的代理，以及误差随结构和环境的传播。",
+      "observation": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9061263/",
+      "finding": "§3 指出算法与数据不匹配、测试场景单一和硬件限制。系统级波束成功率无法衡量导体谐振解释。",
+      "note": "固定馈点、材料和仿真预算。比较几何到频谱、几何到复电流再到频谱两条路线，按母拓扑留出，另测频移符号。"
+    },
+    {
+      "reviewId": "readA",
+      "categoryId": "A1",
+      "section": "§2 毫米波，文献 [18,20]；§3",
+      "mechanism": "用信道、位置或场景训练波束选择与码本。",
+      "observation": "比较波束索引、吞吐率与新环境表现。",
+      "finding": "能适应场景的码本利用传播环境与硬件限制。",
+      "note": "先问输出是否改变辐射体。仅改权值的工作归为系统控制。"
+    },
+    {
+      "reviewId": "readA",
+      "categoryId": "A2",
+      "section": "§2 卫星反射阵 [46]、织物章节 [92]",
+      "mechanism": "以支持向量回归逼近单元响应，在代价高的区域增加全波样本。",
+      "observation": "看交叉极化、响应误差与全波调用次数。",
+      "finding": "模型能承担优化中的重复计算。搜索器与物理求解器可以分别评价。",
+      "note": "局部周期性近似迁移到有限像素片时，边缘与互耦要单独复算。"
+    },
+    {
+      "reviewId": "readA",
+      "categoryId": "A3",
+      "section": "§2 织物天线，图 13–15、[78]；§3–4",
+      "mechanism": "区分随机波动与知识不足，用概率和可能性描述不同来源的不确定性。",
+      "observation": "比较参数分布改变后的性能范围。",
+      "finding": "混合方法将优化与不确定性传播结合，给出标称点之外的信息。",
+      "note": "将网格误差、几何公差、模型误差分开，避免误判微小频移。"
+    },
+    {
+      "reviewId": "pa1",
+      "categoryId": "A2",
+      "section": "A · §2 织物章节 [92]",
+      "mechanism": "让代理选择下一次电磁评估",
+      "observation": "在预设样本上一次性拟合",
+      "finding": "根据代理对搜索空间的评估迭代增加样本。",
+      "note": "可把新增仿真分配给有希望或不确定的区域。"
+    },
+    {
+      "reviewId": "pa2",
+      "categoryId": "A2",
+      "section": "A · §2 卫星天线 [46]",
+      "mechanism": "学习反射阵单元响应",
+      "observation": "在优化循环内反复求解单元",
+      "finding": "用 SVR 支持赋形反射阵的交叉极化优化。",
+      "note": "代理具有明确的单元级对象。综述列 2018，时间线按正式卷期 2019。"
+    },
+    {
+      "reviewId": "pa3",
+      "categoryId": "A3",
+      "section": "A · §2 图 13–15 [78]",
+      "mechanism": "区分随机性与知识不足",
+      "observation": "只计算一组标称参数",
+      "finding": "用混合随机与模糊模型描述天线设计不确定性。",
+      "note": "为判断结构效应是否超过误差范围提供方法参照。"
+    },
+    {
+      "reviewId": "readB",
+      "categoryId": "B",
+      "section": "全文",
+      "mechanism": "把物理区域、维度、介质、网络和监督方式作为独立选择，分别检验内部方程、边界条件和实际观测量。",
+      "observation": "https://www.mdpi.com/2079-9292/15/11/2424",
+      "finding": "§5.2–5.3 指出三维样例少、准静态领域覆盖不均，报告口径不统一。该综述的计数说明覆盖面，不能用来给模型精度排名。",
+      "note": "同一几何上比较数据监督、物理约束与混合训练。留出完整频带和结构族，分开报告复场误差、导体边界误差、功率平衡与耗时。"
+    },
+    {
+      "reviewId": "readB",
+      "categoryId": "B1",
+      "section": "§2、表 4、§4.3 和 §4.6",
+      "mechanism": "区分静态、准静态和时变电磁场，再区分介质分区与边界表达。",
+      "observation": "记录切向场在界面处的连续或跃变条件。",
+      "finding": "139 篇中有 91 篇涉及电动力学。以边界条件表示材料的研究未必被归入非均匀介质。",
+      "note": "不能从材料分类推算真实天线数量。"
+    },
+    {
+      "reviewId": "readB",
+      "categoryId": "B2",
+      "section": "§4.4–4.5，图 8–9",
+      "mechanism": "区分坐标到场值的前馈网络与网格到网格的卷积预测。",
+      "observation": "按空间维度和架构出现次数统计，同文可多计。",
+      "finding": "二维问题出现 108 次，三维 16 次。常用前馈网络并不意味着它对三维最优。",
+      "note": "像素几何位于平面，近场和馈电仍可为三维。"
+    },
+    {
+      "reviewId": "readB",
+      "categoryId": "B3",
+      "section": "§4.7–4.8，图 11；§5 表 5、附录",
+      "mechanism": "将方程、初边值条件与有标签观测写成可单独消融的损失项。",
+      "observation": "按损失来源统计，核对采样和边界设置。",
+      "finding": "纯物理训练出现 98 次，物理加数据 46 次。两者允许重叠。",
+      "note": "统一比较训练成本、推理成本和参考解精度。"
+    },
+    {
+      "reviewId": "pb1",
+      "categoryId": "B1",
+      "section": "B · 附录研究表 [65]",
+      "mechanism": "处理非均匀介质逆问题",
+      "observation": "介质分区带来界面约束",
+      "finding": "采用分域自适应的物理信息网络处理 Maxwell 逆问题。",
+      "note": "显式关注界面，2023 年已有预印本 arXiv:2308.06436。"
+    },
+    {
+      "reviewId": "pb2",
+      "categoryId": "B2",
+      "section": "B · 附录研究表 [75]",
+      "mechanism": "由目标口径场反推喇叭轮廓",
+      "observation": "给定结构计算场",
+      "finding": "把领域知识嵌入网络，针对不同口径场要求反求 H 面喇叭轮廓。",
+      "note": "提供场约束设计实例，尚需单独验证像素化拓扑。"
+    },
+    {
+      "reviewId": "pb3",
+      "categoryId": "B3",
+      "section": "B · 附录研究表 [155]",
+      "mechanism": "散射建模结合方程与数据",
+      "observation": "有限样本下的纯数据回归",
+      "finding": "在散射预测中联合使用物理与数据损失。",
+      "note": "可直接设置去掉物理项的对照，尚不能推断受激电流的模式身份。"
+    },
+    {
+      "reviewId": "readC",
+      "categoryId": "C",
+      "section": "全文",
+      "mechanism": "结构允许的模态、馈电能激起的模态、最终端口匹配是三件事。先分解特征电流，再求激励权重，最后检查有馈电和基板的完整模型。",
+      "observation": "https://lirias.kuleuven.be/retrieve/c9fdc2f3-c0e3-488f-ac77-fd513636cc63",
+      "finding": "§V 点出多层介质下的尺寸优化、高阶模抑制及复杂探针与模式的耦合量化。跨拓扑配对属于本项目进一步提出的问题。",
+      "note": "先固定贴片换探针，再固定探针改槽长。分开记录特征值过零、馈电加权、输入电抗过零和反射谷，近简并时按子空间比较。"
+    },
+    {
+      "reviewId": "readC",
+      "categoryId": "C1",
+      "section": "§II–III，式 2、表 2；§IV.A、C",
+      "mechanism": "将受激电流分解成特征电流的加权和。模态显著性描述潜在贡献，实际幅相还取决于馈电。",
+      "observation": "比较电流节点、模态角和复远场。",
+      "finding": "相近的反射曲线可以对应不同电流组合。导体特征模理论见 Harrington 与 Mautz，1971，文献 [2]，DOI 10.1109/TAP.1971.1139999。",
+      "note": "单看模态显著性峰值无法指定实际主模。"
+    },
+    {
+      "reviewId": "readC",
+      "categoryId": "C2",
+      "section": "§IV.B 图 25、§IV.D 图 46",
+      "mechanism": "比较垂直、L 形和 T 形探针对 U 槽贴片的模态激励系数。",
+      "observation": "同一研究中对照各馈电下哪些模式有较大激励。",
+      "finding": "图 25 的垂直探针以模式 3 为主，T 形探针涉及模式 3、4、6。多端口可进一步选择不同模式组合。",
+      "note": "这是文献 [28] 的具体编号，不能直接转作其他几何的标签。"
+    },
+    {
+      "reviewId": "readC",
+      "categoryId": "C3",
+      "section": "§IV.E–G，图 59–61、80",
+      "mechanism": "在超表面引入不对称扰动，观察原先接近的正交模式如何分开。大型平台还要考虑整体导体响应。",
+      "observation": "比较开槽前后的显著性曲线及模态电流。",
+      "finding": "图 61 展示了局部扰动与模态分离之间的联系，提供了结构干预的正对照。",
+      "note": "勿把所有双谷都解释为模态分裂。"
+    },
+    {
+      "reviewId": "readC",
+      "categoryId": "C4",
+      "section": "§IV.H，式 6、图 81、[47–49]",
+      "mechanism": "用相邻或参考频点的电流相关性追踪换序的模式。",
+      "observation": "比较跟踪前后特征角的连续性，并核对场型。",
+      "finding": "图 81 所述案例用 0.7 相关阈值筛选。阈值是案例设定。",
+      "note": "模式交叉处检查远场和子空间重叠，避免强行一一配对。"
+    },
+    {
+      "reviewId": "pc1",
+      "categoryId": "C2",
+      "section": "C · §IV.B 图 25 [28]",
+      "mechanism": "由探针形状解释激励变化",
+      "observation": "只观察有馈天线的输入曲线",
+      "finding": "对比不同探针对 U 槽天线的模式激励。",
+      "note": "改变探针会改变参与辐射的模式组合。定性结论按综述图 25 转述。"
+    },
+    {
+      "reviewId": "pc2",
+      "categoryId": "C2",
+      "section": "C · §IV.D 图 46 [36]",
+      "mechanism": "一个物理单元激励多个模式",
+      "observation": "按阵元个数规划可用端口",
+      "finding": "将阵元结构模态与馈电网络分开设计。",
+      "note": "以不同模式构造低相关端口。按综述图 46 转述。"
+    },
+    {
+      "reviewId": "pc3",
+      "categoryId": "C3",
+      "section": "C · §IV.F 图 59–61 [41]",
+      "mechanism": "用局部扰动调节正交模",
+      "observation": "观察未开槽超表面的模态",
+      "finding": "跟踪引入不对称结构后的模式变化。",
+      "note": "把结构变化与两条模态轨迹联系起来。按综述图 59–61 转述。"
+    },
+    {
+      "reviewId": "pc4",
+      "categoryId": "C4",
+      "section": "C · §IV.H [48]",
+      "mechanism": "处理扫频中的模式换序",
+      "observation": "每个频点独立排序",
+      "finding": "研究跨频点的特征值配对。",
+      "note": "提供跟踪基线，不能由此假定跨结构也保持同一模式编号。"
+    },
+    {
+      "reviewId": "readD",
+      "categoryId": "D",
+      "section": "全文",
+      "mechanism": "把输出侧的场代理、输入侧的结构流形和全局搜索拆开。低维坐标可揭示响应范围或设计自由度，物理命名还需跨样本、跨频率和干预证据。",
+      "observation": "https://arxiv.org/pdf/2507.00546v2",
+      "finding": "§5 指出潜变量纠缠、不同尺度间迁移、可制造约束和评价口径仍有困难。图 3 的低维空间不保证各轴对应独立电磁机制。",
+      "note": "用不同随机种子重复训练，将隐空间对齐到特征模子空间。沿一个潜变量生成结构，再做盲测开槽。若只改变网络分数而全波模式不变，撤回物理命名。"
+    },
+    {
+      "reviewId": "readD",
+      "categoryId": "D1",
+      "section": "§2 图 2，文献 [64,76–78]",
+      "mechanism": "可微代理负责求场或部分求解步骤，利用方程残差或求解器结构约束结果。",
+      "observation": "比较场、梯度和独立求解结果。",
+      "finding": "图 2 将产生几何的模块与求场网络分开，便于定位误差来源。",
+      "note": "场误差小不代表梯度方向正确，需有限差分检验。"
+    },
+    {
+      "reviewId": "readD",
+      "categoryId": "D2",
+      "section": "§1 [52–54]、§3 图 3 与 [92,94–96]、§5",
+      "mechanism": "将结构或响应压缩至低维空间，比较不同几何复杂度对应的可达区域。",
+      "observation": "改变瓶颈维数、比较重建误差和可行响应边界。",
+      "finding": "物理知识可以是所需设计自由度或可行性边界，不必先假定一个神经元对应一条电流路径。",
+      "note": "作者以 β-TCVAE 为例讨论解耦的潜力。潜变量间统计依赖减少，并不能证明一个坐标对应一个物理模式。"
+    },
+    {
+      "reviewId": "readD",
+      "categoryId": "D3",
+      "section": "§4 图 4、§5",
+      "mechanism": "把潜空间与贝叶斯优化、遗传搜索或强化学习结合。",
+      "observation": "同预算比较全波调用次数、最优解分布与制造约束。",
+      "finding": "混合搜索可分配局部精调和全局探索。文中还区分了样本经验范围与理论界限。",
+      "note": "需要区分表征带来的改进和增加采样带来的改进。"
+    },
+    {
+      "reviewId": "pd1",
+      "categoryId": "D2",
+      "section": "D · 作者稿 v2 §1 [53]",
+      "mechanism": "利用瓶颈探查电磁响应复杂性",
+      "observation": "只考察预测误差",
+      "finding": "借助降维分析输入自由度与响应之间的关系。",
+      "note": "提供解释候选，但不能据此确定天线模态阶数。"
+    },
+    {
+      "reviewId": "pd2",
+      "categoryId": "D2",
+      "section": "D · 作者稿 v2 §1 [52]",
+      "mechanism": "学习响应的经验可行域",
+      "observation": "逐个目标做逆向搜索",
+      "finding": "用自编码器压缩响应，再用凸包或单类 SVM 估计可达区域。",
+      "note": "把可行性筛选移到生成之前。2019 年已有预印本 arXiv:1909.07330。"
+    },
+    {
+      "reviewId": "pd3",
+      "categoryId": "D2",
+      "section": "D · 作者稿 v2 §3、§5 [54]",
+      "mechanism": "比较不同结构复杂度的响应子流形",
+      "observation": "固定结构复杂度进行反演",
+      "finding": "对照不同设计复杂度覆盖的响应范围。",
+      "note": "可先考察简单结构是否已足够。2021 年预印本 arXiv:2102.04454。"
+    },
+    {
+      "reviewId": "readE",
+      "categoryId": "E",
+      "section": "全文",
+      "mechanism": "将预测器、低维生成器、对抗生成和顺序决策分开比较。生成候选后仍需回到独立场求解或实物验证。",
+      "observation": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12192857/",
+      "finding": "Discussion 与 Conclusion 讨论数据稀缺、制造、GAN 多样性及实验验证。扩散模型在文中主要是展望，不能据此断言它优于 GAN。",
+      "note": "固定每个目标的候选数与全波预算，比较 S₁₁ 条件、场条件、模态条件。统计全波达标率、不同拓扑数量、非目标模式漂移及最小线宽。"
+    },
+    {
+      "reviewId": "readE",
+      "categoryId": "E1",
+      "section": "MLP、CNN 和 Experimental validation",
+      "mechanism": "回归网络预测参数，串联网络以正向响应约束反演；CNN 利用空间结构。",
+      "observation": "区分正向预测误差、逆向结构复算和实测。",
+      "finding": "对多解问题，结构逐像素误差无法充分评价设计质量。",
+      "note": "普通 MLP 或 CNN 本身不一定是生成模型。"
+    },
+    {
+      "reviewId": "readE",
+      "categoryId": "E2",
+      "section": "Auto-encoder 下的流形、变体和可解释性小节",
+      "mechanism": "AE 压缩设计，VAE 引入潜变量分布，条件模型进一步编码目标。",
+      "observation": "比较重建后的边界、可制造性和独立响应。",
+      "finding": "可在低维空间采样或优化。物理参数映射和解耦是额外任务。",
+      "note": "检查二值化后细桥断裂和狭缝消失。"
+    },
+    {
+      "reviewId": "readE",
+      "categoryId": "E3",
+      "section": "GAN、Reinforcement learning、Discussion",
+      "mechanism": "比较对抗式生成与用价值函数探索多个设计分支。",
+      "observation": "统计可用解的比例和相互差异，区分仿真与实验。",
+      "finding": "条件生成能针对目标提案，分支搜索也能产生多解；两者的训练和采样成本不同。",
+      "note": "筛选后只报最优一例会隐藏模式坍缩。"
+    },
+    {
+      "reviewId": "pde",
+      "categoryId": "D1",
+      "section": "D · 作者稿 v2 §2 图 2e–f [64]",
+      "mechanism": "WaveY-Net 连接场预测与结构优化",
+      "observation": "逐个候选执行完整电磁求解",
+      "finding": "借助物理增强卷积模型预测电磁场并用于自由形状优化。",
+      "note": "D 讨论它在优化环中的位置，E 讨论场预测和独立仿真。两处指向同一成果。"
+    },
+    {
+      "reviewId": "pde",
+      "categoryId": "E1",
+      "section": "E · CNN 与 Simulation-based validation，Chen 等 (2022)",
+      "mechanism": "WaveY-Net 连接场预测与结构优化",
+      "observation": "逐个候选执行完整电磁求解",
+      "finding": "借助物理增强卷积模型预测电磁场并用于自由形状优化。",
+      "note": "D 讨论它在优化环中的位置，E 讨论场预测和独立仿真。两处指向同一成果。"
+    },
+    {
+      "reviewId": "pe1",
+      "categoryId": "E2",
+      "section": "E · Auto-encoder，Li 等 (2022)",
+      "mechanism": "利用无监督表示缩小设计空间",
+      "observation": "直接改变全部几何参数",
+      "finding": "通过压缩表示探索单向透射结构。",
+      "note": "降低搜索维数，仍要核验解码后结构是否可制造。按综述 AE 小节转述。"
+    },
+    {
+      "reviewId": "pe2",
+      "categoryId": "E3",
+      "section": "E · GAN，Kim 等 (2022)",
+      "mechanism": "以条件对抗生成提出光学结构",
+      "observation": "单一确定性逆向映射",
+      "finding": "围绕目标波长透射要求生成二维结构。",
+      "note": "生成多样性、收敛和制造可行性需要分别检查。"
+    },
+    {
+      "reviewId": "pe3",
+      "categoryId": "E3",
+      "section": "E · RL，Hwang、Lee 与 Seok (2022)",
+      "mechanism": "用价值分支树保留多条搜索路径",
+      "observation": "单个策略输出一个候选",
+      "finding": "IDEA 结合强化学习与树状分支探索多个二维光学设计。",
+      "note": "提供多解对照，不能直接外推到微波贴片。"
+    },
     {
       "reviewId": "s1",
       "categoryId": "c2",
@@ -740,9 +1438,394 @@ dialog::backdrop { background: #162a23a6; }
       "observation": "在阵列综合中使用代理优化",
       "finding": "在考虑互耦的同时以模式信息组织优化变量。",
       "note": "没有直接验证单贴片的拓扑生成。"
+    },
+    {
+      "reviewId": "readA",
+      "categoryId": "A",
+      "section": "进展对读",
+      "mechanism": "跨论文归纳",
+      "observation": "按下列代表论文的具体任务比较，不将文献数量视作性能提升。",
+      "finding": "从选择下一次仿真点，发展到特定单元的代理优化，再把参数不确定性纳入判断。三者分别解决算哪里、怎么算和结论是否稳健。文章中的波束选择研究属于另一条系统任务线。",
+      "note": "本项目综合判断，非原文逐字结论。"
+    },
+    {
+      "reviewId": "readB",
+      "categoryId": "B",
+      "section": "进展对读",
+      "mechanism": "跨论文归纳",
+      "observation": "按下列代表论文的具体任务比较，不将文献数量视作性能提升。",
+      "finding": "由方程训练扩展到材料分域、目标场反演和物理与数据混合。变化主要是约束与观测的结合方式，综述未提供同一三维天线上的统一精度比较。",
+      "note": "本项目综合判断，非原文逐字结论。"
+    },
+    {
+      "reviewId": "readC",
+      "categoryId": "C",
+      "section": "进展对读",
+      "mechanism": "跨论文归纳",
+      "observation": "按下列代表论文的具体任务比较，不将文献数量视作性能提升。",
+      "finding": "先辨认结构允许哪些模式，再用馈电选择模式，最后用局部几何改变模式关系。跨频跟踪贯穿这三步。仅有一个反射谷时，这三种作用仍可能同时存在。",
+      "note": "本项目综合判断，非原文逐字结论。"
+    },
+    {
+      "reviewId": "readD",
+      "categoryId": "D",
+      "section": "进展对读",
+      "mechanism": "跨论文归纳",
+      "observation": "按下列代表论文的具体任务比较，不将文献数量视作性能提升。",
+      "finding": "从估计有效自由度，到划出经验可达范围，再比较不同复杂度几何的响应子集。解释的是结构族能实现什么。要指认某条电流路径，还需本征电流与扰动复算。",
+      "note": "本项目综合判断，非原文逐字结论。"
+    },
+    {
+      "reviewId": "readE",
+      "categoryId": "E",
+      "section": "进展对读",
+      "mechanism": "跨论文归纳",
+      "observation": "按下列代表论文的具体任务比较，不将文献数量视作性能提升。",
+      "finding": "先通过代理评价候选，再在压缩空间生成或用分支策略保留多解。不同路线在同一时期并行发展，不能按发表顺序认定 GAN、强化学习或扩散已经互相取代。",
+      "note": "本项目综合判断，非原文逐字结论。"
+    },
+    {
+      "reviewId": "jung26",
+      "categoryId": "D2",
+      "section": "独立补查 · 2026 年摘要",
+      "mechanism": "解释",
+      "observation": "SHAP 参数归因",
+      "finding": "在同一流程中连接生成器、回归器与解释器。",
+      "note": "与特征模跟踪和盲测频移比较。"
+    },
+    {
+      "reviewId": "jung26",
+      "categoryId": "E3",
+      "section": "独立补查 · 2026 年摘要",
+      "mechanism": "生成",
+      "observation": "SHAP 参数归因",
+      "finding": "在同一流程中连接生成器、回归器与解释器。",
+      "note": "与特征模跟踪和盲测频移比较。"
+    },
+    {
+      "reviewId": "jung26",
+      "categoryId": "A2",
+      "section": "独立补查 · 2026 年摘要",
+      "mechanism": "天线设计",
+      "observation": "SHAP 参数归因",
+      "finding": "在同一流程中连接生成器、回归器与解释器。",
+      "note": "与特征模跟踪和盲测频移比较。"
+    },
+    {
+      "reviewId": "dr20",
+      "categoryId": "D2",
+      "section": "D · 作者稿 v2 §3 [92]，与 [51] 同文",
+      "mechanism": "几何与响应降维",
+      "observation": "比较压缩前后的响应重建与可行结构覆盖",
+      "finding": "简化逆映射，减少等效结构带来的歧义。",
+      "note": "两处引用合并为一条进展。"
+    },
+    {
+      "reviewId": "dr20",
+      "categoryId": "E2",
+      "section": "E · AE 章 Manifold learning for valid designs，Kiarashinejad 等 (2020)",
+      "mechanism": "几何与响应降维",
+      "observation": "比较压缩前后的响应重建与可行结构覆盖",
+      "finding": "简化逆映射，减少等效结构带来的歧义。",
+      "note": "两处引用合并为一条进展。"
     }
   ],
   "milestones": [
+    {
+      "id": "eventpa1",
+      "title": "让代理选择下一次电磁评估",
+      "date": "2010",
+      "description": "根据代理对搜索空间的评估迭代增加样本。",
+      "categoryIds": [
+        "A2"
+      ],
+      "reviewIds": [
+        "pa1",
+        "readA"
+      ],
+      "sourceLocator": "A · §2 织物章节 [92]",
+      "baseline": "在预设样本上一次性拟合",
+      "magnitude": "可把新增仿真分配给有希望或不确定的区域。",
+      "url": "https://doi.org/10.1002/mmce.20455"
+    },
+    {
+      "id": "eventpa2",
+      "title": "学习反射阵单元响应",
+      "date": "2019",
+      "description": "用 SVR 支持赋形反射阵的交叉极化优化。",
+      "categoryIds": [
+        "A2"
+      ],
+      "reviewIds": [
+        "pa2",
+        "readA"
+      ],
+      "sourceLocator": "A · §2 卫星天线 [46]",
+      "baseline": "在优化循环内反复求解单元",
+      "magnitude": "代理具有明确的单元级对象。综述列 2018，时间线按正式卷期 2019。",
+      "url": "https://doi.org/10.1109/TAP.2018.2889029"
+    },
+    {
+      "id": "eventpa3",
+      "title": "区分随机性与知识不足",
+      "date": "2020",
+      "description": "用混合随机与模糊模型描述天线设计不确定性。",
+      "categoryIds": [
+        "A3"
+      ],
+      "reviewIds": [
+        "pa3",
+        "readA"
+      ],
+      "sourceLocator": "A · §2 图 13–15 [78]",
+      "baseline": "只计算一组标称参数",
+      "magnitude": "为判断结构效应是否超过误差范围提供方法参照。",
+      "url": "https://doi.org/10.23919/EuCAP48036.2020.9135513"
+    },
+    {
+      "id": "eventpb1",
+      "title": "处理非均匀介质逆问题",
+      "date": "2024",
+      "description": "采用分域自适应的物理信息网络处理 Maxwell 逆问题。",
+      "categoryIds": [
+        "B1"
+      ],
+      "reviewIds": [
+        "pb1",
+        "readB"
+      ],
+      "sourceLocator": "B · 附录研究表 [65]",
+      "baseline": "介质分区带来界面约束",
+      "magnitude": "显式关注界面，2023 年已有预印本 arXiv:2308.06436。",
+      "url": "https://doi.org/10.1109/LAWP.2024.3413851"
+    },
+    {
+      "id": "eventpb2",
+      "title": "由目标口径场反推喇叭轮廓",
+      "date": "2024",
+      "description": "把领域知识嵌入网络，针对不同口径场要求反求 H 面喇叭轮廓。",
+      "categoryIds": [
+        "B2",
+        "A2"
+      ],
+      "reviewIds": [
+        "pb2",
+        "readB"
+      ],
+      "sourceLocator": "B · 附录研究表 [75]",
+      "baseline": "给定结构计算场",
+      "magnitude": "提供场约束设计实例，尚需单独验证像素化拓扑。",
+      "url": "https://doi.org/10.1109/LAWP.2024.3365690"
+    },
+    {
+      "id": "eventpb3",
+      "title": "散射建模结合方程与数据",
+      "date": "2025",
+      "description": "在散射预测中联合使用物理与数据损失。",
+      "categoryIds": [
+        "B3"
+      ],
+      "reviewIds": [
+        "pb3",
+        "readB"
+      ],
+      "sourceLocator": "B · 附录研究表 [155]",
+      "baseline": "有限样本下的纯数据回归",
+      "magnitude": "可直接设置去掉物理项的对照，尚不能推断受激电流的模式身份。",
+      "url": "https://doi.org/10.1109/TAP.2025.3573475"
+    },
+    {
+      "id": "eventpc1",
+      "title": "由探针形状解释激励变化",
+      "date": "2016",
+      "description": "对比不同探针对 U 槽天线的模式激励。",
+      "categoryIds": [
+        "C2"
+      ],
+      "reviewIds": [
+        "pc1",
+        "readC"
+      ],
+      "sourceLocator": "C · §IV.B 图 25 [28]",
+      "baseline": "只观察有馈天线的输入曲线",
+      "magnitude": "改变探针会改变参与辐射的模式组合。定性结论按综述图 25 转述。",
+      "url": "https://doi.org/10.1109/APS.2016.7695725"
+    },
+    {
+      "id": "eventpc2",
+      "title": "一个物理单元激励多个模式",
+      "date": "2016",
+      "description": "将阵元结构模态与馈电网络分开设计。",
+      "categoryIds": [
+        "C2"
+      ],
+      "reviewIds": [
+        "pc2",
+        "readC"
+      ],
+      "sourceLocator": "C · §IV.D 图 46 [36]",
+      "baseline": "按阵元个数规划可用端口",
+      "magnitude": "以不同模式构造低相关端口。按综述图 46 转述。",
+      "url": "https://doi.org/10.1109/TAP.2016.2537388"
+    },
+    {
+      "id": "eventpc3",
+      "title": "用局部扰动调节正交模",
+      "date": "2017",
+      "description": "跟踪引入不对称结构后的模式变化。",
+      "categoryIds": [
+        "C3",
+        "D2"
+      ],
+      "reviewIds": [
+        "pc3",
+        "readC"
+      ],
+      "sourceLocator": "C · §IV.F 图 59–61 [41]",
+      "baseline": "观察未开槽超表面的模态",
+      "magnitude": "把结构变化与两条模态轨迹联系起来。按综述图 59–61 转述。",
+      "url": "https://doi.org/10.1109/TAP.2017.2671036"
+    },
+    {
+      "id": "eventpc4",
+      "title": "处理扫频中的模式换序",
+      "date": "2016",
+      "description": "研究跨频点的特征值配对。",
+      "categoryIds": [
+        "C4"
+      ],
+      "reviewIds": [
+        "pc4",
+        "readC"
+      ],
+      "sourceLocator": "C · §IV.H [48]",
+      "baseline": "每个频点独立排序",
+      "magnitude": "提供跟踪基线，不能由此假定跨结构也保持同一模式编号。",
+      "url": "https://doi.org/10.1109/TAP.2016.2556698"
+    },
+    {
+      "id": "eventpd1",
+      "title": "利用瓶颈探查电磁响应复杂性",
+      "date": "2019",
+      "description": "借助降维分析输入自由度与响应之间的关系。",
+      "categoryIds": [
+        "D2"
+      ],
+      "reviewIds": [
+        "pd1",
+        "readD"
+      ],
+      "sourceLocator": "D · 作者稿 v2 §1 [53]",
+      "baseline": "只考察预测误差",
+      "magnitude": "提供解释候选，但不能据此确定天线模态阶数。",
+      "url": "https://doi.org/10.1002/adts.201900088"
+    },
+    {
+      "id": "eventpd2",
+      "title": "学习响应的经验可行域",
+      "date": "2019",
+      "description": "用自编码器压缩响应，再用凸包或单类 SVM 估计可达区域。",
+      "categoryIds": [
+        "D2"
+      ],
+      "reviewIds": [
+        "pd2",
+        "readD"
+      ],
+      "sourceLocator": "D · 作者稿 v2 §1 [52]",
+      "baseline": "逐个目标做逆向搜索",
+      "magnitude": "把可行性筛选移到候选生成之前。2019 年线上发表，2020 年卷期。",
+      "url": "https://doi.org/10.1002/aisy.201900132"
+    },
+    {
+      "id": "eventpd3",
+      "title": "比较不同结构复杂度的响应子流形",
+      "date": "2022",
+      "description": "对照不同设计复杂度覆盖的响应范围。",
+      "categoryIds": [
+        "D2",
+        "E2"
+      ],
+      "reviewIds": [
+        "pd3",
+        "readD"
+      ],
+      "sourceLocator": "D · 作者稿 v2 §3、§5 [54]",
+      "baseline": "固定结构复杂度进行反演",
+      "magnitude": "可先考察简单结构是否已足够。2021 年预印本 arXiv:2102.04454。",
+      "url": "https://doi.org/10.1021/acsphotonics.1c01888"
+    },
+    {
+      "id": "eventpde",
+      "title": "WaveY-Net 连接场预测与结构优化",
+      "date": "2022",
+      "description": "借助物理增强卷积模型预测电磁场并用于自由形状优化。",
+      "categoryIds": [
+        "D1",
+        "E1",
+        "B3"
+      ],
+      "reviewIds": [
+        "pde",
+        "readD",
+        "readE"
+      ],
+      "sourceLocator": "D · 作者稿 v2 §2 图 2e–f [64] ｜ E · CNN 与 Simulation-based validation，Chen 等 (2022)",
+      "baseline": "逐个候选执行完整电磁求解",
+      "magnitude": "D 讨论它在优化环中的位置，E 讨论场预测和独立仿真。两处指向同一成果。",
+      "url": "https://doi.org/10.1021/acsphotonics.2c00876"
+    },
+    {
+      "id": "eventpe1",
+      "title": "利用无监督表示缩小设计空间",
+      "date": "2022",
+      "description": "通过压缩表示探索单向透射结构。",
+      "categoryIds": [
+        "E2"
+      ],
+      "reviewIds": [
+        "pe1",
+        "readE"
+      ],
+      "sourceLocator": "E · Auto-encoder，Li 等 (2022)",
+      "baseline": "直接改变全部几何参数",
+      "magnitude": "降低搜索维数，仍要核验解码后结构是否可制造。按综述 AE 小节转述。",
+      "url": "https://doi.org/10.1002/adom.202200127"
+    },
+    {
+      "id": "eventpe2",
+      "title": "以条件对抗生成提出光学结构",
+      "date": "2022",
+      "description": "围绕目标波长透射要求生成二维结构。",
+      "categoryIds": [
+        "E3"
+      ],
+      "reviewIds": [
+        "pe2",
+        "readE"
+      ],
+      "sourceLocator": "E · GAN，Kim 等 (2022)",
+      "baseline": "单一确定性逆向映射",
+      "magnitude": "生成多样性、收敛和制造可行性需要分别检查。",
+      "url": "https://doi.org/10.1016/j.engappai.2022.105259"
+    },
+    {
+      "id": "eventpe3",
+      "title": "用价值分支树保留多条搜索路径",
+      "date": "2022",
+      "description": "IDEA 结合强化学习与树状分支探索多个二维光学设计。",
+      "categoryIds": [
+        "E3"
+      ],
+      "reviewIds": [
+        "pe3",
+        "readE"
+      ],
+      "sourceLocator": "E · RL，Hwang、Lee 与 Seok (2022)",
+      "baseline": "单个策略输出一个候选",
+      "magnitude": "提供多解对照，不能直接外推到微波贴片。",
+      "url": "https://doi.org/10.1016/j.asoc.2022.109386"
+    },
     {
       "id": "m1",
       "title": "用基函数评估局部拓扑变化",
@@ -907,6 +1990,43 @@ dialog::backdrop { background: #162a23a6; }
       "baseline": "直接在阵列设计参数中搜索",
       "magnitude": "在考虑互耦的同时以模式信息组织优化变量。",
       "sourceLocator": "A Manifold-Based Framework for Coupling-Aware Surrogate Optimization of Antenna Arrays Using Characteristic Modes · Abstract"
+    },
+    {
+      "id": "eventjung",
+      "title": "生成天线后解释参数贡献",
+      "date": "2026",
+      "description": "Jung 等将动态伪标签用于天线生成设计，并用 SHAP 分析设计变量对模型预测的贡献。",
+      "categoryIds": [
+        "D2",
+        "A2",
+        "E3"
+      ],
+      "reviewIds": [
+        "jung26"
+      ],
+      "sourceLocator": "Jung 等，IEEE JMMCT (2026)，摘要。独立补查，非五篇综述所引。",
+      "url": "https://doi.org/10.1109/JMMCT.2026.3690046",
+      "baseline": "只报告生成结果的匹配性能",
+      "magnitude": "增加模型归因，具体模态作用仍需受控编辑和独立复算。"
+    },
+    {
+      "id": "eventdr20",
+      "title": "压缩几何与响应，降低反演歧义",
+      "date": "2020",
+      "description": "在简化后的设计空间中寻找对应给定响应的几何。",
+      "categoryIds": [
+        "D2",
+        "E2"
+      ],
+      "reviewIds": [
+        "dr20",
+        "readD",
+        "readE"
+      ],
+      "sourceLocator": "D · 作者稿 v2 §3 [92]，与 [51] 同文 ｜ E · AE 章 Manifold learning for valid designs，Kiarashinejad 等 (2020)",
+      "url": "https://doi.org/10.1038/s41524-020-0276-y",
+      "baseline": "原始设计空间中多个几何对应相似响应",
+      "magnitude": "D 从形状流形讨论复用，E 从反演歧义讨论降维。简化映射不保证原始几何唯一。"
     }
   ],
   "plans": [
@@ -922,7 +2042,9 @@ dialog::backdrop { background: #162a23a6; }
         "r4",
         "r6",
         "s1",
-        "s2"
+        "s2",
+        "readB",
+        "readC"
       ],
       "description": "检查现有七个结构的导出项。补齐馈电参考、复电流、网格和收敛信息，分开保存 PEC 模态与铜损耗受激解。",
       "status": "planned",
@@ -940,7 +2062,8 @@ dialog::backdrop { background: #162a23a6; }
         "r2",
         "r5",
         "s1",
-        "s2"
+        "s2",
+        "readC"
       ],
       "description": "隐藏开槽后的曲线，先预测哪个模式移动。用远场重叠核对配对，并分别标出匹配谷和特征值过零点。",
       "status": "planned",
@@ -959,7 +2082,10 @@ dialog::backdrop { background: #162a23a6; }
         "r7",
         "s1",
         "s3",
-        "s5"
+        "s5",
+        "readA",
+        "readC",
+        "readD"
       ],
       "description": "三副天线分别做原型、A、B、AB 和同面积对照。比较切断与延长后的频移方向，模式消失单列。",
       "status": "planned",
@@ -979,7 +2105,10 @@ dialog::backdrop { background: #162a23a6; }
         "r6",
         "s2",
         "s4",
-        "s5"
+        "s5",
+        "readB",
+        "readC",
+        "readD"
       ],
       "description": "扩大样本后按母结构分组留出。比较 SVD、矢量拟合和自监督重建，核查相位、模式稳定性及跨拓扑迁移。",
       "status": "idea",
@@ -999,7 +2128,9 @@ dialog::backdrop { background: #162a23a6; }
         "r10",
         "s1",
         "s2",
-        "s3"
+        "s3",
+        "readB",
+        "readC"
       ],
       "description": "扫寄生间距，用近场和联合编辑检验耦合解释。报告可替代模型，避免将非加性直接当作耦合系数。",
       "status": "idea",
@@ -1018,11 +2149,96 @@ dialog::backdrop { background: #162a23a6; }
         "r4",
         "r10",
         "s4",
-        "s5"
+        "s5",
+        "readA",
+        "readD",
+        "readE"
       ],
       "description": "比较等预算 S₁₁、场和模式条件生成。独立复算后再次编辑目标区域，检查一个模式移动时另一个是否稳定。",
       "status": "idea",
       "deliverable": "全波机理符合率、非目标漂移和拓扑多样性"
+    },
+    {
+      "id": "linkAB",
+      "title": "代理模型要预测什么",
+      "date": "",
+      "status": "idea",
+      "deliverable": "留出拓扑上的频移误差、场重建误差和总计算成本。",
+      "description": "A 的反射阵单元代理直接服务于设计，B 给出约束场解的手段。固定几何与预算，比较只回归频谱和同时预测复场的模型。",
+      "categoryIds": [
+        "A",
+        "B"
+      ],
+      "reviewIds": [
+        "readA",
+        "readB"
+      ]
+    },
+    {
+      "id": "linkBC",
+      "title": "电流重建能否支持模态判别",
+      "date": "",
+      "status": "idea",
+      "deliverable": "主模一致率、子空间夹角和远场残差。",
+      "description": "将 B 预测的复电流投影到 C 的参考基底，保留馈电和相位。若整体场误差低但主模错配，检查局部弱电流和近简并子空间。",
+      "categoryIds": [
+        "B",
+        "C"
+      ],
+      "reviewIds": [
+        "readB",
+        "readC"
+      ]
+    },
+    {
+      "id": "linkCD",
+      "title": "给隐变量命名之前做一次盲测",
+      "date": "",
+      "status": "idea",
+      "deliverable": "未见编辑的频移方向、模式重排和随机种子稳定性。",
+      "description": "复用 C 图 25 的探针对照及图 61 的局部扰动，分别改变激励与结构。D 的隐变量应能区分模态权重改变和本征频率移动。",
+      "categoryIds": [
+        "C",
+        "D"
+      ],
+      "reviewIds": [
+        "readC",
+        "readD"
+      ]
+    },
+    {
+      "id": "linkDE",
+      "title": "两篇共同引文分别解决设计空间与求场问题",
+      "date": "",
+      "status": "idea",
+      "deliverable": "同一原始成果只计一次。比较生成收益与代理偏差。",
+      "description": "Kiarashinejad 等（2020）学习结构与响应的低维表示。Chen 等（2022）的 WaveY-Net 负责求场。可以交换生成器，冻结场代理，再独立复算。",
+      "categoryIds": [
+        "D",
+        "E"
+      ],
+      "reviewIds": [
+        "readD",
+        "readE",
+        "pde",
+        "dr20"
+      ]
+    },
+    {
+      "id": "linkEA",
+      "title": "让新结构回到天线任务",
+      "date": "",
+      "status": "idea",
+      "deliverable": "报告匹配、效率、模式保持率与拓扑去重后的合格数。",
+      "description": "E 的多候选生成回到 A 的工程目标。用一致的边界、激励和制造约束复算，并重复干预以验证工作机理。",
+      "categoryIds": [
+        "E",
+        "A"
+      ],
+      "reviewIds": [
+        "readE",
+        "readA"
+      ]
     }
   ]
 };
@@ -1742,8 +2958,9 @@ dialog::backdrop { background: #162a23a6; }
   'use strict';
 
   const model = window.ResearchAtlasModel;
-  const storageKey = 'antenna-atlas/reviews-5/v1';
-  const views = ['overview', 'surveys', 'reviews', 'periods', 'timeline', 'plans'];
+  const previousKey = "antenna-atlas/reviews-5/v1";
+  const storageKey = 'antenna-atlas/comparative/v2';
+  const views = ['connections', 'overview', 'surveys', 'reviews', 'periods', 'timeline', 'plans'];
   const periodWidths = [3, 4, 5];
   const statuses = { idea: '构想', planned: '已计划', active: '进行中', done: '已完成' };
   const palette = ['#267e73', '#4a739a', '#a7723f', '#805b99', '#b15d6b', '#64824f'];
@@ -1768,6 +2985,22 @@ dialog::backdrop { background: #162a23a6; }
   let order = 'desc';
   let storageAvailable = true;
   let project = loadProject();
+  try {
+    const previous = localStorage.getItem(previousKey);
+    if (previous) {
+      const download = document.createElement('button');
+      download.type = 'button';
+      download.textContent = '导出旧版本地记录';
+      download.onclick = () => {
+        const a = document.createElement('a');
+        a.href = URL.createObjectURL(new Blob([previous], {type:'application/json'}));
+        a.download = 'atlas-before-comparison.json';
+        a.click();
+        setTimeout(()=> URL.revokeObjectURL(a.href), 2000);
+      };
+      projectMenu.querySelector('.menu-panel').append(download);
+    }
+  } catch { /* Storage may be disabled. */ }
 
   const editor = window.ResearchAtlasEditor.mount({
     dialog: document.querySelector('#project-editor'), getProject: () => project, saveProject, notify,
@@ -1820,6 +3053,7 @@ dialog::backdrop { background: #162a23a6; }
 
   function currentView() {
     const name = location.hash.slice(1);
+    if ((!name || /^surveys-[A-E]$/.test(name)) && project.reviews.some(r => r.id.startsWith('read'))) return 'surveys';
     return views.includes(name) ? name : 'overview';
   }
 
@@ -1878,41 +3112,71 @@ dialog::backdrop { background: #162a23a6; }
         <h1>${escape(project.title)}</h1>
         ${project.description ? `<p>${escape(project.description)}</p>` : ''}
       </div>`;
-    layout.innerHTML = { overview, surveys, reviews, periods, timeline, plans }[view](index);
+    layout.innerHTML = { overview, surveys, connections, reviews, periods, timeline, plans }[view](index);
   }
 
   function emptyState(title, detail, section, action) {
     return `<div class="empty"><h3>${title}</h3><p>${detail}</p><button type="button" class="button" data-edit="${section}">${action}</button></div>`;
   }
 
-  const surveyTopics = {
-    s1: '特征模理论与馈电选择',
-    s2: '模态分解、收敛与跨频跟踪',
-    s3: '共享辐射体与多端口隔离',
-    s4: 'AI 天线设计、优化与测量',
-    s5: '从深度学习发现物理规律 · 光子学方法借鉴'
-  };
-
   function surveyList() {
-    return project.reviews.filter(r => Object.hasOwn(surveyTopics, r.id) || /^综述[ 0-9·]/.test(r.summary));
+    return project.reviews.filter(r => /^(主读综述|补充阅读|综述)[ ·]/.test(r.summary));
   }
-
   function surveys(index) {
-    const papers = surveyList();
-    return `<section class="panel"><div class="panel-heading"><div><h2>综述导读 · ${papers.length} 篇</h2><p>点击原文查看论文，展开章节笔记查看对应证据和实验建议。</p></div><a class="button" href="#reviews">全部文献</a></div>
-    <div class="record-list">${papers.map(r => {
-      const rows = project.mappings.filter(m => m.reviewId === r.id);
-      return `<article class="record survey"><div class="record-heading"><div><h3>${escape(Object.hasOwn(surveyTopics,r.id) ? surveyTopics[r.id] : r.title)}</h3><span class="record-label">${escape(r.authors)} · ${escape(r.year)}</span></div>${sourceLink(r.url,'打开综述原文')}</div>
-      <p lang="en">${escape(r.title)}</p><p>${escape(r.summary)}</p>
-      <details class="review-mappings"><summary>章节笔记与研究建议（${rows.length}）</summary><ul class="map-list">${rows.map(m => `<li><strong>${escape(index.categories.get(m.categoryId).name)}</strong> · ${escape(m.section)}${findings(m)}</li>`).join('')}</ul></details></article>`;
-    }).join('')}</div></section>`;
+    const guides = project.reviews.filter(r => /^read[A-E]$/.test(r.id) && index.categories.has(r.id.slice(4)));
+    if (!guides.length) return reviews(index);
+    const selected = guides.find(r => location.hash === '#surveys-'+r.id.slice(4)) || guides[0];
+    const k = selected.id.slice(4);
+    const notes = project.mappings.filter(m => m.reviewId===selected.id);
+    const lead = notes.find(m => m.section==='全文');
+    const main = index.categories.get(k);
+    const group = (id) => index.categories.get(id)?.name || id;
+    const link = id => `<a class="guide-key" href="#surveys-${escape(id)}">${escape(id)} · ${escape(group(id))}</a>`;
+    const related = project.plans.filter(p => p.id.startsWith('link') && p.categoryIds.includes(k));
+    const milestones = project.milestones.filter(m=>m.reviewIds.includes(selected.id)).sort((a,b)=> dateCompare(a.date,b.date));
+    const tabs = guides.map((r,i) => {
+      const id=r.id.slice(4);
+      return `<a href="#surveys-${id}" ${selected===r ? 'aria-current="page"':''}><small>${id}　${escape(r.year)}</small><strong>${escape(group(id))}</strong><span>${escape(r.authors.split(/[、,]/)[0].replace(' 等',''))}</span></a>`;
+    }).join('');
+    const extras = surveyList().filter(r=>!guides.includes(r));
+    return `<section class="panel guide"><div class="panel-heading"><div><h2>${guides.length} 篇综述对读</h2><p>选择一个方向查看全文、技术分类、原始研究和实验建议。D、E 为光子学方法迁移。</p></div><a class="button" href="#connections">跨综述关联</a></div>
+    <nav aria-label="选择主读综述" class="guide-tabs">${tabs}</nav>
+    <article class="guide-intro">
+      <h3 lang="en">${escape(selected.title)}</h3><p>${escape(selected.authors)} · ${escape(selected.year)}</p>
+      <p>${escape(selected.summary)}</p>
+      <div class="inline-actions">${lead && /^https?:\/\//.test(lead.observation) ? sourceLink(lead.observation,'阅读全文'):''}${sourceLink(selected.url,'出版页与 DOI')}<a href="#periods" data-period-branch="${k}">分期比较</a></div>
+    </article>
+    <p class="guide-answer">${escape(main.description)}</p>
+    <h3>技术分类与证据</h3>
+    <div class="guide-grid">${notes.filter(m=>m.categoryId!==k).map(m=>`<section><h4>${escape(group(m.categoryId))}</h4><small>${escape(m.section)}</small><p>${escape(m.mechanism)}</p><p>${escape(m.finding)}</p><details><summary>怎么验证 · 适用边界</summary><p>${escape(m.observation)} ${escape(m.note)}</p></details></section>`).join('')}</div>
+    <h3>研究进展 · 跨论文归纳</h3>
+    <p>${escape(notes.find(m=>m.section==='进展对读')?.finding)}</p>
+    <h3>综述引用的代表论文</h3><p class="panel-note">按所引论文年份排列。编号沿用各篇链接全文。时间线按所列版本定年，预印本与期刊版不重复计算。</p>
+    ${milestones.map(m=>{
+      const paper = index.reviews.get(m.reviewIds[0]);
+      if(!paper) return '';
+      return `<article class="guide-work"><strong>${escape(m.date)}</strong><div><h4>${escape(m.title)}</h4><p>${escape(m.description)} ${escape(m.magnitude)}</p><p>${escape(paper.authors)} · ${sourceLink(paper.url,paper.title)}</p><small>${escape(m.sourceLocator)}</small></div></article>`;
+    }).join('')}
+    ${lead?`<div class="guide-grid compare"><section><h4>综述指出的局限</h4><p>${escape(lead.finding)}</p></section><section><h4>本项目拟验证</h4><p>${escape(lead.note)}</p></section></div>`:''}
+    ${['D','E','A'].includes(k) && index.reviews.has('jung26') ? `<aside class="guide-more"><h4>回到天线 · 综述之外的原始研究</h4><p>${sourceLink(index.reviews.get('jung26').url,'Jung 等，IEEE JMMCT，2026')} 把生成、回归与 SHAP 参数归因结合。可以先用归因选择编辑区域，再通过 C 的模态跟踪检查频移及权重改变。后一步是本项目建议。</p></aside>`:''}
+    <h3>接着读</h3>${related.map(p=>`<p>${link(p.categoryIds.find(id=>id!==k))}　${escape(p.title)}</p>`).join('')}
+    <details class="guide-more"><summary>补充阅读与早期综述（${extras.length}）</summary>${extras.map(r=>`<p><a href="#reviews" data-review="${escape(r.id)}">${escape(r.title)}</a></p>`).join('')}</details></section>`;
+  }
+  function connections(index) {
+    const links=project.plans.filter(p=>p.id.startsWith('link'));
+    return `<section class="panel guide"><h2>五篇综述怎样接到同一个实验？</h2>
+      <p class="guide-answer">把换馈电和改导体分开。第一组检查激励权重，第二组检查模式频移。生成的新拓扑要重复这两组实验，才能判断工作机理是否保留。</p>
+      <p>下列关系由本项目整理。D 与 E 标出两篇可核对的共同引文，其余连线表示建议检验的方法衔接。</p>
+      ${links.map(p=>`<article class="guide-more"><div class="inline-actions">${p.categoryIds.map(id=>`<a href="#surveys-${escape(id)}" class="guide-key">${escape(id)} · ${escape(index.categories.get(id)?.name)}</a>`).join('<span aria-hidden="true">→</span>')}</div><h3>${escape(p.title)}</h3><p>${escape(p.description)}</p><p><b>验证指标　</b>${escape(p.deliverable)}</p>${p.id==='linkDE'?'<a href="#reviews" data-review="pde">WaveY-Net 的两处引文</a>　<a href="#reviews" data-review="dr20">降维设计的两处引文</a>':''}</article>`).join('')}
+      <h3>三类对照，避免把预测能力误作机理证据</h3><p>同一几何换探针、固定探针改槽长、相近匹配曲线换拓扑。每组先封存复算结果，再提交主模、频移方向及误差范围。与随机同面积编辑、电流热点和拓扑敏感度比较。</p>
+      <div class="inline-actions"><a href="#overview">展开分类图</a><a href="#timeline">按年份读原始成果</a><a href="#plans">实验计划</a></div></section>`;
   }
 
   function overview(index) {
     const selected = evidenceSelection(index);
     return `
       <section class="panel">
-        <div class="panel-heading"><div><h2>分类与进展</h2><a class="button primary" href="#surveys">阅读 ${surveyList().length} 篇综述与章节笔记</a><p>点击分支展开子类和研究进展，再点一次即可收起。</p></div><div class="inline-actions"><button type="button" class="button" data-edit="categories">管理分类</button><button type="button" class="button" data-edit="milestones">管理进展</button></div></div>
+        <div class="panel-heading"><div><h2>分类与进展</h2><a class="button primary" href="#surveys">阅读主综述与章节笔记</a><p>点击分支展开子类和研究进展，再点一次即可收起。</p></div><div class="inline-actions"><button type="button" class="button" data-edit="categories">管理分类</button><button type="button" class="button" data-edit="milestones">管理进展</button></div></div>
         ${index.roots.length ? mindMap(index)
           : emptyState('还没有领域分类', '从综述原文提取主题，或者先记录一个待补证据的方向。', 'categories', '添加分类')}
       </section>
@@ -2019,7 +3283,7 @@ dialog::backdrop { background: #162a23a6; }
         </details>
       </article>`;
     }).join('');
-    return `<section class="panel"><div class="panel-heading"><div><h2>来源文献</h2><a class="button primary" href="#surveys">只看综述</a><p>关联综述或原始研究的章节，在同一分类下对照不同文章的证据。</p></div><div class="inline-actions"><button type="button" class="button" data-edit="mappings">管理证据</button><button type="button" class="button primary" data-edit="reviews">管理文献</button></div></div>
+    return `<section class="panel"><div class="panel-heading"><div><h2>来源文献</h2><a class="button primary" href="#surveys">综述对读</a><p>关联综述或原始研究的章节，在同一分类下对照不同文章的证据。</p></div><div class="inline-actions"><button type="button" class="button" data-edit="mappings">管理证据</button><button type="button" class="button primary" data-edit="reviews">管理文献</button></div></div>
       ${cards ? `<div class="record-list">${cards}</div>` : emptyState('还没有来源文献', '可以从约 5 篇互补的综述开始，逐篇记录出处和分类。', 'reviews', '添加文献')}</section>`;
   }
 
@@ -2057,7 +3321,7 @@ dialog::backdrop { background: #162a23a6; }
       ? `<div class="period-scope"><h3>${escape(categoryPath(selected, index))}</h3><p>${escape(selected.description || '待补充研究内容。')}</p>
         <a class="branch-link" href="#overview" data-evidence-category="${escape(selected.id)}">查看分类依据 <span aria-hidden="true">↗</span></a></div>`
       : `<h3>研究分支</h3><p class="panel-note">已整理 ${index.roots.length} 个一级分支，${index.categories.size - index.roots.length} 个子分类。</p>`;
-    return `<section class="panel period-panel"><div class="panel-heading"><div><h2>综述分期</h2><p>按原始成果年份回顾各分支，比较已有基线与新增进展。</p></div>
+    return `<section class="panel period-panel"><div class="panel-heading"><div><h2>综述分期</h2><p>按所列原始论文版本定年。空白期只表示本图谱未录入，跨分支可重复展示同一成果。</p></div>
       <div class="inline-actions"><a class="button" href="data:text/plain;base64,LS0tCm5hbWU6IHJldmlldy1jaHJvbm9sb2d5CmRlc2NyaXB0aW9uOiDku47nlKjmiLfmj5DkvpvnmoTnuqbkupTnr4fnu7zov7Dlu7rnq4sgUmVzZWFyY2ggQXRsYXMg6aKG5Z+f5YiG57G75ZKM5oyJ5LiJ6Iez5LqU5bm05YiG5pyf55qE56CU56m26L+b5bGV77yM6L+95rqv5Y6f5aeL57uT5p6c44CB5q+U6L6D5ZCE5YiG5pSv56CU56m25YaF5a655Y+K5pyJ6K+B5o2u55qE5Y+Y5YyW5bmF5bqm77yM5bm26L6T5Ye65Y+v5a+85YWl55qE6aG555uuIEpTT07jgILpgILnlKjkuo7nu7zov7DliIbmnJ/jgIHliIbmlK/mvJTov5vlkoznu7zov7Dog4zmma/lupPmlbTnkIbjgIIKLS0tCgojIOS7jue7vOi/sOW7uueri+WIhuaUr+a8lOi/m+WbvuiwsQoK5L2/55So55So5oi35o+Q5L6b55qE57u86L+w44CB5YWo5paH44CB5bey5pyJ6ZiF6K+756yU6K6w5oiWIFJlc2VhcmNoIEF0bGFzIOmhueebru+8jOivtOaYjuWQhOWIhuaUr+eglOeptuS7gOS5iOOAgee7j+WOhuS6huS7gOS5iOWPmOWMlu+8jOS7peWPiuivgeaNruiDveaUr+aMgeWkmuWkp+WPmOWMluOAguWFiOWbtOe7lee6puS6lOevh+S6kuihpee7vOi/sOW7uueri+ahhuaetu+8jOWGjeaMiemcgOimgeihpeafpeWOn+Wni+eglOeptuOAguayv+eUqOW3suacieadkOaWmeOAgeWIhuexu+WSjOmhueebriBJROOAgue7vOi/sOaVsOmHj+aMieWunumZhei+k+WFpeWkhOeQhuOAggoKIyMg5LuO5p2Q5paZ5Yiw5Y+v6L+95rqv6K+B5o2uCgoxLiDlhYjnoa7orqTnoJTnqbblr7nosaHlkoznurPlhaXojIPlm7TvvIzorrDlvZXlkITnu7zov7DnmoTlj5HooajlubTku73jgIHmo4DntKLmiKrmraLml7bpl7Tlj4rkuLvpopjkvqfph43jgILlt7LmnInlhajmloflsLHnm7TmjqXor7vlj5bjgILlj6rmnInmkZjopoHjgIHnq6DoioLnvLrlpLHmiJbmiavmj4/kuI3lj6/or7vml7bvvIzmoIforrDlj6/moLjlrp7nmoTojIPlm7TvvIznu6fnu63lpITnkIblj6/nlKjmnZDmlpnjgIIKMi4g5oyJ57u86L+w55qE5YiG57G744CB5YWx5ZCM6Zeu6aKY5ZKM5a6e6ZmF56CU56m25a+56LGh5pW05ZCI5YiG5pSv44CC5L+d55WZ5Y6f56ug6IqC5LiO57uf5LiA5YiG5pSv55qE5a+55bqU5YWz57O777yM5ZCI5bm25ZCM5LmJ5YiG57G744CC5Li65q+P5Liq5YiG5pSv5YaZ5piO56CU56m26Zeu6aKY44CB5a+56LGh5LiO5bC65bqm77yM5Lul5Y+K5YW45Z6L6KeC5rWL5oiW6aqM6K+B5pa55rOV44CC5bCG5bCa5b6F6KGl5p+l55qE5pa55ZCR5qCH5Ye65p2l44CCCjMuIOS7juavj+evh+adpea6kOaPkOWPluWFt+S9k+WPkeeOsOOAgeino+mHiuacuuWItuOAgeingua1i+aIlumqjOivgeaWueazleWSjOeglOeptui+ueeVjO+8jOmZhOWOn+aWh+eroOiKguOAgemhteeggeOAgeWbvuihqOWPiuaJgOW8leWOn+Wni+iuuuaWh+OAguWMuuWIhue7vOi/sOW9kue6s+OAgeWOn+Wni+e7k+aenOWSjOacrOi9rue7vOWQiOWIpOaWreOAguWvueWFs+mUruW5tOS7veOAgeavlOi+g+WSjOmHj+WMlue7k+aenO+8jOS8mOWFiOaguOWvueWOn+Wni+adpea6kOOAguS7heiDveaguOWunue7vOi/sOi9rOi/sOaXtuWGmeaYjui/meS4gOeKtuaAgeOAggo0LiDnlKjljp/lp4vorrrmlocgRE9J44CB6aKY5ZCN5ZKM55u45ZCM5a6e6aqM5oiW57uT5p6c6K+G5Yir6YeN5aSN6K+B5o2u44CC5aSa56+H57u86L+w5byV55So5ZCM5LiA57uT5p6c5pe277yM5bu656uL5LiA5p2h6YeM56iL56KR5bm25rGH5oC75p2l5rqQ44CC55u45ZCM6K665paH5Lit55qE54us56uL57uT5p6c5Y+v5ouG5p2h77yM5rOo5piO5a+55bqU56CU56m244CB5a6e6aqM5oiW5Zu+6KGo44CC5aKe6KGl5p2Q5paZ5oiW5pu05paw6aG555uu5pe25aSN55So5bey5pyJ57uT5p6cIElE77yM5bm25ZCI5bm25paw5aKe5p2l5rqQ44CCCgrnu7zov7DnmoTojIPlm7Tlkozmo4DntKLmiKrmraLml7bpl7TlhrPlrprmnKzova7og73opobnm5bliLDlk6rph4zjgILpgJrov4fni6znq4vpoobln5/moYbmnrbjgIHljp/lp4vmlofnjK7lj4rlkI7nu63noJTnqbbmo4Dmn6XnvLrpobnvvIzorrDlvZXlsJrlvoXmoLjlrp7nmoTojIPlm7TjgIIKCiMjIOW7uueri+acieWFseWQjOaXtumXtOWfuuWHhueahOWIhuaUr+avlOi+gwoK5L2/55So5Y6f5aeL57uT5p6c6aaW5qyh5Y+R6KGo5oiW5YWs5byA55qE5bm05Lu957uZ6YeM56iL56KR5a6a5bm077yM5L+d55WZ5p2l5rqQ5o+Q5L6b55qE5pel5pyf57K+5bqm44CC5bCG57u86L+w5Y+R6KGo5bm05Lu95pS+5Zyo5p2l5rqQ5paH54yu6K6w5b2V5Lit44CC6aKE5Y2w5pys5LiO5q2j5byP5Y+R6KGo5a+55bqU5ZCM5LiA57uT5p6c5pe25ZCI5bm26K6w5b2V77yM6K+05piO6YeH55So55qE5pel5pyf5Y+K54mI5pys44CC57uT5p6c5bm05Lu95peg5rOV5qC45a6e5pe277yM5L+d5a2Y5Zyo5YiG57G76K+B5o2u5aSH5rOo5oiW5b6F5qC45a6e6K6h5YiS5Lit77yM5qC45a6e5ZCO5YaN5Yqg5YWl6ZyA5pel5pyf55qE6YeM56iL56KR44CCCgrpu5jorqTmr4/kuInlubTkuIDkuKrnqpflj6PjgILnlKjmiLfopoHmsYLlm5vlubTmiJbkupTlubTml7bkvb/nlKjlr7nlupTplb/luqbvvIzkuZ/lj6/mjInnlKjmiLfopoHmsYLlsZXnpLrkuInoh7PkupTlubTnmoTlr7nnhafjgILlkITliIbmlK/lhbHnlKjku47pobnnm67mnIDml6nnmoTmnInml6XmnJ/ph4znqIvnopHlubTku73lvIDlp4vnmoTovrnnlYzjgILkvovlpoLmnIDml6nkuLogMjAwNCDlubTml7bvvIzkuInlubTnqpflj6Pkvp3mrKHkuLogMjAwNOKAkzIwMDbjgIEyMDA34oCTMjAwOeOAgTIwMTDigJMyMDEy44CC5oyJ6YeM56iL56KR55qE5Y6f5aeL57uT5p6c5bm05Lu95b2S5YWl56qX5Y+j44CC5rKh5pyJ6K6w5b2V55qE5pe25q615qCH5piO5pys6L2u6LWE5paZ5pyq5b2V5YWl55u45bqU6L+b5bGV44CCCgrmr4/kuKrliIbmlK/lhYjor7TmmI7noJTnqbblhoXlrrnvvIzlho3mjInml7bpl7Tlm57nrZTku6XkuIvpl67popjjgIIKCi0g6K+l5pe25q616ZKI5a+55LuA5LmI6Zeu6aKY44CB5a+56LGh5ZKM5bC65bqm5byA5bGV56CU56m244CCCi0g5L2/55So5LqG5LuA5LmI5py65Yi26Kej6YeK44CB6KeC5rWL5oiW6aqM6K+B5pa55rOV77yM5aKe5Yqg5LqG5ZOq5Lqb5Y+v6L+95rqv57uT5p6c44CCCi0g55u45a+55LqO5ZOq5Liq5bey5pyJ57uT5p6c44CB5pa55rOV5oiW6IO95Yqb5Y+R55Sf5LqG5Y+Y5YyW44CCCi0g5Zyo5Y+v5q+U6K+B5o2u5pSv5oyB5LiL77yM5Y+Y5YyW55qE5pa55ZCR44CB5bmF5bqm5ZKM6YCC55So6IyD5Zu05piv5LuA5LmI44CCCgrmr5TovoPlj5jljJbliY3lhYjmoLjlr7nmjIfmoIflj4rljZXkvY3jgIHmtYvph4/miJbku7vliqHlrprkuYnjgIHlr7nosaHkuI7lsLrluqbjgIHorr7orqHlj4rln7rlh4bmmK/lkKbljLnphY3jgILph4/ljJbluYXluqbkv53nlZnmnaXmupDmiqXlkYrnmoTln7rlh4bjgIHmlYjlupTmiJbmgKfog73lj5jljJbjgIHljZXkvY3lkozkuI3noa7lrprmgKfjgILnlLHlkIzkuIDlj6/mr5Tlj6PlvoTnmoTmlbDlgLzorqHnrpflj5jljJbml7bvvIzlhpnmmI7orqHnrpfkvp3mja7vvIzlubbmoIfkuLrmnKzova7orqHnrpfjgILmr5TovoPnmb7liIbmr5TkuI7nmb7liIbngrnml7bkv53nlZnljp/kuYnjgIIKCuW9k+i/m+WxleaYr+W8leWFpeaWsOacuuWItuOAgeaJqeWkp+mqjOivgeiMg+WbtOaIluaUueWPmOiuuuivgeiDveWKm+aXtu+8jOeUqOacieWHuuWkhOeahOWumuaAp+aPj+i/sOWRiOeOsOWPmOWMluOAgue8uuWwkeWPr+mdoOWfuuWHhuaIluWPr+avlOivgeaNruaXtu+8jOWwhuW5heW6puWtl+auteeVmeepuu+8jOW5tuivtOaYjue8uuS7gOS5iOOAguiuuuaWh+evh+aVsOWSjOe7k+aenOadoeaVsOS7heaPj+i/sOW9leWFpeaDheWGteOAguWPmOWMluW5heW6puS+neaNrueglOeptue7k+aenOacrOi6q++8jOmBv+WFjeWwhuaWh+eMruaVsOmHj+aNoueul+S4uui/m+Wxleeoi+W6pu+8jOS5n+S4jeimgeeUn+aIkOS4u+inguaAu+WIhuOAggoKIyMg5Lqk5LuYIFJlc2VhcmNoIEF0bGFzIOmhueebrgoK5Lqk5LuY566A55+t55qE5YiG5pSv5ryU6L+b5q+U6L6D5Y+K5Y+v5a+85YWl55qEIEpTT07vvIzpmYTlvoXmoLjlrp7kuovpobnjgILnlKjmiLflt7LmnInpobnnm67ml7bvvIzkv53nlZnml6LmnInorrDlvZXlkozorqHliJLvvIzlkIjlubblkIzkuYnliIbnsbvlj4rph43lpI3nu5PmnpzjgILnlKjmiLfpnIDopoHnoJTnqbborqHliJLml7blhpnlhaUgYHBsYW5zYO+8jOazqOaYjumXrumimOOAgeS4i+S4gOatpeaguOafpeWSjOmihOacn+S6pOS7mOeJqeOAggoK5oyJ5LiL5pa555qE54mI5pysIDEg57uT5p6E55Sf5oiQIEpTT07jgILog73orr/pl67ku5PlupPml7bvvIzlj6/lj4LpmIUgW1JFQURNRV0oLi4vLi4vUkVBRE1FLm1kKSDnmoTnpLrkvovvvIzmiJblnKggTm9kZSDkuK3orr7nva4gYGdsb2JhbC53aW5kb3cgPSB7fWAg5ZCO5Yqg6L29IFttb2RlbC5qc10oLi4vLi4vbW9kZWwuanMp77yM6LCD55SoIGB3aW5kb3cuUmVzZWFyY2hBdGxhc01vZGVsLnZhbGlkYXRlYCDmoKHpqozjgILkuqTku5jliY3moLjlr7nlrZfmrrXnsbvlnovjgIHml6XmnJ/lkowgSUQg5byV55So44CCCgotIOmhtuWxguS/neeVmSBgdmVyc2lvbjogMWDjgIFgdGl0bGVg44CBYGRlc2NyaXB0aW9uYOOAgWByZXZpZXdzYOOAgWBjYXRlZ29yaWVzYOOAgWBtYXBwaW5nc2DjgIFgbWlsZXN0b25lc2DjgIFgcGxhbnNg44CCCi0gYHJldmlld3NgIOWQjOaXtuWuuee6s+e7vOi/sOWSjOaguOWunui/h+eahOWOn+Wni+eglOeptu+8jOavj+mhueWFt+aciSBgaWRg44CBYHRpdGxlYOOAgWB5ZWFyYOOAgWBhdXRob3JzYOOAgWB1cmxg44CBYHN1bW1hcnlg44CC5pyq55+l5bm05Lu955SoIGBudWxsYOOAggotIGBjYXRlZ29yaWVzYCDlkITpobnlhbfmnIkgYGlkYOOAgWBuYW1lYOOAgWBkZXNjcmlwdGlvbmDjgIFgcGFyZW50SWRg44CC5ZyoIGBkZXNjcmlwdGlvbmAg6K+05piO6K+l5YiG5pSv56CU56m25LuA5LmI44CC6aG257qn5YiG57G755qEIGBwYXJlbnRJZGAg5Li6IGAiImDjgIIKLSBgbWFwcGluZ3NgIOWQhOmhueeUqCBgcmV2aWV3SWRg44CBYGNhdGVnb3J5SWRg44CBYHNlY3Rpb25gIOWFs+iBlOWFt+S9k+eroOiKgu+8jOWPr+WhqyBgbWVjaGFuaXNtYOOAgWBvYnNlcnZhdGlvbmDjgIFgZmluZGluZ2Ag5ZKMIGBub3RlYOOAguWQjOS4gOaWh+eMruOAgeWIhuexu+WSjOeroOiKguWPquS/neeVmeS4gOadoeaYoOWwhOOAggotIGBtaWxlc3RvbmVzYCDmr4/pobnlhbfmnIkgYGlkYOOAgWB0aXRsZWDjgIFgZGF0ZWDjgIFgZGVzY3JpcHRpb25g44CBYGNhdGVnb3J5SWRzYOOAgWByZXZpZXdJZHNg44CBYHVybGDvvIzlubblj6/loavlrZfnrKbkuLIgYGJhc2VsaW5lYOOAgWBtYWduaXR1ZGVg44CBYHNvdXJjZUxvY2F0b3Jg44CC5ZyoIGBkZXNjcmlwdGlvbmAg5YaZ56CU56m25paw5aKe5LqG5LuA5LmI77yMYGJhc2VsaW5lYCDlhpnmiYDlr7nnhafnmoTnu5PmnpzjgIHmlrnms5XmiJbog73lipvvvIxgbWFnbml0dWRlYCDlhpnmnInor4Hmja7nmoTlrprph4/miJblrprmgKflj5jljJbvvIxgc291cmNlTG9jYXRvcmAg5YaZ5Y+v5qC45a+555qE5paH54yu5LiO5Y6f5paH5L2N572u44CC5LiN5ZCM5p2l5rqQ55qE5L2N572u5YiG5Yir5qCH5rOo5paH54yu6aKY5ZCN5oiWIElE44CC5LiA6aG557uT5p6c5YWz6IGU5aSa5Liq5YiG57G75pe25aSN55So5ZCM5LiA6YeM56iL56KR44CCCi0gYHBsYW5zYCDlkITpobnlhbfmnIkgYGlkYOOAgWB0aXRsZWDjgIFgZGF0ZWDjgIFgZGVzY3JpcHRpb25g44CBYGNhdGVnb3J5SWRzYOOAgWByZXZpZXdJZHNg44CBYHN0YXR1c2DjgIFgZGVsaXZlcmFibGVg44CC54q25oCB55SoIGBpZGVhYOOAgWBwbGFubmVkYOOAgWBhY3RpdmVgIOaIliBgZG9uZWDjgIIKCuaXpeacn+S9v+eUqCBgWVlZWWDjgIFgWVlZWS1NTWAg5oiWIGBZWVlZLU1NLUREYOOAgumHjOeoi+eikeaXpeacn+W/heWhq++8jOiuoeWIkuaXpeacn+WPr+S7peeVmeepuuOAguWQhOW8leeUqOaMh+WQkeecn+WunuWtmOWcqOeahCBJRO+8jOWIhuexu+eItuWtkOWFs+ezu+aXoOW+queOr+OAguWPr+mAieaWh+acrOe8uuWwkeivgeaNruaXtueUqOepuuWtl+espuS4su+8jOmTvuaOpeS9v+eUqOWPr+aguOWunueahCBIVFRQIOaIliBIVFRQUyDlnLDlnYDjgIIKCuiuqeeUqOaIt+mAmui/h+mhueebruiPnOWNleWvvOWFpSBKU09O77yM5YaN5Zyo44CM57u86L+w5YiG5pyf44CN6YCJ5oup5LiJ44CB5Zub5oiW5LqU5bm056qX5Y+j77yM5p+l55yL5YiG5pSv56CU56m26IyD5Zu05Y+K5bey5b2V5YWl5Y+Y5YyW44CC5LuT5bqT5YaF572u56S65L6L5Li66Jma5p6E5ryU56S65pWw5o2u77yM55So5oi36Ieq5bex55qE5Zu+6LCx5bqU5L6d5o2u5omA57uZ5p2Q5paZ55Sf5oiQ44CCCg==" download="review-chronology-SKILL.md">下载分析技能</a><button type="button" class="button primary" data-edit="milestones">管理进展</button></div></div>
       <div class="period-taxonomy">${branchOverview}${rows ? `<ul class="period-branches">${rows}</ul>` : ''}</div>
       <div class="filters">${categorySelect(index, 'period-category', periodCategory)}<label class="filter">每段年数<select id="period-width">
