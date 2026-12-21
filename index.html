@@ -294,6 +294,7 @@ dialog::backdrop { background: #162a23a6; }
       <a class="brand" href="#overview" aria-label="研究图谱首页"><span class="brand-mark" aria-hidden="true">✳</span><span><strong>研究图谱</strong><small>Research Atlas</small></span></a>
       <nav id="navigation" class="navigation" aria-label="项目视图">
         <a href="#overview" data-view="overview"><span aria-hidden="true">◫</span>分类与进展</a>
+        <a href="#surveys" data-view="surveys"><span aria-hidden="true">▥</span>综述导读</a>
         <a href="#reviews" data-view="reviews"><span aria-hidden="true">▤</span>文献与分类</a>
         <a href="#periods" data-view="periods"><span aria-hidden="true">◧</span>综述分期</a>
         <a href="#timeline" data-view="timeline"><span aria-hidden="true">◷</span>进展时间线</a>
@@ -1742,7 +1743,7 @@ dialog::backdrop { background: #162a23a6; }
 
   const model = window.ResearchAtlasModel;
   const storageKey = 'antenna-atlas/reviews-5/v1';
-  const views = ['overview', 'reviews', 'periods', 'timeline', 'plans'];
+  const views = ['overview', 'surveys', 'reviews', 'periods', 'timeline', 'plans'];
   const periodWidths = [3, 4, 5];
   const statuses = { idea: '构想', planned: '已计划', active: '进行中', done: '已完成' };
   const palette = ['#267e73', '#4a739a', '#a7723f', '#805b99', '#b15d6b', '#64824f'];
@@ -1877,18 +1878,41 @@ dialog::backdrop { background: #162a23a6; }
         <h1>${escape(project.title)}</h1>
         ${project.description ? `<p>${escape(project.description)}</p>` : ''}
       </div>`;
-    layout.innerHTML = { overview, reviews, periods, timeline, plans }[view](index);
+    layout.innerHTML = { overview, surveys, reviews, periods, timeline, plans }[view](index);
   }
 
   function emptyState(title, detail, section, action) {
     return `<div class="empty"><h3>${title}</h3><p>${detail}</p><button type="button" class="button" data-edit="${section}">${action}</button></div>`;
   }
 
+  const surveyTopics = {
+    s1: '特征模理论与馈电选择',
+    s2: '模态分解、收敛与跨频跟踪',
+    s3: '共享辐射体与多端口隔离',
+    s4: 'AI 天线设计、优化与测量',
+    s5: '从深度学习发现物理规律 · 光子学方法借鉴'
+  };
+
+  function surveyList() {
+    return project.reviews.filter(r => Object.hasOwn(surveyTopics, r.id) || /^综述[ 0-9·]/.test(r.summary));
+  }
+
+  function surveys(index) {
+    const papers = surveyList();
+    return `<section class="panel"><div class="panel-heading"><div><h2>综述导读 · ${papers.length} 篇</h2><p>点击原文查看论文，展开章节笔记查看对应证据和实验建议。</p></div><a class="button" href="#reviews">全部文献</a></div>
+    <div class="record-list">${papers.map(r => {
+      const rows = project.mappings.filter(m => m.reviewId === r.id);
+      return `<article class="record survey"><div class="record-heading"><div><h3>${escape(Object.hasOwn(surveyTopics,r.id) ? surveyTopics[r.id] : r.title)}</h3><span class="record-label">${escape(r.authors)} · ${escape(r.year)}</span></div>${sourceLink(r.url,'打开综述原文')}</div>
+      <p lang="en">${escape(r.title)}</p><p>${escape(r.summary)}</p>
+      <details class="review-mappings"><summary>章节笔记与研究建议（${rows.length}）</summary><ul class="map-list">${rows.map(m => `<li><strong>${escape(index.categories.get(m.categoryId).name)}</strong> · ${escape(m.section)}${findings(m)}</li>`).join('')}</ul></details></article>`;
+    }).join('')}</div></section>`;
+  }
+
   function overview(index) {
     const selected = evidenceSelection(index);
     return `
       <section class="panel">
-        <div class="panel-heading"><div><h2>分类与进展</h2><p>点击分支展开子类和研究进展，再点一次即可收起。</p></div><div class="inline-actions"><button type="button" class="button" data-edit="categories">管理分类</button><button type="button" class="button" data-edit="milestones">管理进展</button></div></div>
+        <div class="panel-heading"><div><h2>分类与进展</h2><a class="button primary" href="#surveys">阅读 ${surveyList().length} 篇综述与章节笔记</a><p>点击分支展开子类和研究进展，再点一次即可收起。</p></div><div class="inline-actions"><button type="button" class="button" data-edit="categories">管理分类</button><button type="button" class="button" data-edit="milestones">管理进展</button></div></div>
         ${index.roots.length ? mindMap(index)
           : emptyState('还没有领域分类', '从综述原文提取主题，或者先记录一个待补证据的方向。', 'categories', '添加分类')}
       </section>
@@ -1985,7 +2009,7 @@ dialog::backdrop { background: #162a23a6; }
       const mappings = reviewMappings.get(review.id);
       const metadata = [review.authors, review.year].filter(value => value).map(escape).join(' · ');
       return `<article class="record review-record" tabindex="-1" data-review-card="${escape(review.id)}">
-        <div class="record-heading"><div><h3>${escape(review.title)}</h3>${metadata ? `<span class="record-label">${metadata}</span>` : ''}</div>${sourceLink(review.url, '打开原文')}</div>
+        <div class="record-heading"><div><h3>${surveyList().includes(review) ? "【综述】" : ""}${escape(review.title)}</h3>${metadata ? `<span class="record-label">${metadata}</span>` : ''}</div>${sourceLink(review.url, '打开原文')}</div>
         ${review.summary ? `<p>${escape(review.summary)}</p>` : ''}
         <details class="review-mappings"><summary>关联的分类与证据</summary>
           ${mappings.length ? `<ul class="map-list">${mappings.map(mapping => `<li tabindex="-1" data-mapping-row="${index.mappingIndexes.get(mapping)}">
@@ -1995,7 +2019,7 @@ dialog::backdrop { background: #162a23a6; }
         </details>
       </article>`;
     }).join('');
-    return `<section class="panel"><div class="panel-heading"><div><h2>来源文献</h2><p>关联综述或原始研究的章节，在同一分类下对照不同文章的证据。</p></div><div class="inline-actions"><button type="button" class="button" data-edit="mappings">管理证据</button><button type="button" class="button primary" data-edit="reviews">管理文献</button></div></div>
+    return `<section class="panel"><div class="panel-heading"><div><h2>来源文献</h2><a class="button primary" href="#surveys">只看综述</a><p>关联综述或原始研究的章节，在同一分类下对照不同文章的证据。</p></div><div class="inline-actions"><button type="button" class="button" data-edit="mappings">管理证据</button><button type="button" class="button primary" data-edit="reviews">管理文献</button></div></div>
       ${cards ? `<div class="record-list">${cards}</div>` : emptyState('还没有来源文献', '可以从约 5 篇互补的综述开始，逐篇记录出处和分类。', 'reviews', '添加文献')}</section>`;
   }
 
