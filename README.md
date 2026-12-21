@@ -1,6 +1,8 @@
 # AI 辅助天线机理分析与生成
 
-[浏览图谱](https://stellayuan718.github.io/) · [综述与原始论文](https://stellayuan718.github.io/#reviews) · [下载项目 JSON](antenna_atlas.json)
+[首次创建个人 Codespace](https://codespaces.new/stellayuan718/stellayuan718.github.io?ref=atlas-source) · [重新打开已有环境](https://github.com/codespaces) · [下载项目 JSON](antenna_atlas.json)
+
+仅供 stellayuan718 本人使用。保持仓库私有，关闭 Pages。启动后在 Ports 面板确认 8765 的可见性为 Private，点击地球图标打开图谱。请勿公开端口或共享环境。闲置后环境会停止，重新启动即可。
 
 网页编辑保存在当前浏览器。更新前请导出自己的修改，再从项目菜单载入线上版本。发布时请同步更新 index.html 内嵌的项目数据和 antenna_atlas.json。
 
