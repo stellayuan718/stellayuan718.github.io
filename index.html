@@ -1,0 +1,2299 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="从综述构建研究分支，比较各阶段的研究进展和证据，制定研究计划。">
+  <meta name="theme-color" content="#f6f7f5">
+  <title>天线机理研究图谱 · stellayuan718</title>
+  <style>:root {
+  color-scheme: light;
+  font-family: Inter, 'Microsoft YaHei UI', 'PingFang SC', 'Noto Sans CJK SC', system-ui, sans-serif;
+  color: #202d2b;
+  background: #f5f6f3;
+  font-size: 15px;
+  --surface: #fff;
+  --ink: #202d2b;
+  --muted: #596963;
+  --border: #dce3df;
+  --green: #236b60;
+  --green-dark: #174e45;
+  --green-soft: #e7f2ed;
+  --radius: 12px;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+body { margin: 0; min-width: 320px; line-height: 1.55; }
+button, input, select, textarea { font: inherit; color: inherit; }
+button:not(:disabled), select, summary { cursor: pointer; }
+button:disabled { opacity: .55; }
+a { color: var(--green); text-underline-offset: .18em; }
+a:hover { color: var(--green-dark); }
+:focus-visible { outline: 3px solid #368c7c; outline-offset: 3px; }
+h1, h2, h3, h4, p { margin: 0; overflow-wrap: anywhere; }
+h1, h2, h3, h4 { line-height: 1.3; }
+strong { font-weight: 700; }
+small { font-size: .8rem; }
+[tabindex="-1"]:focus { outline: none; }
+
+.skip-link { position: fixed; z-index: 10; top: .8rem; left: .8rem; padding: .65rem; background: white; transform: translateY(-150%); }
+.skip-link:focus { transform: none; }
+.shell { min-height: 100vh; display: grid; grid-template-columns: 220px minmax(0, 1fr); }
+.rail { display: flex; flex-direction: column; align-self: start; position: sticky; top: 0; height: 100vh; padding: 1.9rem 1.05rem 1rem; background: #1a302c; color: #f0f5f1; }
+.brand { display: flex; align-items: center; gap: .75rem; margin: 0 .38rem 2.45rem; text-decoration: none; color: inherit; }
+.brand:hover { color: white; }
+.brand-mark { display: grid; place-items: center; flex: 0 0 36px; height: 36px; border-radius: 10px; background: #b6dfc9; color: #1a4e40; font-size: 1.45rem; }
+.brand strong, .brand small { display: block; }
+.brand strong { font-size: 1.06rem; letter-spacing: .025em; }
+.brand small { color: #b7cac2; }
+.navigation { display: grid; gap: .28rem; }
+.navigation a { display: flex; align-items: center; gap: .72rem; padding: .72rem .8rem; text-decoration: none; color: #cfddd6; border-radius: 8px; white-space: nowrap; }
+.navigation a:hover { background: #29433c; color: white; }
+.navigation a[aria-current] { background: #34594e; color: #fff; font-weight: 650; }
+.navigation a span { font-size: 1.2rem; width: 1.25rem; text-align: center; color: #bdd9cb; line-height: 1; }
+.rail-status { margin-top: auto; display: flex; align-items: center; gap: .55rem; padding: .8rem .32rem; font-size: .8rem; color: #c2d3cc; }
+.status-dot { width: .5rem; height: .5rem; flex: 0 0 .5rem; border-radius: 50%; background: #93d5b4; }
+.unavailable .status-dot { background: #f3bb84; }
+
+.topbar { padding: .85rem clamp(1.1rem, 4vw, 3.45rem); display: flex; align-items: center; justify-content: space-between; gap: .8rem; border-bottom: 1px solid var(--border); background: #fbfcfa; }
+.topbar-label { font-size: .9rem; color: var(--muted); font-weight: 650; }
+.topbar-actions, .inline-actions, .confirm-actions { display: flex; align-items: center; gap: .55rem; flex-wrap: wrap; }
+.button {
+  display: inline-flex; align-items: center; justify-content: center; gap: .42rem;
+  min-height: 37px; padding: .43rem .82rem; border-radius: 7px; border: 1px solid #d1dad5;
+  background: white; color: var(--ink); font-size: .86rem; line-height: 1.4; font-weight: 650;
+  text-decoration: none; overflow-wrap: anywhere;
+}
+.button:hover { color: var(--green-dark); border-color: #9aafa5; background: #f7faf8; }
+.button.primary, .button-primary { color: #fff; border-color: var(--green); background: var(--green); }
+.button.primary:hover, .button-primary:hover { color: #fff; border-color: var(--green-dark); background: var(--green-dark); }
+.button-quiet { background: transparent; }
+.button-danger { color: #993637; }
+.button-danger:hover { color: #7c2526; border-color: #ddb9b8; background: #fff5f5; }
+.project-menu { position: relative; }
+.project-menu > summary { list-style: none; }
+.project-menu > summary::-webkit-details-marker { display: none; }
+.menu-panel { min-width: 170px; position: absolute; right: 0; top: calc(100% + .45rem); z-index: 2; display: grid; gap: .15rem; padding: .35rem; background: white; border: 1px solid var(--border); border-radius: 9px; box-shadow: 0 10px 24px #21423b1e; }
+.menu-panel button { border: 0; border-radius: 5px; background: transparent; text-align: left; padding: .58rem .7rem; }
+.menu-panel button:hover { background: var(--green-soft); }
+
+main { max-width: 1480px; margin: 0 auto; padding: 2.2rem clamp(1.1rem, 4vw, 3.45rem) 3.5rem; }
+.project-heading { padding: .1rem 0 1.6rem; }
+.project-heading h1 { font-size: clamp(1.8rem, 3vw, 2.65rem); letter-spacing: -.03em; }
+.project-heading p { max-width: 75ch; margin-top: .68rem; color: var(--muted); white-space: pre-wrap; }
+.panel { margin-block: 0 1.1rem; padding: clamp(.95rem, 2vw, 1.42rem); background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); }
+.panel-heading { display: flex; justify-content: space-between; align-items: flex-start; gap: .75rem; margin-bottom: 1.05rem; }
+.panel-heading h2 { font-size: 1.22rem; }
+.panel-heading p, .panel-note { margin-top: .34rem; color: var(--muted); font-size: .88rem; }
+.panel-heading > :last-child { flex-shrink: 0; }
+.panel-heading > :only-child { flex-shrink: 1; }
+.mind-map {
+  --join: clamp(.85rem, 2vw, 1.4rem);
+  --joint-y: 19px;
+  --stem: #abc0b5;
+  display: grid;
+  grid-template-columns: minmax(8rem, 20%) minmax(0, 1fr);
+  align-items: start;
+  gap: calc(2 * var(--join));
+  padding: clamp(.8rem, 2vw, 1.45rem);
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  background: radial-gradient(circle, #dce7df 1px, transparent 1px) 0 0 / 15px 15px #f8faf7;
+}
+.mind-origin { position: relative; padding: .65rem .78rem; min-height: 39px; border-radius: 8px; background: #244a40; color: white; font-weight: 700; line-height: 1.35; overflow-wrap: anywhere; }
+.mind-origin::after { content: ''; position: absolute; top: var(--joint-y); inset-inline-end: calc(-1 * var(--join)); width: var(--join); border-top: 1px solid var(--stem); }
+.mind-tree, .mind-children, .mind-milestones { list-style: none; display: grid; margin: 0; padding: 0; min-width: 0; }
+.mind-tree > li, .mind-children > li { position: relative; min-width: 0; padding-bottom: .48rem; }
+.mind-tree > li:last-child, .mind-children > li:last-child { padding-bottom: 0; }
+.mind-tree > li::before, .mind-children > li::before, .mind-tree > li::after, .mind-children > li::after { content: ''; position: absolute; inset-inline-start: calc(-1 * var(--join)); pointer-events: none; }
+.mind-tree > li::before, .mind-children > li::before { top: 0; bottom: 0; border-inline-start: 1px solid var(--stem); }
+.mind-tree > li:first-child::before { top: var(--joint-y); }
+.mind-tree > li:last-child::before, .mind-children > li:last-child::before { bottom: auto; height: var(--joint-y); }
+.mind-tree > li:only-child::before { display: none; }
+.mind-tree > li::after, .mind-children > li::after { top: var(--joint-y); width: var(--join); border-top: 1px solid var(--stem); }
+.mind-branch { min-width: 0; }
+.mind-branch > summary { width: fit-content; max-width: 100%; min-height: 39px; display: flex; align-items: center; gap: .48rem; padding: .39rem .68rem; border: 1px solid #cad9d1; border-inline-start: 3px solid var(--branch); border-radius: 7px; background: white; list-style: none; font-weight: 700; overflow-wrap: anywhere; }
+.mind-branch > summary::-webkit-details-marker, .mind-entry > summary::-webkit-details-marker { display: none; }
+.mind-branch > summary:hover, .mind-entry > summary:hover { background: #eef5f0; }
+.mind-branch[open] > summary { background: #edf4ef; }
+.mind-children .mind-branch > summary { font-size: .88rem; font-weight: 650; }
+.mind-toggle { flex: 0 0 1.13rem; height: 1.13rem; display: grid; place-items: center; border-radius: 4px; background: #eff4f0; color: #2b574b; font-size: .86rem; line-height: 1; }
+.mind-toggle::before { content: '+'; }
+.mind-branch[open] > summary .mind-toggle::before { content: '−'; }
+.branch-body { padding: .38rem 0 .34rem .63rem; }
+.branch-description { color: var(--muted); font-size: .82rem; }
+.branch-actions { display: flex; flex-wrap: wrap; gap: .25rem .95rem; margin-block: .22rem .52rem; }
+.branch-actions a, .branch-link { font-size: .82rem; font-weight: 650; }
+.branch-link { border: 0; background: transparent; padding: 0; color: var(--green); text-decoration: underline; text-underline-offset: .18em; }
+.branch-link:hover { color: var(--green-dark); }
+.mind-children { padding-inline-start: var(--join); }
+.mind-milestones { gap: .35rem; max-width: 52rem; }
+.mind-children + .mind-milestones { margin-top: .5rem; }
+.mind-milestone { border: 1px solid var(--border); border-radius: 7px; background: #fff; min-width: 0; }
+.milestone-lead { display: flex; flex-wrap: wrap; align-items: baseline; gap: .2rem .61rem; padding: .37rem .64rem; font-size: .85rem; list-style: none; overflow-wrap: anywhere; }
+.mind-entry > summary::before { content: '›'; width: .56rem; color: var(--green); font-weight: 700; }
+.mind-entry[open] > summary::before { transform: rotate(90deg); }
+.milestone-lead time { color: #42685f; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.milestone-details { padding: 0 .66rem .55rem; font-size: .82rem; color: var(--muted); white-space: pre-line; }
+.milestone-details .evidence { margin-top: .28rem; }
+.milestone-details .source-link { display: inline-block; margin-top: .23rem; }
+
+.evidence-panel { scroll-margin-top: .8rem; }
+.evidence-panel:focus { border-color: #88ad9e; }
+.evidence-group + .evidence-group { margin-top: 1rem; }
+.evidence-group h3 { margin-bottom: .58rem; padding-inline-start: .59rem; border-inline-start: 3px solid var(--branch); font-size: .98rem; }
+.evidence-record h4 { font-size: .98rem; }
+.evidence-record h4 a { color: var(--ink); }
+.evidence-record .record-label { display: block; margin-top: .22rem; overflow-wrap: anywhere; }
+.finding-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 12.5rem), 1fr)); gap: .65rem; margin: .68rem 0 0; }
+.finding-list > div { min-width: 0; border-top: 1px solid #dce8e0; padding: .42rem .1rem 0; }
+.finding-list dt { font-size: .81rem; font-weight: 700; color: var(--green-dark); }
+.finding-list dd { margin: .15rem 0 0; font-size: .88rem; color: var(--ink); overflow-wrap: anywhere; white-space: pre-wrap; }
+.empty { display: grid; gap: .55rem; justify-items: start; border: 1px dashed #c8d4ce; border-radius: 8px; padding: 1.35rem; color: var(--muted); }
+.empty h3 { color: var(--ink); font-size: 1rem; }
+
+.record-list { display: grid; gap: .68rem; }
+.record { min-width: 0; background: #fcfdfb; border: 1px solid var(--border); border-radius: 9px; padding: .95rem 1.05rem; }
+.record:focus { border-color: #7ba898; }
+.record-heading { display: flex; justify-content: space-between; align-items: baseline; gap: .5rem 1rem; }
+.record-heading h3, .record-heading h4 { font-size: 1.04rem; }
+.record > p, .map-list p { margin-top: .48rem; white-space: pre-wrap; color: var(--muted); }
+.record-label, .record-heading time { color: var(--muted); font-size: .83rem; }
+.period-taxonomy { margin-bottom: 1.2rem; }
+.period-taxonomy h3 { font-size: 1rem; }
+.period-branches {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
+  gap: .6rem;
+  list-style: none;
+  margin: .62rem 0 0;
+  padding: 0;
+}
+.period-branch, .period-scope { padding: .75rem .9rem; background: #f6faf7; border: 1px solid var(--border); border-radius: 8px; }
+.period-branch p, .period-scope p { margin-top: .25rem; color: var(--muted); font-size: .86rem; }
+.period-branch .branch-link { font-size: .93rem; text-align: left; overflow-wrap: anywhere; }
+.period-scope .branch-link { display: inline-block; margin-top: .36rem; }
+.period-range { margin-bottom: .65rem; }
+.period-bands { border-top: 1px solid var(--border); }
+.period-band { display: grid; grid-template-columns: 8.3rem minmax(0, 1fr); gap: .95rem; padding: .95rem 0; border-bottom: 1px solid var(--border); }
+.period-band > h3 { font-size: 1.08rem; color: var(--green-dark); font-variant-numeric: tabular-nums; }
+.period-groups { display: grid; gap: .82rem; }
+.period-group > h4 { margin-bottom: .4rem; font-size: .95rem; }
+.period-record h5 { margin: .14rem 0 0; font-size: .97rem; line-height: 1.3; overflow-wrap: anywhere; }
+.period-gap, .period-record > .period-source { color: var(--muted); font-size: .86rem; }
+.source-link { white-space: nowrap; font-size: .83rem; }
+.review-mappings { margin-top: .65rem; padding-top: .55rem; border-top: 1px solid #e3e8e4; }
+.review-mappings summary { color: var(--green-dark); font-size: .88rem; font-weight: 650; }
+.review-mappings > p { color: var(--muted); margin-top: .45rem; font-size: .88rem; }
+.map-list { list-style: none; padding: 0; margin: .15rem 0 0; font-size: .88rem; }
+.map-list li { padding: .62rem 0; border-bottom: 1px solid var(--border); overflow-wrap: anywhere; }
+.map-list li:last-child { border-bottom: 0; padding-bottom: 0; }
+.map-list li:focus { background: var(--green-soft); }
+.map-list li > span { display: inline-block; color: var(--muted); margin-left: .55rem; }
+.map-list p { margin: .23rem 0 0; }
+
+.filters { display: flex; flex-wrap: wrap; gap: .85rem 1.1rem; margin-block: .4rem 1rem; }
+.filter { display: flex; flex-wrap: wrap; align-items: center; gap: .46rem; color: var(--muted); font-size: .86rem; font-weight: 650; }
+select, input:not([type="checkbox"]):not([type="radio"]), textarea { min-width: 0; max-width: 100%; border: 1px solid #cdd8d1; border-radius: 6px; background: white; padding: .44rem .55rem; }
+.filter select { max-width: min(100%, 32ch); color: var(--ink); }
+.year-chart { padding: .85rem 1rem; border: 1px solid var(--border); border-radius: 9px; background: #f8faf8; }
+.year-chart h3 { margin-bottom: .55rem; font-size: .9rem; }
+.year-bar { display: grid; grid-template-columns: 3.2rem minmax(0, 30rem) 3rem; gap: .45rem; align-items: center; font-size: .8rem; font-variant-numeric: tabular-nums; }
+.bar-track { height: .45rem; border-radius: 1em; background: #e0ebe4; }
+.bar-track > span { display: block; height: 100%; width: var(--width); border-radius: inherit; background: #378474; }
+.timeline { margin-top: 1.2rem; }
+.year-group { display: grid; grid-template-columns: 4.2rem minmax(0, 1fr); gap: .65rem; scroll-margin-top: .8rem; }
+.year-group > h3 { margin-top: .65rem; font-size: 1.05rem; color: var(--green-dark); font-variant-numeric: tabular-nums; }
+.year-group ol { position: relative; list-style: none; margin: 0; padding: 0 0 .85rem 1rem; border-left: 2px solid #dce9e2; }
+.milestone { margin-bottom: .6rem; position: relative; }
+.milestone::before { content: ''; position: absolute; top: 1rem; left: calc(-1rem - 6px); width: 9px; height: 9px; border-radius: 50%; background: #4a8a7b; box-shadow: 0 0 0 3px white; }
+.milestone:last-child { margin-bottom: 0; }
+.chips, .evidence { display: flex; flex-wrap: wrap; align-items: baseline; gap: .28rem .5rem; margin-top: .52rem; font-size: .8rem; overflow-wrap: anywhere; }
+.chip { background: var(--green-soft); color: var(--green-dark); border-radius: 4px; padding: .13rem .43rem; }
+.evidence { color: var(--muted); }
+.evidence span { font-weight: 650; }
+.roadmap { display: grid; gap: .68rem; list-style: none; margin: 0; padding: 0; }
+.roadmap > li { display: grid; grid-template-columns: minmax(6rem, 8rem) minmax(0, 1fr); gap: .65rem; }
+.plan-date { margin-top: .82rem; font-size: .87rem; color: var(--muted); font-variant-numeric: tabular-nums; }
+.plan-status { border-radius: 5px; padding: .17rem .43rem; white-space: nowrap; font-size: .8rem; color: #515f5a; background: #edf0ee; }
+.plan-status.planned { color: #325a7d; background: #e8f0f8; }
+.plan-status.active { color: #7c581e; background: #f8edda; }
+.plan-status.done { color: var(--green-dark); background: var(--green-soft); }
+.deliverable { margin-top: .56rem; font-size: .86rem; white-space: pre-wrap; overflow-wrap: anywhere; }
+.deliverable strong { margin-right: .32rem; }
+
+dialog { max-width: calc(100vw - 1.5rem); max-height: calc(100dvh - 1.5rem); border: 1px solid var(--border); border-radius: var(--radius); background: #fff; padding: 0; color: var(--ink); box-shadow: 0 20px 70px #14272040; }
+dialog::backdrop { background: #162a23a6; }
+#project-editor { width: 820px; }
+.editor-shell { display: grid; gap: .8rem; padding: clamp(.95rem, 3vw, 1.35rem); }
+.editor-header, .editor-toolbar, .editor-item, .editor-item-actions, .editor-actions { display: flex; justify-content: space-between; align-items: flex-start; gap: .6rem; }
+.editor-header h2, .confirm-body h2 { font-size: 1.22rem; }
+.editor-nav { display: flex; flex-wrap: wrap; gap: .35rem; padding-block: .2rem .7rem; border-bottom: 1px solid var(--border); }
+.editor-tab[aria-pressed="true"] { background: var(--green-soft); border-color: #b3d1c5; color: var(--green-dark); }
+.editor-section, .editor-form, .editor-list { display: grid; gap: .72rem; }
+.editor-list { list-style: none; margin: 0; padding: 0; }
+.editor-item { padding: .7rem .75rem; border: 1px solid var(--border); border-radius: 7px; }
+.editor-item-copy { min-width: 0; overflow-wrap: anywhere; }
+.editor-item-actions { flex-wrap: wrap; flex-shrink: 0; }
+.editor-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .75rem; }
+.editor-field { display: grid; gap: .32rem; min-width: 0; font-size: .9rem; font-weight: 650; }
+.editor-field.wide { grid-column: 1 / -1; }
+.editor-field textarea { resize: vertical; min-height: 4.5rem; }
+.editor-actions { justify-content: flex-end; flex-wrap: wrap; }
+.editor-hint, .editor-empty { font-size: .86rem; color: var(--muted); }
+.editor-error { color: #a13234; overflow-wrap: anywhere; }
+.editor-status { color: var(--green-dark); font-size: .86rem; }
+.editor-ref-list { border: 1px solid var(--border); border-radius: 6px; margin: 0; min-width: 0; max-height: 9.5rem; overflow: auto; padding: .48rem .6rem; }
+.editor-ref-list label { display: block; overflow-wrap: anywhere; }
+.confirm-body { padding: 1.35rem; width: min(29rem, 100%); display: grid; gap: 1rem; }
+.confirm-actions { justify-content: flex-end; }
+.toast { position: fixed; z-index: 5; bottom: 1rem; right: 1rem; max-width: min(420px, calc(100vw - 2rem)); padding: .72rem 1rem; border-radius: 8px; background: #203d35; color: white; box-shadow: 0 8px 20px #1a302c28; overflow-wrap: anywhere; pointer-events: none; }
+.toast:not(.visible) { opacity: 0; }
+.noscript { padding: 1rem; }
+
+@media (max-width: 1000px) {
+  .shell { grid-template-columns: 174px minmax(0, 1fr); }
+  .rail { padding-inline: .7rem; }
+  .navigation a { gap: .48rem; padding-inline: .58rem; }
+}
+@media (max-width: 760px) {
+  .shell { display: block; }
+  .rail { position: static; height: auto; padding: .8rem .8rem .55rem; }
+  .brand { margin: 0 0 .65rem .2rem; }
+  .brand-mark { width: 32px; height: 32px; flex-basis: 32px; }
+  .navigation { display: flex; flex-wrap: wrap; gap: .2rem; }
+  .navigation a { font-size: .85rem; padding: .42rem .5rem; }
+  .navigation a span { font-size: 1rem; width: 1rem; }
+  .rail-status { padding: .46rem .3rem 0; }
+  main { padding-top: 1.35rem; }
+}
+@media (max-width: 520px) {
+  .period-band { grid-template-columns: minmax(0, 1fr); gap: .5rem; }
+  .editor-grid, .mind-map { grid-template-columns: 1fr; }
+  .mind-map { --join: .78rem; gap: .6rem; }
+  .mind-origin { width: fit-content; max-width: 100%; }
+  .mind-origin::after { width: 0; height: calc(.6rem + var(--joint-y)); top: 100%; inset-inline-start: .75rem; border-top: 0; border-inline-start: 1px solid var(--stem); }
+  .mind-tree { margin-inline-start: calc(.75rem + var(--join)); }
+  .panel-heading { flex-wrap: wrap; }
+  .record-heading { flex-wrap: wrap; }
+  .year-group, .roadmap > li { grid-template-columns: minmax(0, 1fr); gap: .35rem; }
+  .roadmap > li { padding-left: .65rem; border-left: 2px solid #dce9e2; }
+  .plan-date { margin-top: .12rem; }
+  .editor-item { flex-wrap: wrap; }
+}
+</style>
+  
+  
+  
+  
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到内容</a>
+  <div class="shell">
+    <aside class="rail">
+      <a class="brand" href="#overview" aria-label="研究图谱首页"><span class="brand-mark" aria-hidden="true">✳</span><span><strong>研究图谱</strong><small>Research Atlas</small></span></a>
+      <nav id="navigation" class="navigation" aria-label="项目视图">
+        <a href="#overview" data-view="overview"><span aria-hidden="true">◫</span>分类与进展</a>
+        <a href="#reviews" data-view="reviews"><span aria-hidden="true">▤</span>文献与分类</a>
+        <a href="#periods" data-view="periods"><span aria-hidden="true">◧</span>综述分期</a>
+        <a href="#timeline" data-view="timeline"><span aria-hidden="true">◷</span>进展时间线</a>
+        <a href="#plans" data-view="plans"><span aria-hidden="true">◇</span>研究计划</a>
+      </nav>
+      <a href="https://github.com/Zoey-lovereading/research-atlas" target="_blank" rel="noopener">Research Atlas · Zoey ↗</a><div class="rail-status"><span class="status-dot" aria-hidden="true"></span><span id="storage-status">项目保存在此浏览器</span></div>
+    </aside>
+    <div class="workspace">
+      <header class="topbar">
+        <span class="topbar-label">研究工作台</span>
+        <div class="topbar-actions">
+          <details class="project-menu" id="project-menu">
+            <summary class="button">项目 <span aria-hidden="true">⌄</span></summary>
+            <div class="menu-panel">
+              <button type="button" data-action="new">新建空白项目</button>
+              <button type="button" data-action="import">导入 JSON</button>
+              <button type="button" data-action="export">导出 JSON</button>
+              <button type="button" data-action="demo">载入线上版本</button>
+            </div>
+          </details>
+          <button type="button" class="button primary" data-edit="project">编辑项目</button>
+        </div>
+      </header>
+      <main id="main" tabindex="-1">
+        <div id="project-header"></div>
+        <section id="view" aria-label="当前项目视图"></section>
+      </main>
+    </div>
+  </div>
+  <input id="project-import" type="file" accept=".json,application/json" hidden>
+  <dialog id="project-editor" aria-label="编辑研究项目"></dialog>
+  <dialog id="replace-dialog" aria-labelledby="replace-title">
+    <form method="dialog" class="confirm-body">
+      <h2 id="replace-title">替换当前项目</h2>
+      <p id="replace-message"></p>
+      <div class="confirm-actions">
+        <button type="submit" value="cancel" class="button" autofocus>取消</button>
+        <button type="button" class="button" data-action="export">导出当前项目</button>
+        <button type="submit" value="replace" class="button primary">确认替换</button>
+      </div>
+    </form>
+  </dialog>
+  <div id="announcement" class="toast" role="status" aria-live="polite"></div>
+  <noscript><p class="noscript">启用 JavaScript 后即可使用研究图谱。</p></noscript>
+<script>window.ResearchAtlasDemo={
+  "version": 1,
+  "title": "AI 辅助天线机理分析与生成 · 五篇综述导读",
+  "description": "先读文献页前五篇综述，再按分支对照十篇原始研究。三年分期采用原始研究公开年份，空白表示未收录。两篇 IEEE 综述同属一个专题。光子学仅供方法迁移。未核实统一检索截止日。",
+  "reviews": [
+    {
+      "id": "s1",
+      "title": "Characteristic Modes – Progress, Overview, and Emerging Topics",
+      "authors": "Lau, Čapek & Hassan",
+      "year": 2022,
+      "url": "https://doi.org/10.1109/MAP.2022.3145719",
+      "summary": "综述 1 · IEEE Antennas and Propagation Magazine｜模式的物理意义与馈电选择。加入馈电可能改变原有模式。跨频跟踪有助于设计多频激励。"
+    },
+    {
+      "id": "s2",
+      "title": "Computational Aspects of Characteristic Mode Decomposition: An Overview",
+      "authors": "Čapek & Schab",
+      "year": 2022,
+      "url": "https://doi.org/10.1109/MAP.2021.3127527",
+      "summary": "综述 2 · IEEE Antennas and Propagation Magazine｜模态计算、收敛与跨频跟踪。数值精度和模态叠加收敛决定可用模式范围。"
+    },
+    {
+      "id": "s3",
+      "title": "Multiport Single Element MIMO Antenna Systems: A Review",
+      "authors": "Sheriff, Abdul Rahim, Chattha & Geok",
+      "year": 2023,
+      "url": "https://doi.org/10.3390/s23020747",
+      "summary": "综述 3 · Sensors｜共用辐射体、多端口与隔离机制。同一辐射体可以支持多端口，评价需结合端口与系统指标。"
+    },
+    {
+      "id": "s4",
+      "title": "A comprehensive review of AI and machine learning techniques in antenna design optimization and measurement",
+      "authors": "Gajbhiye, Singh & Sharma",
+      "year": 2025,
+      "url": "https://doi.org/10.1007/s44291-025-00084-9",
+      "summary": "综述 4 · Discover Electronics｜天线预测、优化与测量的任务分类。深度网络用于天线设计及性能建模，任务覆盖不同输入和目标。"
+    },
+    {
+      "id": "s5",
+      "title": "Deep learning in nano-photonics: inverse design and beyond",
+      "authors": "Wiecha, Arbouet, Girard & Muskens",
+      "year": 2021,
+      "url": "https://doi.org/10.1364/PRJ.415960",
+      "summary": "综述 5 · Photonics Research｜跨领域方法参照 · 从隐变量提取知识与逆向设计。综述展示了用低维表示探查响应复杂性和隐含物理概念的案例。"
+    },
+    {
+      "id": "r1",
+      "title": "Shape Synthesis Based on Topology Sensitivity",
+      "url": "https://arxiv.org/abs/1808.02479",
+      "year": 2018,
+      "authors": "Čapek、Jelínek、Gustafsson",
+      "summary": "用基函数评估局部拓扑变化。可评估局部变化的敏感度，避免对每个候选重新求逆。基函数支撑域与像素边界需要对齐。"
+    },
+    {
+      "id": "r2",
+      "title": "Characteristic Mode Analysis of a Ka-Band CPW-Slot-Couple Fed Patch Antenna with Enhanced Bandwidth and Gain",
+      "url": "https://www.mdpi.com/2079-9292/11/15/2395",
+      "year": 2022,
+      "authors": "Yang 等",
+      "summary": "寄生贴片开槽调近两个谐振。CM3 向 CM2 靠近，两个模式共同拓展工作带宽。可作为盲测案例，不能跨结构沿用编号。"
+    },
+    {
+      "id": "r3",
+      "title": "Inference-Time Physics-Guided Inverse Design of Pixelated Patch Antennas via EM-Video Diffusion",
+      "url": "https://ieeexplore.ieee.org/abstract/document/11675643/",
+      "year": 2026,
+      "authors": "M. Kim、J. Oh",
+      "summary": "在复近场序列上训练扩散先验。把场分布学习与推理时的设计目标分开。未据此验证显式模式编辑。"
+    },
+    {
+      "id": "r4",
+      "title": "Physics-Augmented Graph Transformers for Patch-Antenna Forward and Inverse Design",
+      "url": "https://arxiv.org/abs/2610.05004",
+      "year": 2026,
+      "authors": "Epstein、Nehemia、Suchowski、Wolf",
+      "summary": "复电流辅助监督连接几何与远场。在八万样本 CST 基准上，GPS+PAIS 的方向图 MSE 为 0.17，PSNR 为 19.67。仅为该任务报告值，不与 S₁₁ 误差比较。"
+    },
+    {
+      "id": "r5",
+      "title": "Wide band characteristic mode tracking utilizing far-field patterns",
+      "url": "https://portal.research.lu.se/en/publications/wide-band-characteristic-mode-tracking-utilizing-far-field-patter/",
+      "year": 2015,
+      "authors": "Zachary Miers、Buon Kiong Lau",
+      "summary": "用辐射方向图跟踪特征模。减少多个特征值匹配到同一电流的歧义。跨几何和近简并模式仍需单独检验。"
+    },
+    {
+      "id": "r6",
+      "title": "GNN-Based Electromagnetic Operator Learning for Wideband Antenna Analysis with Physics-Preserving Surface Current Representation",
+      "url": "https://doi.org/10.1109/CSRSWTC71154.2026.11669378",
+      "year": 2026,
+      "authors": "D. Qi 等",
+      "summary": "在导体表面学习宽频算子。将学习对象限制到导体表面，方便图卷积处理。需复核基板近似对频移的影响。"
+    },
+    {
+      "id": "r7",
+      "title": "Inversion-Free Evaluation of Nearest Neighbors in Method of Moments",
+      "url": "https://arxiv.org/abs/1902.05975",
+      "year": 2019,
+      "authors": "Čapek、Jelínek、Gustafsson",
+      "summary": "加速相邻构型的响应评估。可复用已有求解信息评估邻近构型。单独导出的 S 参数曲线不含所需矩阵。"
+    },
+    {
+      "id": "r8",
+      "title": "Novel Physics-Aware Attention-Based Machine Learning Approach for Mutual Coupling Modeling",
+      "url": "https://arxiv.org/abs/2507.09561",
+      "year": 2025,
+      "authors": "Can Wang 等",
+      "summary": "物理感知网络预测互阻抗。引入传播关系约束阵列互耦预测。注意力权重不能充当互阻抗。"
+    },
+    {
+      "id": "r9",
+      "title": "Array Synthesis in Terms of Characteristic Modes and Generalized Scattering Matrices",
+      "url": "https://arxiv.org/abs/2403.02046",
+      "year": 2024,
+      "authors": "Leonardo Mörlein、Dirk Manteuffel",
+      "summary": "在阵列综合中显式保留特征模。可在综合过程中计入阵元间的相互作用。阵元端口和贴片内部区域的定义不同。"
+    },
+    {
+      "id": "r10",
+      "title": "A Manifold-Based Framework for Coupling-Aware Surrogate Optimization of Antenna Arrays Using Characteristic Modes",
+      "url": "https://arxiv.org/abs/2605.23851",
+      "year": 2026,
+      "authors": "Leonardo Mörlein、Dirk Manteuffel",
+      "summary": "把特征模用于耦合感知代理优化。在考虑互耦的同时以模式信息组织优化变量。没有直接验证单贴片的拓扑生成。"
+    }
+  ],
+  "categories": [
+    {
+      "id": "c1",
+      "name": "宽频复电流表征",
+      "description": "保留受激表面电流的幅相、馈电参考和网格面积。比较跨频重建与远场重建，检查模型是否利用了电流的空间对应关系。",
+      "parentId": ""
+    },
+    {
+      "id": "c2",
+      "name": "工作模式与谐振",
+      "description": "沿频率跟踪模式，用远场和电流重叠交叉核对。区分匹配谷、输入电抗过零和特征值过零。",
+      "parentId": ""
+    },
+    {
+      "id": "c3",
+      "name": "结构干预与电流路径",
+      "description": "编辑枝节、缝隙和导体桥，测量同一模式的频移与电流重排，检验强电流区域是否决定谐振。",
+      "parentId": ""
+    },
+    {
+      "id": "c4",
+      "name": "耦合与模态综合",
+      "description": "从多端口阻抗和散射矩阵研究阵列互耦。向单贴片迁移时，用间距扫描和局部场验证区域之间的相互作用。",
+      "parentId": ""
+    },
+    {
+      "id": "c5",
+      "name": "机理引导的新结构生成",
+      "description": "比较方向图、复近场和显式模式条件。生成拓扑不同的结构后，独立复算模式、效率与扰动响应。",
+      "parentId": ""
+    }
+  ],
+  "mappings": [
+    {
+      "reviewId": "s1",
+      "categoryId": "c2",
+      "section": "§III · Myth 2、3",
+      "mechanism": "结构本征模式与实际馈电的关系",
+      "observation": "对读方法 · 比较有无馈电的模式形状和加权贡献",
+      "finding": "加入馈电可能改变原有模式。跨频跟踪有助于设计多频激励。",
+      "note": "本项目建议 · 将无激励 PEC 与受激铜模型分开验证。"
+    },
+    {
+      "reviewId": "s1",
+      "categoryId": "c3",
+      "section": "§III · Myth 2，文献 [32] 附近",
+      "mechanism": "馈电构件也会改变边界条件",
+      "observation": "对读方法 · 改变馈电位置并保留未改动的参照解",
+      "finding": "馈电综合需要考虑新增结构对模式的扰动。",
+      "note": "本项目建议 · 把馈电编辑和辐射片编辑分组。"
+    },
+    {
+      "reviewId": "s1",
+      "categoryId": "c4",
+      "section": "§III · Myth 4",
+      "mechanism": "模态远场正交性的含义",
+      "observation": "对读方法 · 比较多种分解下的场内积",
+      "finding": "正交远场分解不具有唯一性。",
+      "note": "本项目建议 · 不能仅凭远场正交宣称端口解耦。"
+    },
+    {
+      "reviewId": "s2",
+      "categoryId": "c1",
+      "section": "§III、§IV.B–C",
+      "mechanism": "矩阵离散、动态范围和截断",
+      "observation": "对读方法 · 逐渐增加保留模态，检查电流重建残差",
+      "finding": "数值精度和模态叠加收敛决定可用模式范围。",
+      "note": "本项目建议 · 分别测量电流与远场重建误差。"
+    },
+    {
+      "reviewId": "s2",
+      "categoryId": "c2",
+      "section": "§V Tracking，图示及文献 [42]",
+      "mechanism": "相关性配对与对称性约束",
+      "observation": "对读方法 · 检查相邻频率配对和交叉附近的特征值轨迹",
+      "finding": "模式跟踪存在物理约束，简单编号或相关性可能引起误配。",
+      "note": "本项目建议 · 近简并处比较子空间，对照原始研究 r5。"
+    },
+    {
+      "reviewId": "s3",
+      "categoryId": "c4",
+      "section": "§2、§4.1",
+      "mechanism": "共用导体时的不同激励路径",
+      "observation": "对读方法 · 对比单辐射体双端口构型的隔离及相关性",
+      "finding": "同一辐射体可以支持多端口，评价需结合端口与系统指标。",
+      "note": "本项目建议 · 内部区域缺少天然端口，不能直接套用 S₂₁。"
+    },
+    {
+      "reviewId": "s3",
+      "categoryId": "c3",
+      "section": "§4.1 · 双端口实例",
+      "mechanism": "端口布局与隔离结构",
+      "observation": "对读方法 · 对照不同共享辐射体和馈电构型",
+      "finding": "隔离技术与具体布局相关，跨论文的频段和尺寸不统一。",
+      "note": "本项目建议 · 固定几何与频段后扫描间距，避免跨论文直接排名。"
+    },
+    {
+      "reviewId": "s4",
+      "categoryId": "c1",
+      "section": "§2.1、§3.1",
+      "mechanism": "深度网络学习结构与响应的映射",
+      "observation": "对读方法 · 区分输入结构、监督量和评估指标",
+      "finding": "深度网络用于天线设计及性能建模，任务覆盖不同输入和目标。",
+      "note": "本项目建议 · 增加仅频谱监督对照，检验复电流监督的额外价值。"
+    },
+    {
+      "reviewId": "s4",
+      "categoryId": "c5",
+      "section": "§2.2–2.5、§3.2",
+      "mechanism": "强化学习与群体优化",
+      "observation": "对读方法 · 区分顺序决策、群体搜索和代理回归",
+      "finding": "不同算法承担搜索或预测任务，不能只按模型名称比较。",
+      "note": "本项目建议 · 等全波调用预算比较搜索与生成。"
+    },
+    {
+      "reviewId": "s5",
+      "categoryId": "c1",
+      "section": "图 6b–d，文献 [116–117]",
+      "mechanism": "瓶颈层与隐含物理概念",
+      "observation": "对读方法 · 改变隐层维度和几何参数，追踪激活变化",
+      "finding": "综述展示了用低维表示探查响应复杂性和隐含物理概念的案例。",
+      "note": "本项目建议 · 隐变量与天线模式的对应关系需要独立验证。"
+    },
+    {
+      "reviewId": "s5",
+      "categoryId": "c3",
+      "section": "图 6b，文献 [116]",
+      "mechanism": "参数变化与潜变量响应",
+      "observation": "对读方法 · 比较不同设计变化对应的瓶颈神经元响应",
+      "finding": "激活变化可提示哪些参数影响预测。",
+      "note": "本项目建议 · 用未参与训练的局部编辑复算检验解释。"
+    },
+    {
+      "reviewId": "s5",
+      "categoryId": "c5",
+      "section": "§2.A–B、图 6a、6e",
+      "mechanism": "代理搜索、直接逆向和可实现响应空间",
+      "observation": "对读方法 · 检查生成结构经独立正向求解后的响应",
+      "finding": "综述区分了代理辅助优化与直接反演，也展示了探索可实现响应范围的方法。",
+      "note": "本项目建议 · 光学案例不提供 GHz 像素天线的达标率。"
+    },
+    {
+      "reviewId": "r1",
+      "categoryId": "c3",
+      "section": "Abstract",
+      "mechanism": "以矩量法基函数作为自由度",
+      "observation": "计算移除局部自由度后的目标变化",
+      "finding": "可评估局部变化的敏感度，避免对每个候选重新求逆。",
+      "note": "基函数支撑域与像素边界需要对齐。"
+    },
+    {
+      "reviewId": "r2",
+      "categoryId": "c2",
+      "section": "§2.2 Characteristic Mode Analysis 及摘要",
+      "mechanism": "利用槽引入感性加载",
+      "observation": "对照开槽前后模态频率、表面电流与带宽",
+      "finding": "CM3 向 CM2 靠近，两个模式共同拓展工作带宽。",
+      "note": "可作为盲测案例，不能跨结构沿用编号。"
+    },
+    {
+      "reviewId": "r2",
+      "categoryId": "c3",
+      "section": "§2.2 Characteristic Mode Analysis 及摘要",
+      "mechanism": "利用槽引入感性加载",
+      "observation": "对照开槽前后模态频率、表面电流与带宽",
+      "finding": "CM3 向 CM2 靠近，两个模式共同拓展工作带宽。",
+      "note": "可作为盲测案例，不能跨结构沿用编号。"
+    },
+    {
+      "reviewId": "r3",
+      "categoryId": "c5",
+      "section": "会议摘要，EM-video 与 TreeG",
+      "mechanism": "把不同频率的复切向近场排列为序列",
+      "observation": "推理时用物理算子评价去噪路径",
+      "finding": "把场分布学习与推理时的设计目标分开。",
+      "note": "未据此验证显式模式编辑。"
+    },
+    {
+      "reviewId": "r3",
+      "categoryId": "c1",
+      "section": "会议摘要，EM-video 与 TreeG",
+      "mechanism": "把不同频率的复切向近场排列为序列",
+      "observation": "推理时用物理算子评价去噪路径",
+      "finding": "把场分布学习与推理时的设计目标分开。",
+      "note": "未据此验证显式模式编辑。"
+    },
+    {
+      "reviewId": "r4",
+      "categoryId": "c1",
+      "section": "项目论文第 1 页 Abstract",
+      "mechanism": "图网络在网格节点预测复电流",
+      "observation": "打乱电流对应关系和非物理辅助任务对照",
+      "finding": "在八万样本 CST 基准上，GPS+PAIS 的方向图 MSE 为 0.17，PSNR 为 19.67。",
+      "note": "仅为该任务报告值，不与 S₁₁ 误差比较。"
+    },
+    {
+      "reviewId": "r4",
+      "categoryId": "c5",
+      "section": "项目论文第 1 页 Abstract",
+      "mechanism": "图网络在网格节点预测复电流",
+      "observation": "打乱电流对应关系和非物理辅助任务对照",
+      "finding": "在八万样本 CST 基准上，GPS+PAIS 的方向图 MSE 为 0.17，PSNR 为 19.67。",
+      "note": "仅为该任务报告值，不与 S₁₁ 误差比较。"
+    },
+    {
+      "reviewId": "r5",
+      "categoryId": "c2",
+      "section": "Abstract",
+      "mechanism": "跨频率比较模态远场",
+      "observation": "计算远场方向图互相关",
+      "finding": "减少多个特征值匹配到同一电流的歧义。",
+      "note": "跨几何和近简并模式仍需单独检验。"
+    },
+    {
+      "reviewId": "r6",
+      "categoryId": "c1",
+      "section": "会议摘要，MoM 与 RWG",
+      "mechanism": "用等效介电常数近似基板",
+      "observation": "在二维导体表面以 RWG 基函数表示电流",
+      "finding": "将学习对象限制到导体表面，方便图卷积处理。",
+      "note": "需复核基板近似对频移的影响。"
+    },
+    {
+      "reviewId": "r7",
+      "categoryId": "c3",
+      "section": "Abstract",
+      "mechanism": "利用矩阵低秩更新",
+      "observation": "比较相邻拓扑的矩量法解",
+      "finding": "可复用已有求解信息评估邻近构型。",
+      "note": "单独导出的 S 参数曲线不含所需矩阵。"
+    },
+    {
+      "reviewId": "r8",
+      "categoryId": "c4",
+      "section": "Abstract",
+      "mechanism": "把格林函数信息引入自适应损失",
+      "observation": "在线性偶极子阵列上预测阻抗矩阵",
+      "finding": "引入传播关系约束阵列互耦预测。",
+      "note": "注意力权重不能充当互阻抗。"
+    },
+    {
+      "reviewId": "r9",
+      "categoryId": "c4",
+      "section": "Abstract",
+      "mechanism": "结合特征模与广义散射矩阵",
+      "observation": "以阵元模态辐射响应描述阵列",
+      "finding": "可在综合过程中计入阵元间的相互作用。",
+      "note": "阵元端口和贴片内部区域的定义不同。"
+    },
+    {
+      "reviewId": "r9",
+      "categoryId": "c2",
+      "section": "Abstract",
+      "mechanism": "结合特征模与广义散射矩阵",
+      "observation": "以阵元模态辐射响应描述阵列",
+      "finding": "可在综合过程中计入阵元间的相互作用。",
+      "note": "阵元端口和贴片内部区域的定义不同。"
+    },
+    {
+      "reviewId": "r10",
+      "categoryId": "c4",
+      "section": "Abstract",
+      "mechanism": "对模态表示进行流形建模",
+      "observation": "在阵列综合中使用代理优化",
+      "finding": "在考虑互耦的同时以模式信息组织优化变量。",
+      "note": "没有直接验证单贴片的拓扑生成。"
+    },
+    {
+      "reviewId": "r10",
+      "categoryId": "c5",
+      "section": "Abstract",
+      "mechanism": "对模态表示进行流形建模",
+      "observation": "在阵列综合中使用代理优化",
+      "finding": "在考虑互耦的同时以模式信息组织优化变量。",
+      "note": "没有直接验证单贴片的拓扑生成。"
+    }
+  ],
+  "milestones": [
+    {
+      "id": "m1",
+      "title": "用基函数评估局部拓扑变化",
+      "date": "2018",
+      "description": "以矩量法基函数作为自由度。计算移除局部自由度后的目标变化。",
+      "categoryIds": [
+        "c3"
+      ],
+      "reviewIds": [
+        "r1"
+      ],
+      "url": "https://arxiv.org/abs/1808.02479",
+      "baseline": "逐像素改变几何",
+      "magnitude": "可评估局部变化的敏感度，避免对每个候选重新求逆。",
+      "sourceLocator": "Shape Synthesis Based on Topology Sensitivity · Abstract"
+    },
+    {
+      "id": "m2",
+      "title": "寄生贴片开槽调近两个谐振",
+      "date": "2022",
+      "description": "利用槽引入感性加载。对照开槽前后模态频率、表面电流与带宽。",
+      "categoryIds": [
+        "c2",
+        "c3"
+      ],
+      "reviewIds": [
+        "r2"
+      ],
+      "url": "https://www.mdpi.com/2079-9292/11/15/2395",
+      "baseline": "原有 CM2 与 CM3 频率分离",
+      "magnitude": "CM3 向 CM2 靠近，两个模式共同拓展工作带宽。",
+      "sourceLocator": "Characteristic Mode Analysis of a Ka-Band CPW-Slot-Couple Fed Patch Antenna with Enhanced Bandwidth and Gain · §2.2 Characteristic Mode Analysis 及摘要"
+    },
+    {
+      "id": "m3",
+      "title": "在复近场序列上训练扩散先验",
+      "date": "2026",
+      "description": "把不同频率的复切向近场排列为序列。推理时用物理算子评价去噪路径。",
+      "categoryIds": [
+        "c5",
+        "c1"
+      ],
+      "reviewIds": [
+        "r3"
+      ],
+      "url": "https://ieeexplore.ieee.org/abstract/document/11675643/",
+      "baseline": "在像素几何上直接生成",
+      "magnitude": "把场分布学习与推理时的设计目标分开。",
+      "sourceLocator": "Inference-Time Physics-Guided Inverse Design of Pixelated Patch Antennas via EM-Video Diffusion · 会议摘要，EM-video 与 TreeG"
+    },
+    {
+      "id": "m4",
+      "title": "复电流辅助监督连接几何与远场",
+      "date": "2026",
+      "description": "图网络在网格节点预测复电流。打乱电流对应关系和非物理辅助任务对照。",
+      "categoryIds": [
+        "c1",
+        "c5"
+      ],
+      "reviewIds": [
+        "r4"
+      ],
+      "url": "https://arxiv.org/abs/2610.05004",
+      "baseline": "直接回归辐射方向图",
+      "magnitude": "在八万样本 CST 基准上，GPS+PAIS 的方向图 MSE 为 0.17，PSNR 为 19.67。",
+      "sourceLocator": "Physics-Augmented Graph Transformers for Patch-Antenna Forward and Inverse Design · 项目论文第 1 页 Abstract"
+    },
+    {
+      "id": "m5",
+      "title": "用辐射方向图跟踪特征模",
+      "date": "2015",
+      "description": "跨频率比较模态远场。计算远场方向图互相关。",
+      "categoryIds": [
+        "c2"
+      ],
+      "reviewIds": [
+        "r5"
+      ],
+      "url": "https://portal.research.lu.se/en/publications/wide-band-characteristic-mode-tracking-utilizing-far-field-patter/",
+      "baseline": "仅按特征电流相关性配对",
+      "magnitude": "减少多个特征值匹配到同一电流的歧义。",
+      "sourceLocator": "Wide band characteristic mode tracking utilizing far-field patterns · Abstract"
+    },
+    {
+      "id": "m6",
+      "title": "在导体表面学习宽频算子",
+      "date": "2026",
+      "description": "用等效介电常数近似基板。在二维导体表面以 RWG 基函数表示电流。",
+      "categoryIds": [
+        "c1"
+      ],
+      "reviewIds": [
+        "r6"
+      ],
+      "url": "https://doi.org/10.1109/CSRSWTC71154.2026.11669378",
+      "baseline": "介质体离散增加未知量",
+      "magnitude": "将学习对象限制到导体表面，方便图卷积处理。",
+      "sourceLocator": "GNN-Based Electromagnetic Operator Learning for Wideband Antenna Analysis with Physics-Preserving Surface Current Representation · 会议摘要，MoM 与 RWG"
+    },
+    {
+      "id": "m7",
+      "title": "加速相邻构型的响应评估",
+      "date": "2019",
+      "description": "利用矩阵低秩更新。比较相邻拓扑的矩量法解。",
+      "categoryIds": [
+        "c3"
+      ],
+      "reviewIds": [
+        "r7"
+      ],
+      "url": "https://arxiv.org/abs/1902.05975",
+      "baseline": "每次编辑重新求解矩阵",
+      "magnitude": "可复用已有求解信息评估邻近构型。",
+      "sourceLocator": "Inversion-Free Evaluation of Nearest Neighbors in Method of Moments · Abstract"
+    },
+    {
+      "id": "m8",
+      "title": "物理感知网络预测互阻抗",
+      "date": "2025",
+      "description": "把格林函数信息引入自适应损失。在线性偶极子阵列上预测阻抗矩阵。",
+      "categoryIds": [
+        "c4"
+      ],
+      "reviewIds": [
+        "r8"
+      ],
+      "url": "https://arxiv.org/abs/2507.09561",
+      "baseline": "从几何直接学习耦合响应",
+      "magnitude": "引入传播关系约束阵列互耦预测。",
+      "sourceLocator": "Novel Physics-Aware Attention-Based Machine Learning Approach for Mutual Coupling Modeling · Abstract"
+    },
+    {
+      "id": "m9",
+      "title": "在阵列综合中显式保留特征模",
+      "date": "2024",
+      "description": "结合特征模与广义散射矩阵。以阵元模态辐射响应描述阵列。",
+      "categoryIds": [
+        "c4",
+        "c2"
+      ],
+      "reviewIds": [
+        "r9"
+      ],
+      "url": "https://arxiv.org/abs/2403.02046",
+      "baseline": "阵元间互耦影响合成场",
+      "magnitude": "可在综合过程中计入阵元间的相互作用。",
+      "sourceLocator": "Array Synthesis in Terms of Characteristic Modes and Generalized Scattering Matrices · Abstract"
+    },
+    {
+      "id": "m10",
+      "title": "把特征模用于耦合感知代理优化",
+      "date": "2026",
+      "description": "对模态表示进行流形建模。在阵列综合中使用代理优化。",
+      "categoryIds": [
+        "c4",
+        "c5"
+      ],
+      "reviewIds": [
+        "r10"
+      ],
+      "url": "https://arxiv.org/abs/2605.23851",
+      "baseline": "直接在阵列设计参数中搜索",
+      "magnitude": "在考虑互耦的同时以模式信息组织优化变量。",
+      "sourceLocator": "A Manifold-Based Framework for Coupling-Aware Surrogate Optimization of Antenna Arrays Using Characteristic Modes · Abstract"
+    }
+  ],
+  "plans": [
+    {
+      "id": "p0",
+      "title": "01　核对受激电流和场数据",
+      "date": "",
+      "categoryIds": [
+        "c1",
+        "c2"
+      ],
+      "reviewIds": [
+        "r4",
+        "r6",
+        "s1",
+        "s2"
+      ],
+      "description": "检查现有七个结构的导出项。补齐馈电参考、复电流、网格和收敛信息，分开保存 PEC 模态与铜损耗受激解。",
+      "status": "planned",
+      "deliverable": "样本清单和单例宽频电流图"
+    },
+    {
+      "id": "p1",
+      "title": "02　盲测双模展宽",
+      "date": "",
+      "categoryIds": [
+        "c2",
+        "c3"
+      ],
+      "reviewIds": [
+        "r2",
+        "r5",
+        "s1",
+        "s2"
+      ],
+      "description": "隐藏开槽后的曲线，先预测哪个模式移动。用远场重叠核对配对，并分别标出匹配谷和特征值过零点。",
+      "status": "planned",
+      "deliverable": "开槽前后模式轨迹和预测误差"
+    },
+    {
+      "id": "p2",
+      "title": "03　比较热点与真正影响谐振的区域",
+      "date": "",
+      "categoryIds": [
+        "c3",
+        "c1"
+      ],
+      "reviewIds": [
+        "r1",
+        "r7",
+        "s1",
+        "s3",
+        "s5"
+      ],
+      "description": "三副天线分别做原型、A、B、AB 和同面积对照。比较切断与延长后的频移方向，模式消失单列。",
+      "status": "planned",
+      "deliverable": "15 个受激算例及效应表"
+    },
+    {
+      "id": "p3",
+      "title": "04　从宽频电流学习模式",
+      "date": "",
+      "categoryIds": [
+        "c1",
+        "c2"
+      ],
+      "reviewIds": [
+        "r4",
+        "r5",
+        "r6",
+        "s2",
+        "s4",
+        "s5"
+      ],
+      "description": "扩大样本后按母结构分组留出。比较 SVD、矢量拟合和自监督重建，核查相位、模式稳定性及跨拓扑迁移。",
+      "status": "idea",
+      "deliverable": "留出频点误差、模式图谱与失败样本"
+    },
+    {
+      "id": "p4",
+      "title": "05　核验耦合解释",
+      "date": "",
+      "categoryIds": [
+        "c4",
+        "c3"
+      ],
+      "reviewIds": [
+        "r8",
+        "r9",
+        "r10",
+        "s1",
+        "s2",
+        "s3"
+      ],
+      "description": "扫寄生间距，用近场和联合编辑检验耦合解释。报告可替代模型，避免将非加性直接当作耦合系数。",
+      "status": "idea",
+      "deliverable": "带置信范围的区域与模式关联图"
+    },
+    {
+      "id": "p5",
+      "title": "06　保留机理，改变拓扑",
+      "date": "",
+      "categoryIds": [
+        "c5",
+        "c2"
+      ],
+      "reviewIds": [
+        "r3",
+        "r4",
+        "r10",
+        "s4",
+        "s5"
+      ],
+      "description": "比较等预算 S₁₁、场和模式条件生成。独立复算后再次编辑目标区域，检查一个模式移动时另一个是否稳定。",
+      "status": "idea",
+      "deliverable": "全波机理符合率、非目标漂移和拓扑多样性"
+    }
+  ]
+};
+(() => {
+  'use strict';
+
+  const planStatuses = new Set(['idea', 'planned', 'active', 'done']);
+
+  function record(value, label) {
+    if (value === null || typeof value !== 'object' || Array.isArray(value)) {
+      throw new Error(`${label}需要是一个对象。`);
+    }
+    return value;
+  }
+
+  function list(value, label) {
+    if (!Array.isArray(value)) throw new Error(`${label}需要是一个列表。`);
+    return value;
+  }
+
+  function text(value, label, required = false) {
+    if (value == null && !required) return '';
+    if (typeof value !== 'string') throw new Error(`${label}需要是文本。`);
+    const trimmed = value.trim();
+    if (required && !trimmed) throw new Error(`请填写${label}。`);
+    return trimmed;
+  }
+
+  function identifier(value, label) {
+    const id = text(value, label, true);
+    if (/[\u0000-\u001f\u007f]/.test(id)) throw new Error(`${label}包含控制字符。`);
+    return id;
+  }
+
+  function link(value, label) {
+    const url = text(value, label);
+    if (!url) return '';
+    try {
+      const parsed = new URL(url);
+      if (/^https?:\/\//i.test(url) && ['https:', 'http:'].includes(parsed.protocol)) {
+        return parsed.href;
+      }
+    } catch {
+      // The same field-specific message covers malformed and unsupported links.
+    }
+    throw new Error(`${label}需要是完整的 HTTP 或 HTTPS 链接。`);
+  }
+
+  function year(value, label) {
+    if (value == null || value === '') return null;
+    if (!Number.isInteger(value) || value < 1 || value > 9999) {
+      throw new Error(`${label}需要是 1 至 9999 之间的整数。`);
+    }
+    return value;
+  }
+
+  function date(value, label, required = false) {
+    const input = text(value, label, required);
+    if (!input) return '';
+    const formatError = `${label}需要是有效日期，格式为 YYYY、YYYY-MM 或 YYYY-MM-DD。`;
+    const parts = /^(\d{4})(?:-(\d{2})(?:-(\d{2}))?)?$/.exec(input);
+    if (!parts) throw new Error(formatError);
+    const [, yearText, monthText = '01', dayText = '01'] = parts;
+    const [y, m, d] = [yearText, monthText, dayText].map(Number);
+    const leap = y % 4 === 0 && (y % 100 !== 0 || y % 400 === 0);
+    const daysPerMonth = [31, leap ? 29 : 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31];
+    if (!y || m < 1 || m > 12 || d < 1 || d > daysPerMonth[m - 1]) throw new Error(formatError);
+    return input;
+  }
+
+  function entries(value, label, normalize) {
+    return list(value, label).map((item, index) => {
+      const context = `${label}第 ${index + 1} 条的`;
+      return normalize(record(item, `${label}第 ${index + 1} 条`), context);
+    });
+  }
+
+  function unique(items, key, label) {
+    const seen = new Set();
+    for (const item of items) {
+      const value = key(item);
+      if (seen.has(value)) throw new Error(`${label}重复：${value}。`);
+      seen.add(value);
+    }
+    return seen;
+  }
+
+  function reference(value, knownIds, label) {
+    if (!knownIds.has(value)) throw new Error(`${label}引用了不存在的编号「${value}」。`);
+    return value;
+  }
+
+  function references(value, knownIds, label) {
+    const ids = list(value ?? [], label).map(id => text(id, `${label}编号`, true));
+    unique(ids, id => id, `${label}编号`);
+    return ids.map(id => reference(id, knownIds, label));
+  }
+
+  function checkCategoryParents(categories, categoryIds) {
+    const parents = new Map(categories.map(({id, parentId, name}) => [
+      id, parentId ? reference(parentId, categoryIds, `分类「${name}」的上级分类`) : '',
+    ]));
+    const checked = new Set();
+    for (const {id, name} of categories) {
+      const path = new Set();
+      let currentId = id;
+      while (currentId && !checked.has(currentId)) {
+        if (path.has(currentId)) throw new Error(`分类「${name}」的上级分类形成了循环。`);
+        path.add(currentId);
+        currentId = parents.get(currentId);
+      }
+      for (const visitedId of path) checked.add(visitedId);
+    }
+  }
+
+  function validate(raw) {
+    const dataset = record(raw, '研究库');
+    if (dataset.version !== 1) throw new Error('仅支持版本 1 的研究库数据。');
+    const title = text(dataset.title, '研究库名称', true);
+    const description = text(dataset.description, '研究库简介');
+
+    const reviews = entries(dataset.reviews, '综述', (item, context) => ({
+      id: identifier(item.id, `${context}编号`),
+      title: text(item.title, `${context}标题`, true),
+      year: year(item.year, `${context}发表年份`),
+      authors: text(item.authors, `${context}作者`),
+      url: link(item.url, `${context}来源链接`),
+      summary: text(item.summary, `${context}摘要或阅读笔记`),
+    }));
+    const reviewIds = unique(reviews, item => item.id, '综述编号');
+
+    const categories = entries(dataset.categories, '分类', (item, context) => ({
+      id: identifier(item.id, `${context}编号`),
+      name: text(item.name, `${context}名称`, true),
+      description: text(item.description, `${context}描述`),
+      parentId: text(item.parentId, `${context}上级分类编号`),
+    }));
+    const categoryIds = unique(categories, item => item.id, '分类编号');
+    checkCategoryParents(categories, categoryIds);
+
+    const mappings = entries(dataset.mappings, '归类记录', (item, context) => ({
+      reviewId: reference(text(item.reviewId, `${context}综述编号`, true), reviewIds, `${context}综述`),
+      categoryId: reference(text(item.categoryId, `${context}分类编号`, true), categoryIds, `${context}分类`),
+      section: text(item.section, `${context}来源章节`),
+      mechanism: text(item.mechanism, `${context}机制解释`),
+      observation: text(item.observation, `${context}观测或验证`),
+      finding: text(item.finding, `${context}主要发现`),
+      note: text(item.note, `${context}笔记`),
+    }));
+    unique(mappings, ({reviewId, categoryId, section}) => JSON.stringify([
+      reviewId, categoryId, section,
+    ]), '同一综述、分类和章节的归类记录');
+
+    const milestones = entries(dataset.milestones, '研究进展', (item, context) => ({
+      id: identifier(item.id, `${context}编号`),
+      title: text(item.title, `${context}标题`, true),
+      date: date(item.date, `${context}日期`, true),
+      description: text(item.description, `${context}描述`),
+      baseline: text(item.baseline, `${context}研究起点`),
+      magnitude: text(item.magnitude, `${context}进展幅度`),
+      sourceLocator: text(item.sourceLocator, `${context}来源位置`),
+      categoryIds: references(item.categoryIds, categoryIds, `${context}分类`),
+      reviewIds: references(item.reviewIds, reviewIds, `${context}综述`),
+      url: link(item.url, `${context}来源链接`),
+    }));
+    unique(milestones, item => item.id, '研究进展编号');
+
+    const plans = entries(dataset.plans, '研究计划', (item, context) => {
+      const status = text(item.status, `${context}状态`, true);
+      if (!planStatuses.has(status)) {
+        throw new Error(`${context}状态需要是 idea、planned、active 或 done。`);
+      }
+      return {
+        id: identifier(item.id, `${context}编号`),
+        title: text(item.title, `${context}标题`, true),
+        date: date(item.date, `${context}目标日期`),
+        description: text(item.description, `${context}描述`),
+        categoryIds: references(item.categoryIds, categoryIds, `${context}分类`),
+        reviewIds: references(item.reviewIds, reviewIds, `${context}综述`),
+        status,
+        deliverable: text(item.deliverable, `${context}交付物`),
+      };
+    });
+    unique(plans, item => item.id, '研究计划编号');
+
+    return {version: 1, title, description, reviews, categories, mappings, milestones, plans};
+  }
+
+  function blank() {
+    return {
+      version: 1, title: '未命名研究库', description: '', reviews: [], categories: [],
+      mappings: [], milestones: [], plans: [],
+    };
+  }
+
+  window.ResearchAtlasModel = {
+    validate,
+    blank,
+    demo: () => validate(window.ResearchAtlasDemo),
+  };
+})();
+
+(function () {
+  'use strict';
+
+  const tabs = {
+    settings: { label: '项目设置' },
+    reviews: { label: '来源文献', singular: '文献', empty: '先添加一篇综述或原始研究论文，记录出处和研究主题。' },
+    categories: { label: '分类', singular: '分类', empty: '从文献目录导入分类，或先手动建立一个分类。' },
+    mappings: { label: '分类证据', singular: '证据', empty: '把文献章节与分类对应起来，再记录机制、观测方法和研究结果。' },
+    milestones: { label: '研究进展', singular: '进展', empty: '记录一项已有研究进展，并关联分类和来源。' },
+    plans: { label: '研究计划', singular: '计划', empty: '记录一个待研究的问题、预计时间和交付成果。' },
+  };
+  const statuses = { idea: '构想', planned: '已计划', active: '进行中', done: '已完成' };
+
+  function element(tag, className, text) {
+    const node = document.createElement(tag);
+    if (className) node.className = className;
+    if (text !== undefined) node.textContent = text;
+    return node;
+  }
+
+  function button(text, variant, action) {
+    const node = element('button', `button ${variant} button-${variant}`, text);
+    node.type = 'button';
+    if (action) node.addEventListener('click', action);
+    return node;
+  }
+
+  function categoryPath(project, id) {
+    const names = [];
+    const seen = new Set();
+    let category = project.categories.find(item => item.id === id);
+    while (category && !seen.has(category.id)) {
+      seen.add(category.id);
+      names.unshift(category.name);
+      const parentId = category.parentId;
+      category = project.categories.find(item => item.id === parentId);
+    }
+    return names.join(' / ');
+  }
+
+  function isDescendant(project, candidate, ancestorId) {
+    let category = candidate;
+    while (category) {
+      if (category.id === ancestorId) return true;
+      const parentId = category.parentId;
+      category = project.categories.find(item => item.id === parentId);
+    }
+    return false;
+  }
+
+  function makeId(project, collection) {
+    const prefix = { reviews: 'review', categories: 'category', milestones: 'milestone', plans: 'plan' }[collection];
+    let id;
+    do {
+      const suffix = window.crypto?.randomUUID?.() || Math.random().toString(36).slice(2);
+      id = `${prefix}-${suffix}`;
+    } while (project[collection].some(item => item.id === id));
+    return id;
+  }
+
+  function titleFor(project, section, item) {
+    if (section === 'categories') return categoryPath(project, item.id);
+    if (section === 'mappings') {
+      const review = project.reviews.find(source => source.id === item.reviewId);
+      return `${review.title} → ${categoryPath(project, item.categoryId)}`;
+    }
+    return item.title;
+  }
+
+  function detailFor(section, item) {
+    if (section === 'reviews') return [item.year, item.authors, item.summary].filter(Boolean).join(' · ');
+    if (section === 'mappings') {
+      const evidence = [item.mechanism && '机制', item.observation && '观测方法', item.finding && '研究结果'].filter(Boolean);
+      return [item.section, evidence.length ? `已记录${evidence.join('、')}` : '待补充证据', item.note].filter(Boolean).join(' · ');
+    }
+    if (section === 'milestones') return [item.date, item.description].filter(Boolean).join(' · ');
+    if (section === 'plans') return [item.date, statuses[item.status], item.deliverable || item.description].filter(Boolean).join(' · ');
+    return item.description;
+  }
+
+  function removeEntry(project, section, index) {
+    const [removed] = project[section].splice(index, 1);
+    if (section === 'reviews') {
+      project.mappings = project.mappings.filter(item => item.reviewId !== removed.id);
+      for (const item of [...project.milestones, ...project.plans]) {
+        item.reviewIds = item.reviewIds.filter(id => id !== removed.id);
+      }
+    }
+    if (section === 'categories') {
+      for (const item of project.categories) {
+        if (item.parentId === removed.id) item.parentId = removed.parentId;
+      }
+      project.mappings = project.mappings.filter(item => item.categoryId !== removed.id);
+      for (const item of [...project.milestones, ...project.plans]) {
+        item.categoryIds = item.categoryIds.filter(id => id !== removed.id);
+      }
+    }
+  }
+
+  function importHeadings(project, { reviewId, parentId, headings }) {
+    const stack = [];
+    let addedCategories = 0;
+    let addedMappings = 0;
+    const normalizedName = name => name.normalize('NFKC').replace(/\s+/g, ' ').toLowerCase();
+
+    for (const line of headings.split(/\r?\n/)) {
+      const trimmed = line.trim();
+      if (!trimmed) continue;
+      const markdown = trimmed.match(/^(#{1,6})\s+(.+?)(?:\s+#+)?$/u);
+      const heading = markdown ? markdown[2] : trimmed;
+      const number = heading.match(/^(\d+(?:[.．]\d+)*)(?:[.、．)])?\s+/u);
+      const level = markdown?.[1].length || (number ? number[1].split(/[.．]/u).length : 1);
+      const name = (number ? heading.slice(number[0].length) : heading.replace(/^第[一二三四五六七八九十百\d]+[章节]\s+/u, '')).trim() || heading;
+      while (stack.length && stack.at(-1).level >= level) stack.pop();
+      const categoryParent = stack.at(-1)?.id ?? parentId;
+      const matches = project.categories.filter(category => (
+        category.parentId === categoryParent && normalizedName(category.name) === normalizedName(name)
+      ));
+      if (matches.length > 1) throw new Error(`同一上级下有多个“${name}”分类。请先在分类页合并或改名。`);
+
+      let category = matches[0];
+      if (!category) {
+        category = { id: makeId(project, 'categories'), name, description: '', parentId: categoryParent };
+        project.categories.push(category);
+        addedCategories += 1;
+      }
+      stack.push({ id: category.id, level, heading });
+      const section = stack.map(item => item.heading).join(' / ');
+      const exists = project.mappings.some(item => item.reviewId === reviewId && item.categoryId === category.id && item.section === section);
+      if (!exists) {
+        project.mappings.push({ reviewId, categoryId: category.id, section, mechanism: '', observation: '', finding: '', note: '' });
+        addedMappings += 1;
+      }
+    }
+
+    return { addedCategories, addedMappings };
+  }
+
+  function mount({ dialog, getProject, saveProject, notify }) {
+    let section = 'reviews';
+    let mode = 'list';
+    let selectedIndex = -1;
+    let dirty = false;
+    let returnFocus = null;
+    let feedback = '';
+
+    dialog.setAttribute('aria-labelledby', 'editor-title');
+
+    function allowDiscard() {
+      return !dirty || window.confirm('放弃当前未保存的编辑？');
+    }
+
+    function goTo(nextSection, nextMode = 'list', index = -1) {
+      if (!allowDiscard()) return;
+      section = nextSection;
+      mode = nextMode;
+      selectedIndex = index;
+      dirty = false;
+      feedback = '';
+      render(true);
+    }
+
+    function requestClose() {
+      if (allowDiscard()) dialog.close();
+    }
+
+    dialog.addEventListener('cancel', event => {
+      event.preventDefault();
+      requestClose();
+    });
+    dialog.addEventListener('close', () => {
+      dirty = false;
+      const openingAction = returnFocus?.dataset?.edit;
+      const replacement = [...document.querySelectorAll('[data-edit]')].find(node => node.dataset.edit === openingAction);
+      const target = returnFocus?.isConnected ? returnFocus : replacement || document.querySelector('[data-edit="project"]');
+      target?.focus();
+    });
+
+    function commit(project) {
+      const persisted = saveProject(window.ResearchAtlasModel.validate(project));
+      dirty = false;
+      return persisted !== false;
+    }
+
+    function complete(message, persisted) {
+      feedback = message + (persisted ? '' : '。浏览器存储不可用，请导出项目保存。');
+      render(true);
+      notify(feedback);
+    }
+
+    function removeItem(index, error) {
+      const project = structuredClone(getProject());
+      const item = project[section][index];
+      let consequence = '';
+      if (section === 'reviews') consequence = '\n相关分类证据会删除，进展和计划中的文献关联会解除。';
+      if (section === 'categories') consequence = '\n相关分类证据会删除，进展和计划的分类关联会解除，子分类会移到上一级。';
+      const title = titleFor(project, section, item);
+      const citation = section === 'mappings' && item.section ? ` · ${item.section}` : '';
+      if (!window.confirm(`删除“${title}${citation}”？${consequence}`)) return;
+      try {
+        removeEntry(project, section, index);
+        const persisted = commit(project);
+        complete(`已删除${tabs[section].singular}`, persisted);
+      } catch (failure) {
+        error.textContent = failure.message;
+      }
+    }
+
+    function renderList(body, project) {
+      const heading = element('h3', '', tabs[section].label);
+      const toolbar = element('div', 'editor-toolbar');
+      const actions = element('div', 'editor-item-actions');
+      toolbar.append(heading, actions);
+      const add = button(`添加${tabs[section].singular}`, 'primary', () => goTo(section, 'edit'));
+      add.dataset.editorFocus = '';
+      if (section === 'mappings') {
+        const importButton = button('按目录导入', 'secondary', () => goTo(section, 'import'));
+        importButton.disabled = !project.reviews.length;
+        add.disabled = !project.reviews.length || !project.categories.length;
+        if (add.disabled && !importButton.disabled) importButton.dataset.editorFocus = '';
+        actions.append(importButton);
+      }
+      actions.append(add);
+      body.append(toolbar);
+
+      const errors = element('p', 'editor-error');
+      errors.setAttribute('role', 'alert');
+      body.append(errors);
+      if (!project[section].length) {
+        body.append(element('p', 'editor-empty', tabs[section].empty));
+        return;
+      }
+
+      const list = element('ul', 'editor-list');
+      project[section].forEach((item, index) => {
+        const entry = element('li', 'editor-item');
+        const copy = element('div', 'editor-item-copy');
+        const title = titleFor(project, section, item);
+        copy.append(element('strong', '', title));
+        const detail = detailFor(section, item);
+        if (detail) copy.append(element('p', '', detail));
+        const itemActions = element('div', 'editor-item-actions');
+        const edit = button('编辑', 'quiet', () => goTo(section, 'edit', index));
+        const citation = section === 'mappings' && item.section ? ` · ${item.section}` : '';
+        edit.setAttribute('aria-label', `编辑 ${title}${citation}`);
+        const remove = button('删除', 'danger', () => removeItem(index, errors));
+        remove.setAttribute('aria-label', `删除 ${title}${citation}`);
+        itemActions.append(edit, remove);
+        entry.append(copy, itemActions);
+        list.append(entry);
+      });
+      body.append(list);
+    }
+
+    function renderForm(body, project) {
+      const isSettings = section === 'settings';
+      const isImport = mode === 'import';
+      const existing = !isImport && !isSettings ? project[section][selectedIndex] : null;
+      const item = isSettings ? project : existing || {};
+      const heading = isSettings ? '项目设置' : isImport ? '从文献目录导入' : `${existing ? '编辑' : '添加'}${tabs[section].singular}`;
+      const title = element('h3', '', heading);
+      const toolbar = element('div', 'editor-toolbar');
+      toolbar.append(title);
+      if (!isSettings) toolbar.append(button(`返回${tabs[section].label}列表`, 'quiet', () => goTo(section)));
+      body.append(toolbar);
+
+      const form = element('form', 'editor-form');
+      const grid = element('div', 'editor-grid');
+      const fields = new Map();
+      const reviewOptions = project.reviews.map(review => [review.id, review.title]);
+      const categoryOptions = project.categories.map(category => [category.id, categoryPath(project, category.id)]);
+
+      function field(key, label, options = {}) {
+        const { type = 'text', required = false, choices, placeholder, wide = false, hint, value = item[key] ?? '' } = options;
+        const row = element('label', `editor-field${wide ? ' wide' : ''}`);
+        row.append(element('span', '', label));
+        let control;
+        if (type === 'textarea') {
+          control = element('textarea');
+          control.rows = key === 'headings' ? 8 : 3;
+        } else if (type === 'select') {
+          control = element('select');
+          for (const [optionValue, optionLabel] of choices) {
+            const option = element('option', '', optionLabel);
+            option.value = optionValue;
+            control.append(option);
+          }
+        } else {
+          control = element('input');
+          control.type = type;
+          if (type === 'number') control.step = '1';
+        }
+        control.name = key;
+        control.required = required;
+        control.value = value;
+        if (placeholder) control.placeholder = placeholder;
+        row.append(control);
+        if (hint) {
+          const help = element('span', 'editor-hint', hint);
+          help.id = `editor-help-${key}`;
+          control.setAttribute('aria-describedby', help.id);
+          row.append(help);
+        }
+        grid.append(row);
+        fields.set(key, () => type === 'number' ? (control.value === '' ? null : Number(control.value)) : control.value);
+      }
+
+      function references(key, label, choices) {
+        const group = element('fieldset', 'editor-field');
+        group.append(element('legend', '', label));
+        const list = element('div', 'editor-ref-list');
+        const selected = new Set(item[key] || []);
+        const inputs = [];
+        for (const [id, name] of choices) {
+          const row = element('label');
+          const checkbox = element('input');
+          checkbox.type = 'checkbox';
+          checkbox.value = id;
+          checkbox.checked = selected.has(id);
+          row.append(checkbox, element('span', '', name));
+          list.append(row);
+          inputs.push(checkbox);
+        }
+        if (!choices.length) list.append(element('span', 'editor-hint', '暂无可关联条目。'));
+        group.append(list);
+        grid.append(group);
+        fields.set(key, () => inputs.filter(input => input.checked).map(input => input.value));
+      }
+
+      if (isSettings) {
+        field('title', '项目名称', { required: true, wide: true });
+        field('description', '研究领域与范围', { type: 'textarea', wide: true });
+      } else if (isImport) {
+        field('reviewId', '来源文献', { type: 'select', choices: reviewOptions, required: true, value: reviewOptions[0]?.[0] });
+        field('parentId', '导入到', { type: 'select', choices: [['', '一级分类'], ...categoryOptions] });
+        field('headings', '文献目录', {
+          type: 'textarea', required: true, wide: true,
+          placeholder: '# 1. 主要研究方法\n## 1.1 数据来源\n## 1.2 分析流程',
+          hint: '每行一个标题。用 #、##、### 或 1、1.1、1.1.1 标记层级。相同上级中的同名分类会复用。',
+        });
+      } else if (section === 'reviews') {
+        field('title', '文献标题', { required: true, wide: true, hint: '可添加综述或原始研究论文。' });
+        field('year', '发表年份', { type: 'number', placeholder: '2025' });
+        field('authors', '作者');
+        field('url', '来源链接', { type: 'url', placeholder: 'https://doi.org/…', wide: true });
+        field('summary', '研究范围或阅读笔记', { type: 'textarea', wide: true });
+      } else if (section === 'categories') {
+        field('name', '分类名称', { required: true });
+        const eligible = project.categories.filter(category => !existing || !isDescendant(project, category, existing.id));
+        const parentChoices = eligible.map(category => [category.id, categoryPath(project, category.id)]);
+        field('parentId', '上级分类', { type: 'select', choices: [['', '作为一级分类'], ...parentChoices] });
+        field('description', '分类范围与关键问题', { type: 'textarea', wide: true });
+      } else if (section === 'mappings') {
+        field('reviewId', '来源文献', { type: 'select', choices: [['', '请选择文献'], ...reviewOptions], required: true });
+        field('categoryId', '对应分类', { type: 'select', choices: [['', '请选择分类'], ...categoryOptions], required: true });
+        field('section', '原文章节或页码', {
+          placeholder: '如 3.2 降温机制，页 12，图 4', wide: true,
+          hint: '保留章节、页码或图表编号，便于回到原文核对。',
+        });
+        field('mechanism', '机制', {
+          type: 'textarea',
+          hint: '描述作用路径，注明实测支持、模型推断或作者提出的假说。',
+        });
+        field('observation', '观测方法', {
+          type: 'textarea',
+          hint: '记录数据来源、观测变量、研究尺度和比较方法。模拟研究可注明模拟条件。',
+        });
+        field('finding', '研究结果', {
+          type: 'textarea',
+          hint: '写明实际报告的发现。定量结果保留原单位和适用条件。',
+        });
+        field('note', '补充笔记', {
+          type: 'textarea',
+          hint: '可记录局限、被引原始论文的 DOI 或待核实的问题。',
+        });
+      } else {
+        const plan = section === 'plans';
+        field('title', plan ? '研究计划标题' : '进展标题', { required: true, wide: true });
+        field('date', plan ? '预计时间' : '原始成果时间', {
+          required: !plan, placeholder: 'YYYY、YYYY-MM 或 YYYY-MM-DD',
+          hint: plan ? undefined : '按原始研究成果首次发表或公开的时间填写，综述转述的成果可回查原始文献。可只填年份。',
+        });
+        if (plan) {
+          field('status', '状态', { type: 'select', choices: Object.entries(statuses), required: true, value: item.status || 'idea' });
+          field('deliverable', '预期交付成果', { wide: true });
+        } else {
+          field('url', '研究成果链接', { type: 'url', placeholder: 'https://doi.org/…' });
+        }
+        field('description', plan ? '研究问题与实施思路' : '研究发现与意义', { type: 'textarea', wide: true });
+        if (!plan) {
+          field('baseline', '此前状态（可选）', {
+            type: 'textarea',
+            hint: '描述这项成果之前的方法、能力或认识，保留原文中的比较对象。未知可留空。',
+          });
+          field('magnitude', '进展幅度（可选）', {
+            type: 'textarea',
+            hint: '有原文依据且条件可比时记录量化变化，注明单位和条件。定性成果可写具体改变。未知可留空。',
+          });
+          field('sourceLocator', '原文位置（可选）', {
+            type: 'textarea', wide: true,
+            hint: '记录成果出处的章节、页码或图表编号。由综述追溯时可同时记录综述位置与被引原始文献。',
+          });
+        }
+        references('categoryIds', '关联分类', categoryOptions);
+        references('reviewIds', '关联文献', reviewOptions);
+      }
+
+      const errors = element('p', 'editor-error');
+      errors.setAttribute('role', 'alert');
+      const actions = element('div', 'editor-actions');
+      const submit = button(isImport ? '生成分类与章节对应' : '保存', 'primary');
+      submit.type = 'submit';
+      if (!isSettings) actions.append(button('取消', 'secondary', () => goTo(section)));
+      actions.append(submit);
+      form.append(grid, errors, actions);
+      body.append(form);
+      form.addEventListener('input', () => { dirty = true; });
+      form.addEventListener('submit', event => {
+        event.preventDefault();
+        errors.textContent = '';
+        const values = Object.fromEntries([...fields].map(([key, getValue]) => [key, getValue()]));
+        const nextProject = structuredClone(getProject());
+        let message = isSettings ? '已保存项目设置' : `已保存${tabs[section].singular}`;
+        let persisted;
+        try {
+          if (isSettings) {
+            Object.assign(nextProject, values);
+          } else if (isImport) {
+            const { addedCategories, addedMappings } = importHeadings(nextProject, values);
+            if (!addedCategories && !addedMappings) throw new Error('未发现新的目录条目或映射。');
+            message = `已新增 ${addedCategories} 个分类、${addedMappings} 条章节对应`;
+          } else if (existing) {
+            Object.assign(nextProject[section][selectedIndex], values);
+          } else {
+            if (section !== 'mappings') values.id = makeId(nextProject, section);
+            nextProject[section].push(values);
+          }
+          persisted = commit(nextProject);
+        } catch (error) {
+          errors.textContent = error.message;
+          return;
+        }
+        mode = 'list';
+        selectedIndex = -1;
+        complete(message, persisted);
+      });
+    }
+
+    function render(focus) {
+      const project = getProject();
+      const shell = element('div', 'editor-shell');
+      const header = element('header', 'editor-header');
+      const title = element('h2', '', '编辑研究库');
+      title.id = 'editor-title';
+      const close = button('关闭', 'quiet', requestClose);
+      header.append(title, close);
+
+      const nav = element('nav', 'editor-nav');
+      nav.setAttribute('aria-label', '编辑类别');
+      for (const [id, tab] of Object.entries(tabs)) {
+        const count = project[id]?.length;
+        const label = count === undefined ? tab.label : `${tab.label} ${count}`;
+        const entry = button(label, 'quiet', () => goTo(id));
+        entry.classList.add('editor-tab');
+        entry.setAttribute('aria-pressed', String(id === section));
+        nav.append(entry);
+      }
+
+      const body = element('section', 'editor-body editor-section');
+      if (feedback) {
+        const status = element('p', 'editor-status', feedback);
+        status.setAttribute('role', 'status');
+        body.append(status);
+      }
+      const formMode = section === 'settings' || mode !== 'list';
+      if (formMode) renderForm(body, project);
+      else renderList(body, project);
+      shell.append(header, nav, body);
+      dialog.replaceChildren(shell);
+      if (focus) focusContent();
+    }
+
+    function focusContent() {
+      const target = dialog.querySelector('.editor-form input, .editor-form select, .editor-form textarea')
+        || dialog.querySelector('[data-editor-focus]:not(:disabled)')
+        || dialog.querySelector('.editor-tab[aria-pressed="true"]');
+      target?.focus();
+    }
+
+    function open(target = 'reviews') {
+      const requestedSection = target === 'project' ? 'settings' : target;
+      const nextSection = Object.hasOwn(tabs, requestedSection) ? requestedSection : 'reviews';
+      if (dialog.open) {
+        goTo(nextSection);
+        return;
+      }
+      returnFocus = document.activeElement;
+      section = nextSection;
+      mode = 'list';
+      selectedIndex = -1;
+      dirty = false;
+      feedback = '';
+      render(false);
+      dialog.showModal();
+      focusContent();
+    }
+
+    return { open };
+  }
+
+  window.ResearchAtlasEditor = { mount };
+}());
+
+(() => {
+  'use strict';
+
+  const model = window.ResearchAtlasModel;
+  const storageKey = 'antenna-atlas/reviews-5/v1';
+  const views = ['overview', 'reviews', 'periods', 'timeline', 'plans'];
+  const periodWidths = [3, 4, 5];
+  const statuses = { idea: '构想', planned: '已计划', active: '进行中', done: '已完成' };
+  const palette = ['#267e73', '#4a739a', '#a7723f', '#805b99', '#b15d6b', '#64824f'];
+  const evidenceFields = [
+    ['mechanism', '机制'], ['observation', '观测方法'],
+    ['finding', '研究结果'], ['note', '补充笔记'],
+  ];
+  const layout = document.querySelector('#view');
+  const header = document.querySelector('#project-header');
+  const announcement = document.querySelector('#announcement');
+  const importInput = document.querySelector('#project-import');
+  const replaceDialog = document.querySelector('#replace-dialog');
+  const projectMenu = document.querySelector('#project-menu');
+  let toastTimeout;
+  let pendingReplacement;
+  let categoryFilter = '';
+  let periodCategory = '';
+  let periodWidth = 3;
+  let evidenceFilter = null;
+  let openBranches = null;
+  let evidenceToFocus = false;
+  let order = 'desc';
+  let storageAvailable = true;
+  let project = loadProject();
+
+  const editor = window.ResearchAtlasEditor.mount({
+    dialog: document.querySelector('#project-editor'), getProject: () => project, saveProject, notify,
+  });
+
+  function escape(value) {
+    const entities = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' };
+    return String(value ?? '').replace(/[&<>"']/g, character => entities[character]);
+  }
+
+  function notify(message) {
+    announcement.textContent = message;
+    announcement.classList.add('visible');
+    clearTimeout(toastTimeout);
+    toastTimeout = setTimeout(() => announcement.classList.remove('visible'), 5500);
+  }
+
+  function loadProject() {
+    let stored;
+    try {
+      stored = localStorage.getItem(storageKey);
+    } catch {
+      storageAvailable = false;
+    }
+    if (stored) {
+      try {
+        return model.validate(JSON.parse(stored));
+      } catch {
+        notify('此浏览器保存的项目无法读取，已显示线上版本。');
+      }
+    }
+    return model.demo();
+  }
+
+  function saveProject(value) {
+    const next = model.validate(value);
+    try {
+      localStorage.setItem(storageKey, JSON.stringify(next));
+      storageAvailable = true;
+    } catch {
+      storageAvailable = false;
+    }
+    project = next;
+    if (!project.categories.some(category => category.id === categoryFilter)) categoryFilter = '';
+    if (!project.categories.some(category => category.id === periodCategory)) periodCategory = '';
+    if (evidenceFilter && !project.categories.some(category => category.id === evidenceFilter)) evidenceFilter = null;
+    render();
+    return storageAvailable;
+  }
+
+  function currentView() {
+    const name = location.hash.slice(1);
+    return views.includes(name) ? name : 'overview';
+  }
+
+  function indexProject() {
+    const categories = new Map(project.categories.map(item => [item.id, item]));
+    const reviews = new Map(project.reviews.map(item => [item.id, item]));
+    const mappingIndexes = new Map(project.mappings.map((item, index) => [item, index]));
+    const children = new Map([['', []], ...project.categories.map(item => [item.id, []])]);
+    const mappings = new Map(project.categories.map(item => [item.id, []]));
+    const milestones = new Map(project.categories.map(item => [item.id, []]));
+    for (const item of project.categories) children.get(item.parentId).push(item);
+    for (const item of project.mappings) mappings.get(item.categoryId).push(item);
+    for (const item of project.milestones) {
+      for (const id of item.categoryIds) milestones.get(id).push(item);
+    }
+
+    const ordered = [];
+    const descendants = new Map();
+    const roots = children.get('');
+    for (const [index, root] of roots.entries()) {
+      const color = palette[index % palette.length];
+      const branch = [{ category: root, level: 0 }];
+      const stack = [...children.get(root.id)].reverse().map(category => ({ category, level: 1 }));
+      while (stack.length) {
+        const row = stack.pop();
+        branch.push(row);
+        for (const category of [...children.get(row.category.id)].reverse()) {
+          stack.push({ category, level: row.level + 1 });
+        }
+      }
+      for (const [position, row] of branch.entries()) {
+        ordered.push({ ...row, color });
+        const ids = new Set([row.category.id]);
+        for (let i = position + 1; i < branch.length && branch[i].level > row.level; i++) {
+          ids.add(branch[i].category.id);
+        }
+        descendants.set(row.category.id, ids);
+      }
+    }
+    return { categories, reviews, mappings, mappingIndexes, milestones, roots, children, ordered, descendants };
+  }
+
+  function render() {
+    const view = currentView();
+    const index = indexProject();
+    for (const link of document.querySelectorAll('[data-view]')) {
+      if (link.dataset.view === view) link.setAttribute('aria-current', 'page');
+      else link.removeAttribute('aria-current');
+    }
+    document.querySelector('#storage-status').textContent = storageAvailable
+      ? '项目保存在此浏览器' : '存储不可用，请导出项目';
+    document.querySelector('.rail-status').classList.toggle('unavailable', !storageAvailable);
+    document.title = `${project.title} · 研究图谱`;
+    header.innerHTML = `
+      <div class="project-heading">
+        <h1>${escape(project.title)}</h1>
+        ${project.description ? `<p>${escape(project.description)}</p>` : ''}
+      </div>`;
+    layout.innerHTML = { overview, reviews, periods, timeline, plans }[view](index);
+  }
+
+  function emptyState(title, detail, section, action) {
+    return `<div class="empty"><h3>${title}</h3><p>${detail}</p><button type="button" class="button" data-edit="${section}">${action}</button></div>`;
+  }
+
+  function overview(index) {
+    const selected = evidenceSelection(index);
+    return `
+      <section class="panel">
+        <div class="panel-heading"><div><h2>分类与进展</h2><p>点击分支展开子类和研究进展，再点一次即可收起。</p></div><div class="inline-actions"><button type="button" class="button" data-edit="categories">管理分类</button><button type="button" class="button" data-edit="milestones">管理进展</button></div></div>
+        ${index.roots.length ? mindMap(index)
+          : emptyState('还没有领域分类', '从综述原文提取主题，或者先记录一个待补证据的方向。', 'categories', '添加分类')}
+      </section>
+      <section class="panel evidence-panel" id="category-evidence" tabindex="-1">
+        <div class="panel-heading"><div><h2>分类证据</h2><p>按分类查看各篇文献记录的机制、观测方法和研究结果。</p></div><button type="button" class="button" data-edit="mappings">管理证据</button></div>
+        ${index.ordered.length ? `<div class="filters">${categorySelect(index, 'evidence-filter', selected)}</div>` : ''}
+        <div id="evidence-results">${categoryEvidence(index, selected)}</div>
+      </section>`;
+  }
+
+  function mindMap(index) {
+    if (!openBranches) {
+      const firstRoot = index.roots[0];
+      const firstChild = index.children.get(firstRoot.id)[0];
+      openBranches = new Set([firstRoot.id, firstChild?.id].filter(Boolean));
+    }
+    const branches = new Map();
+    for (const { category, color, level } of [...index.ordered].reverse()) {
+      const id = escape(category.id);
+      const children = index.children.get(category.id);
+      const milestones = [...index.milestones.get(category.id)].sort((a, b) => dateCompare(a.date, b.date));
+      const parentWithProgress = [...index.descendants.get(category.id)].some(key => index.milestones.get(key).length);
+      branches.set(category.id, `<li${level ? '' : ` style="--branch:${color}"`}>
+        <details class="mind-branch" data-map-branch="${id}"${openBranches.has(category.id) ? ' open' : ''}>
+          <summary><span class="mind-toggle" aria-hidden="true"></span><span>${escape(category.name)}</span></summary>
+          <div class="branch-body">
+            ${category.description ? `<p class="branch-description">${escape(category.description)}</p>` : ''}
+            <div class="branch-actions"><button type="button" class="branch-link" data-evidence-category="${id}">查看分类证据 <span aria-hidden="true">↓</span></button>
+            ${parentWithProgress ? `<a href="#timeline" data-category="${id}">按时间查看 <span aria-hidden="true">↗</span></a><a href="#periods" data-period-branch="${id}">按阶段比较 <span aria-hidden="true">↗</span></a>` : ''}</div>
+            ${children.length ? `<ul class="mind-children">${children.map(child => branches.get(child.id)).join('')}</ul>` : ''}
+            ${milestones.length ? `<ul class="mind-milestones" aria-label="${escape(category.name)}的研究进展">${milestones.map(item => mindMilestone(item, index)).join('')}</ul>` : ''}
+            ${!children.length && !milestones.length ? '<p class="branch-description">此分类暂无进展记录。</p>' : ''}
+          </div>
+        </details>
+      </li>`);
+    }
+    return `<div class="mind-map" role="group" aria-label="分类和研究进展思维导图">
+      <div class="mind-origin">${escape(project.title)}</div>
+      <ul class="mind-tree">${index.roots.map(root => branches.get(root.id)).join('')}</ul>
+    </div>`;
+  }
+
+  function mindMilestone(item, index) {
+    const title = `<time datetime="${escape(item.date)}">${escape(item.date)}</time><strong>${escape(item.title)}</strong>`;
+    const details = `${item.description ? `<p>${escape(item.description)}</p>` : ''}${evidence(item, index)}${sourceLink(item.url, '查看出处')}`;
+    return `<li class="mind-milestone">${details
+      ? `<details class="mind-entry"><summary class="milestone-lead">${title}</summary><div class="milestone-details">${details}</div></details>`
+      : `<div class="milestone-lead">${title}</div>`}</li>`;
+  }
+
+  function evidenceSelection(index) {
+    return evidenceFilter ?? index.roots[0]?.id ?? '';
+  }
+
+  function categoryPath(category, index) {
+    const names = [];
+    for (let node = category; node; node = index.categories.get(node.parentId)) names.unshift(node.name);
+    return names.join(' / ');
+  }
+
+  function findings(mapping) {
+    const entries = evidenceFields.filter(([key]) => mapping[key]);
+    return entries.length ? `<dl class="finding-list">${entries.map(([key, label]) => `<div><dt>${label}</dt><dd>${escape(mapping[key])}</dd></div>`).join('')}</dl>` : '<p class="panel-note">已关联文献，待补充证据内容。</p>';
+  }
+
+  function categoryEvidence(index, selected) {
+    if (!index.ordered.length) return '<p class="panel-note">添加分类并关联文献后，可以在这里整理证据。</p>';
+    const inScope = index.descendants.get(selected);
+    const groups = index.ordered.filter(({ category }) =>
+      (!inScope || inScope.has(category.id)) && (index.mappings.get(category.id).length || category.id === selected));
+    if (!groups.length) return emptyState('暂无分类证据', '关联一篇文献并填写原文章节及相关发现。', 'mappings', '添加证据');
+    return groups.map(({ category, color }) => {
+      const entries = index.mappings.get(category.id);
+      return `<section class="evidence-group" style="--branch:${color}"><h3>${escape(categoryPath(category, index))}</h3>
+        ${entries.length ? `<div class="record-list">${entries.map(mapping => {
+          const review = index.reviews.get(mapping.reviewId);
+          const locator = mapping.section ? escape(mapping.section) : '待补原文位置';
+          return `<article class="record evidence-record">
+            <div class="record-heading"><div><h4><a href="#reviews" data-review="${escape(review.id)}" data-mapping-index="${index.mappingIndexes.get(mapping)}">${escape(review.title)}</a></h4><span class="record-label">${locator}</span></div>${sourceLink(review.url, '打开原文')}</div>
+            ${findings(mapping)}</article>`;
+        }).join('')}</div>` : '<p class="panel-note">此分类暂无直接证据。</p>'}
+      </section>`;
+    }).join('');
+  }
+
+  function sourceLink(url, text) {
+    return url ? `<a class="source-link" href="${escape(url)}" target="_blank" rel="noopener noreferrer">${text} <span aria-hidden="true">↗</span></a>` : '';
+  }
+
+  function reviews(index) {
+    const reviewMappings = new Map(project.reviews.map(item => [item.id, []]));
+    for (const mapping of project.mappings) reviewMappings.get(mapping.reviewId).push(mapping);
+    const cards = project.reviews.map(review => {
+      const mappings = reviewMappings.get(review.id);
+      const metadata = [review.authors, review.year].filter(value => value).map(escape).join(' · ');
+      return `<article class="record review-record" tabindex="-1" data-review-card="${escape(review.id)}">
+        <div class="record-heading"><div><h3>${escape(review.title)}</h3>${metadata ? `<span class="record-label">${metadata}</span>` : ''}</div>${sourceLink(review.url, '打开原文')}</div>
+        ${review.summary ? `<p>${escape(review.summary)}</p>` : ''}
+        <details class="review-mappings"><summary>关联的分类与证据</summary>
+          ${mappings.length ? `<ul class="map-list">${mappings.map(mapping => `<li tabindex="-1" data-mapping-row="${index.mappingIndexes.get(mapping)}">
+            <a href="#overview" data-evidence-category="${escape(mapping.categoryId)}">${escape(index.categories.get(mapping.categoryId).name)}</a>
+            ${mapping.section ? `<span>${escape(mapping.section)}</span>` : ''}
+            ${findings(mapping)}</li>`).join('')}</ul>` : '<p>还未为这篇文章录入对应的分类。</p>'}
+        </details>
+      </article>`;
+    }).join('');
+    return `<section class="panel"><div class="panel-heading"><div><h2>来源文献</h2><p>关联综述或原始研究的章节，在同一分类下对照不同文章的证据。</p></div><div class="inline-actions"><button type="button" class="button" data-edit="mappings">管理证据</button><button type="button" class="button primary" data-edit="reviews">管理文献</button></div></div>
+      ${cards ? `<div class="record-list">${cards}</div>` : emptyState('还没有来源文献', '可以从约 5 篇互补的综述开始，逐篇记录出处和分类。', 'reviews', '添加文献')}</section>`;
+  }
+
+  function categorySelect(index, id = 'category-filter', selected = categoryFilter) {
+    return `<label class="filter">按分类<select id="${id}">
+      <option value="">全部分类</option>${index.ordered.map(({ category, level }) => `<option value="${escape(category.id)}" ${selected === category.id ? 'selected' : ''}>${'　'.repeat(Math.min(level, 4))}${escape(category.name)}</option>`).join('')}
+    </select></label>`;
+  }
+
+  function filterByCategory(records, index) {
+    if (!categoryFilter) return records;
+    const ids = index.descendants.get(categoryFilter);
+    return records.filter(record => record.categoryIds.some(id => ids.has(id)));
+  }
+
+  function recordChips(item, index) {
+    return item.categoryIds.length ? `<div class="chips">${item.categoryIds.map(id => `<span class="chip">${escape(index.categories.get(id).name)}</span>`).join('')}</div>` : '';
+  }
+
+  function evidence(item, index) {
+    if (!item.reviewIds.length) return '';
+    return `<div class="evidence"><span>相关文献</span>${item.reviewIds.map(id => `<a href="#reviews" data-review="${escape(id)}">${escape(index.reviews.get(id).title)}</a>`).join('')}</div>`;
+  }
+
+  function dateCompare(a, b) {
+    return a.localeCompare(b, 'en');
+  }
+
+  function periods(index) {
+    const selected = index.categories.get(periodCategory);
+    const branches = selected ? index.children.get(selected.id) : index.roots;
+    const rows = branches.map(branch => `<li class="period-branch"><button type="button" class="branch-link" data-period-branch="${escape(branch.id)}">${escape(branch.name)}</button>
+      <p>${escape(branch.description || '待补充研究内容。')}</p></li>`).join('');
+    const branchOverview = selected
+      ? `<div class="period-scope"><h3>${escape(categoryPath(selected, index))}</h3><p>${escape(selected.description || '待补充研究内容。')}</p>
+        <a class="branch-link" href="#overview" data-evidence-category="${escape(selected.id)}">查看分类依据 <span aria-hidden="true">↗</span></a></div>`
+      : `<h3>研究分支</h3><p class="panel-note">已整理 ${index.roots.length} 个一级分支，${index.categories.size - index.roots.length} 个子分类。</p>`;
+    return `<section class="panel period-panel"><div class="panel-heading"><div><h2>综述分期</h2><p>按原始成果年份回顾各分支，比较已有基线与新增进展。</p></div>
+      <div class="inline-actions"><a class="button" href="data:text/plain;base64,LS0tCm5hbWU6IHJldmlldy1jaHJvbm9sb2d5CmRlc2NyaXB0aW9uOiDku47nlKjmiLfmj5DkvpvnmoTnuqbkupTnr4fnu7zov7Dlu7rnq4sgUmVzZWFyY2ggQXRsYXMg6aKG5Z+f5YiG57G75ZKM5oyJ5LiJ6Iez5LqU5bm05YiG5pyf55qE56CU56m26L+b5bGV77yM6L+95rqv5Y6f5aeL57uT5p6c44CB5q+U6L6D5ZCE5YiG5pSv56CU56m25YaF5a655Y+K5pyJ6K+B5o2u55qE5Y+Y5YyW5bmF5bqm77yM5bm26L6T5Ye65Y+v5a+85YWl55qE6aG555uuIEpTT07jgILpgILnlKjkuo7nu7zov7DliIbmnJ/jgIHliIbmlK/mvJTov5vlkoznu7zov7Dog4zmma/lupPmlbTnkIbjgIIKLS0tCgojIOS7jue7vOi/sOW7uueri+WIhuaUr+a8lOi/m+WbvuiwsQoK5L2/55So55So5oi35o+Q5L6b55qE57u86L+w44CB5YWo5paH44CB5bey5pyJ6ZiF6K+756yU6K6w5oiWIFJlc2VhcmNoIEF0bGFzIOmhueebru+8jOivtOaYjuWQhOWIhuaUr+eglOeptuS7gOS5iOOAgee7j+WOhuS6huS7gOS5iOWPmOWMlu+8jOS7peWPiuivgeaNruiDveaUr+aMgeWkmuWkp+WPmOWMluOAguWFiOWbtOe7lee6puS6lOevh+S6kuihpee7vOi/sOW7uueri+ahhuaetu+8jOWGjeaMiemcgOimgeihpeafpeWOn+Wni+eglOeptuOAguayv+eUqOW3suacieadkOaWmeOAgeWIhuexu+WSjOmhueebriBJROOAgue7vOi/sOaVsOmHj+aMieWunumZhei+k+WFpeWkhOeQhuOAggoKIyMg5LuO5p2Q5paZ5Yiw5Y+v6L+95rqv6K+B5o2uCgoxLiDlhYjnoa7orqTnoJTnqbblr7nosaHlkoznurPlhaXojIPlm7TvvIzorrDlvZXlkITnu7zov7DnmoTlj5HooajlubTku73jgIHmo4DntKLmiKrmraLml7bpl7Tlj4rkuLvpopjkvqfph43jgILlt7LmnInlhajmloflsLHnm7TmjqXor7vlj5bjgILlj6rmnInmkZjopoHjgIHnq6DoioLnvLrlpLHmiJbmiavmj4/kuI3lj6/or7vml7bvvIzmoIforrDlj6/moLjlrp7nmoTojIPlm7TvvIznu6fnu63lpITnkIblj6/nlKjmnZDmlpnjgIIKMi4g5oyJ57u86L+w55qE5YiG57G744CB5YWx5ZCM6Zeu6aKY5ZKM5a6e6ZmF56CU56m25a+56LGh5pW05ZCI5YiG5pSv44CC5L+d55WZ5Y6f56ug6IqC5LiO57uf5LiA5YiG5pSv55qE5a+55bqU5YWz57O777yM5ZCI5bm25ZCM5LmJ5YiG57G744CC5Li65q+P5Liq5YiG5pSv5YaZ5piO56CU56m26Zeu6aKY44CB5a+56LGh5LiO5bC65bqm77yM5Lul5Y+K5YW45Z6L6KeC5rWL5oiW6aqM6K+B5pa55rOV44CC5bCG5bCa5b6F6KGl5p+l55qE5pa55ZCR5qCH5Ye65p2l44CCCjMuIOS7juavj+evh+adpea6kOaPkOWPluWFt+S9k+WPkeeOsOOAgeino+mHiuacuuWItuOAgeingua1i+aIlumqjOivgeaWueazleWSjOeglOeptui+ueeVjO+8jOmZhOWOn+aWh+eroOiKguOAgemhteeggeOAgeWbvuihqOWPiuaJgOW8leWOn+Wni+iuuuaWh+OAguWMuuWIhue7vOi/sOW9kue6s+OAgeWOn+Wni+e7k+aenOWSjOacrOi9rue7vOWQiOWIpOaWreOAguWvueWFs+mUruW5tOS7veOAgeavlOi+g+WSjOmHj+WMlue7k+aenO+8jOS8mOWFiOaguOWvueWOn+Wni+adpea6kOOAguS7heiDveaguOWunue7vOi/sOi9rOi/sOaXtuWGmeaYjui/meS4gOeKtuaAgeOAggo0LiDnlKjljp/lp4vorrrmlocgRE9J44CB6aKY5ZCN5ZKM55u45ZCM5a6e6aqM5oiW57uT5p6c6K+G5Yir6YeN5aSN6K+B5o2u44CC5aSa56+H57u86L+w5byV55So5ZCM5LiA57uT5p6c5pe277yM5bu656uL5LiA5p2h6YeM56iL56KR5bm25rGH5oC75p2l5rqQ44CC55u45ZCM6K665paH5Lit55qE54us56uL57uT5p6c5Y+v5ouG5p2h77yM5rOo5piO5a+55bqU56CU56m244CB5a6e6aqM5oiW5Zu+6KGo44CC5aKe6KGl5p2Q5paZ5oiW5pu05paw6aG555uu5pe25aSN55So5bey5pyJ57uT5p6cIElE77yM5bm25ZCI5bm25paw5aKe5p2l5rqQ44CCCgrnu7zov7DnmoTojIPlm7Tlkozmo4DntKLmiKrmraLml7bpl7TlhrPlrprmnKzova7og73opobnm5bliLDlk6rph4zjgILpgJrov4fni6znq4vpoobln5/moYbmnrbjgIHljp/lp4vmlofnjK7lj4rlkI7nu63noJTnqbbmo4Dmn6XnvLrpobnvvIzorrDlvZXlsJrlvoXmoLjlrp7nmoTojIPlm7TjgIIKCiMjIOW7uueri+acieWFseWQjOaXtumXtOWfuuWHhueahOWIhuaUr+avlOi+gwoK5L2/55So5Y6f5aeL57uT5p6c6aaW5qyh5Y+R6KGo5oiW5YWs5byA55qE5bm05Lu957uZ6YeM56iL56KR5a6a5bm077yM5L+d55WZ5p2l5rqQ5o+Q5L6b55qE5pel5pyf57K+5bqm44CC5bCG57u86L+w5Y+R6KGo5bm05Lu95pS+5Zyo5p2l5rqQ5paH54yu6K6w5b2V5Lit44CC6aKE5Y2w5pys5LiO5q2j5byP5Y+R6KGo5a+55bqU5ZCM5LiA57uT5p6c5pe25ZCI5bm26K6w5b2V77yM6K+05piO6YeH55So55qE5pel5pyf5Y+K54mI5pys44CC57uT5p6c5bm05Lu95peg5rOV5qC45a6e5pe277yM5L+d5a2Y5Zyo5YiG57G76K+B5o2u5aSH5rOo5oiW5b6F5qC45a6e6K6h5YiS5Lit77yM5qC45a6e5ZCO5YaN5Yqg5YWl6ZyA5pel5pyf55qE6YeM56iL56KR44CCCgrpu5jorqTmr4/kuInlubTkuIDkuKrnqpflj6PjgILnlKjmiLfopoHmsYLlm5vlubTmiJbkupTlubTml7bkvb/nlKjlr7nlupTplb/luqbvvIzkuZ/lj6/mjInnlKjmiLfopoHmsYLlsZXnpLrkuInoh7PkupTlubTnmoTlr7nnhafjgILlkITliIbmlK/lhbHnlKjku47pobnnm67mnIDml6nnmoTmnInml6XmnJ/ph4znqIvnopHlubTku73lvIDlp4vnmoTovrnnlYzjgILkvovlpoLmnIDml6nkuLogMjAwNCDlubTml7bvvIzkuInlubTnqpflj6Pkvp3mrKHkuLogMjAwNOKAkzIwMDbjgIEyMDA34oCTMjAwOeOAgTIwMTDigJMyMDEy44CC5oyJ6YeM56iL56KR55qE5Y6f5aeL57uT5p6c5bm05Lu95b2S5YWl56qX5Y+j44CC5rKh5pyJ6K6w5b2V55qE5pe25q615qCH5piO5pys6L2u6LWE5paZ5pyq5b2V5YWl55u45bqU6L+b5bGV44CCCgrmr4/kuKrliIbmlK/lhYjor7TmmI7noJTnqbblhoXlrrnvvIzlho3mjInml7bpl7Tlm57nrZTku6XkuIvpl67popjjgIIKCi0g6K+l5pe25q616ZKI5a+55LuA5LmI6Zeu6aKY44CB5a+56LGh5ZKM5bC65bqm5byA5bGV56CU56m244CCCi0g5L2/55So5LqG5LuA5LmI5py65Yi26Kej6YeK44CB6KeC5rWL5oiW6aqM6K+B5pa55rOV77yM5aKe5Yqg5LqG5ZOq5Lqb5Y+v6L+95rqv57uT5p6c44CCCi0g55u45a+55LqO5ZOq5Liq5bey5pyJ57uT5p6c44CB5pa55rOV5oiW6IO95Yqb5Y+R55Sf5LqG5Y+Y5YyW44CCCi0g5Zyo5Y+v5q+U6K+B5o2u5pSv5oyB5LiL77yM5Y+Y5YyW55qE5pa55ZCR44CB5bmF5bqm5ZKM6YCC55So6IyD5Zu05piv5LuA5LmI44CCCgrmr5TovoPlj5jljJbliY3lhYjmoLjlr7nmjIfmoIflj4rljZXkvY3jgIHmtYvph4/miJbku7vliqHlrprkuYnjgIHlr7nosaHkuI7lsLrluqbjgIHorr7orqHlj4rln7rlh4bmmK/lkKbljLnphY3jgILph4/ljJbluYXluqbkv53nlZnmnaXmupDmiqXlkYrnmoTln7rlh4bjgIHmlYjlupTmiJbmgKfog73lj5jljJbjgIHljZXkvY3lkozkuI3noa7lrprmgKfjgILnlLHlkIzkuIDlj6/mr5Tlj6PlvoTnmoTmlbDlgLzorqHnrpflj5jljJbml7bvvIzlhpnmmI7orqHnrpfkvp3mja7vvIzlubbmoIfkuLrmnKzova7orqHnrpfjgILmr5TovoPnmb7liIbmr5TkuI7nmb7liIbngrnml7bkv53nlZnljp/kuYnjgIIKCuW9k+i/m+WxleaYr+W8leWFpeaWsOacuuWItuOAgeaJqeWkp+mqjOivgeiMg+WbtOaIluaUueWPmOiuuuivgeiDveWKm+aXtu+8jOeUqOacieWHuuWkhOeahOWumuaAp+aPj+i/sOWRiOeOsOWPmOWMluOAgue8uuWwkeWPr+mdoOWfuuWHhuaIluWPr+avlOivgeaNruaXtu+8jOWwhuW5heW6puWtl+auteeVmeepuu+8jOW5tuivtOaYjue8uuS7gOS5iOOAguiuuuaWh+evh+aVsOWSjOe7k+aenOadoeaVsOS7heaPj+i/sOW9leWFpeaDheWGteOAguWPmOWMluW5heW6puS+neaNrueglOeptue7k+aenOacrOi6q++8jOmBv+WFjeWwhuaWh+eMruaVsOmHj+aNoueul+S4uui/m+Wxleeoi+W6pu+8jOS5n+S4jeimgeeUn+aIkOS4u+inguaAu+WIhuOAggoKIyMg5Lqk5LuYIFJlc2VhcmNoIEF0bGFzIOmhueebrgoK5Lqk5LuY566A55+t55qE5YiG5pSv5ryU6L+b5q+U6L6D5Y+K5Y+v5a+85YWl55qEIEpTT07vvIzpmYTlvoXmoLjlrp7kuovpobnjgILnlKjmiLflt7LmnInpobnnm67ml7bvvIzkv53nlZnml6LmnInorrDlvZXlkozorqHliJLvvIzlkIjlubblkIzkuYnliIbnsbvlj4rph43lpI3nu5PmnpzjgILnlKjmiLfpnIDopoHnoJTnqbborqHliJLml7blhpnlhaUgYHBsYW5zYO+8jOazqOaYjumXrumimOOAgeS4i+S4gOatpeaguOafpeWSjOmihOacn+S6pOS7mOeJqeOAggoK5oyJ5LiL5pa555qE54mI5pysIDEg57uT5p6E55Sf5oiQIEpTT07jgILog73orr/pl67ku5PlupPml7bvvIzlj6/lj4LpmIUgW1JFQURNRV0oLi4vLi4vUkVBRE1FLm1kKSDnmoTnpLrkvovvvIzmiJblnKggTm9kZSDkuK3orr7nva4gYGdsb2JhbC53aW5kb3cgPSB7fWAg5ZCO5Yqg6L29IFttb2RlbC5qc10oLi4vLi4vbW9kZWwuanMp77yM6LCD55SoIGB3aW5kb3cuUmVzZWFyY2hBdGxhc01vZGVsLnZhbGlkYXRlYCDmoKHpqozjgILkuqTku5jliY3moLjlr7nlrZfmrrXnsbvlnovjgIHml6XmnJ/lkowgSUQg5byV55So44CCCgotIOmhtuWxguS/neeVmSBgdmVyc2lvbjogMWDjgIFgdGl0bGVg44CBYGRlc2NyaXB0aW9uYOOAgWByZXZpZXdzYOOAgWBjYXRlZ29yaWVzYOOAgWBtYXBwaW5nc2DjgIFgbWlsZXN0b25lc2DjgIFgcGxhbnNg44CCCi0gYHJldmlld3NgIOWQjOaXtuWuuee6s+e7vOi/sOWSjOaguOWunui/h+eahOWOn+Wni+eglOeptu+8jOavj+mhueWFt+aciSBgaWRg44CBYHRpdGxlYOOAgWB5ZWFyYOOAgWBhdXRob3JzYOOAgWB1cmxg44CBYHN1bW1hcnlg44CC5pyq55+l5bm05Lu955SoIGBudWxsYOOAggotIGBjYXRlZ29yaWVzYCDlkITpobnlhbfmnIkgYGlkYOOAgWBuYW1lYOOAgWBkZXNjcmlwdGlvbmDjgIFgcGFyZW50SWRg44CC5ZyoIGBkZXNjcmlwdGlvbmAg6K+05piO6K+l5YiG5pSv56CU56m25LuA5LmI44CC6aG257qn5YiG57G755qEIGBwYXJlbnRJZGAg5Li6IGAiImDjgIIKLSBgbWFwcGluZ3NgIOWQhOmhueeUqCBgcmV2aWV3SWRg44CBYGNhdGVnb3J5SWRg44CBYHNlY3Rpb25gIOWFs+iBlOWFt+S9k+eroOiKgu+8jOWPr+WhqyBgbWVjaGFuaXNtYOOAgWBvYnNlcnZhdGlvbmDjgIFgZmluZGluZ2Ag5ZKMIGBub3RlYOOAguWQjOS4gOaWh+eMruOAgeWIhuexu+WSjOeroOiKguWPquS/neeVmeS4gOadoeaYoOWwhOOAggotIGBtaWxlc3RvbmVzYCDmr4/pobnlhbfmnIkgYGlkYOOAgWB0aXRsZWDjgIFgZGF0ZWDjgIFgZGVzY3JpcHRpb25g44CBYGNhdGVnb3J5SWRzYOOAgWByZXZpZXdJZHNg44CBYHVybGDvvIzlubblj6/loavlrZfnrKbkuLIgYGJhc2VsaW5lYOOAgWBtYWduaXR1ZGVg44CBYHNvdXJjZUxvY2F0b3Jg44CC5ZyoIGBkZXNjcmlwdGlvbmAg5YaZ56CU56m25paw5aKe5LqG5LuA5LmI77yMYGJhc2VsaW5lYCDlhpnmiYDlr7nnhafnmoTnu5PmnpzjgIHmlrnms5XmiJbog73lipvvvIxgbWFnbml0dWRlYCDlhpnmnInor4Hmja7nmoTlrprph4/miJblrprmgKflj5jljJbvvIxgc291cmNlTG9jYXRvcmAg5YaZ5Y+v5qC45a+555qE5paH54yu5LiO5Y6f5paH5L2N572u44CC5LiN5ZCM5p2l5rqQ55qE5L2N572u5YiG5Yir5qCH5rOo5paH54yu6aKY5ZCN5oiWIElE44CC5LiA6aG557uT5p6c5YWz6IGU5aSa5Liq5YiG57G75pe25aSN55So5ZCM5LiA6YeM56iL56KR44CCCi0gYHBsYW5zYCDlkITpobnlhbfmnIkgYGlkYOOAgWB0aXRsZWDjgIFgZGF0ZWDjgIFgZGVzY3JpcHRpb25g44CBYGNhdGVnb3J5SWRzYOOAgWByZXZpZXdJZHNg44CBYHN0YXR1c2DjgIFgZGVsaXZlcmFibGVg44CC54q25oCB55SoIGBpZGVhYOOAgWBwbGFubmVkYOOAgWBhY3RpdmVgIOaIliBgZG9uZWDjgIIKCuaXpeacn+S9v+eUqCBgWVlZWWDjgIFgWVlZWS1NTWAg5oiWIGBZWVlZLU1NLUREYOOAgumHjOeoi+eikeaXpeacn+W/heWhq++8jOiuoeWIkuaXpeacn+WPr+S7peeVmeepuuOAguWQhOW8leeUqOaMh+WQkeecn+WunuWtmOWcqOeahCBJRO+8jOWIhuexu+eItuWtkOWFs+ezu+aXoOW+queOr+OAguWPr+mAieaWh+acrOe8uuWwkeivgeaNruaXtueUqOepuuWtl+espuS4su+8jOmTvuaOpeS9v+eUqOWPr+aguOWunueahCBIVFRQIOaIliBIVFRQUyDlnLDlnYDjgIIKCuiuqeeUqOaIt+mAmui/h+mhueebruiPnOWNleWvvOWFpSBKU09O77yM5YaN5Zyo44CM57u86L+w5YiG5pyf44CN6YCJ5oup5LiJ44CB5Zub5oiW5LqU5bm056qX5Y+j77yM5p+l55yL5YiG5pSv56CU56m26IyD5Zu05Y+K5bey5b2V5YWl5Y+Y5YyW44CC5LuT5bqT5YaF572u56S65L6L5Li66Jma5p6E5ryU56S65pWw5o2u77yM55So5oi36Ieq5bex55qE5Zu+6LCx5bqU5L6d5o2u5omA57uZ5p2Q5paZ55Sf5oiQ44CCCg==" download="review-chronology-SKILL.md">下载分析技能</a><button type="button" class="button primary" data-edit="milestones">管理进展</button></div></div>
+      <div class="period-taxonomy">${branchOverview}${rows ? `<ul class="period-branches">${rows}</ul>` : ''}</div>
+      <div class="filters">${categorySelect(index, 'period-category', periodCategory)}<label class="filter">每段年数<select id="period-width">
+        ${periodWidths.map(width => `<option value="${width}" ${periodWidth === width ? 'selected' : ''}>${width} 年</option>`).join('')}
+      </select></label></div>
+      ${periodTimeline(index, selected, branches)}</section>`;
+  }
+
+  function periodTimeline(index, selected, branches) {
+    const records = [...project.milestones].sort((a, b) => dateCompare(a.date, b.date));
+    if (!records.length) return emptyState('暂无分期进展', '记录成果的发表年份，并填写它在原有基础上带来的变化。', 'milestones', '添加进展');
+
+    const firstYear = Number(records[0].date.slice(0, 4));
+    const lastYear = Number(records.at(-1).date.slice(0, 4));
+    const bands = Array.from({ length: Math.floor((lastYear - firstYear) / periodWidth) + 1 }, () => new Map());
+    const scope = selected ? [selected, ...branches] : branches;
+    const branchForCategory = new Map();
+    for (const branch of scope) {
+      for (const categoryId of index.descendants.get(branch.id)) branchForCategory.set(categoryId, branch.id);
+    }
+
+    for (const item of records) {
+      const assigned = new Set(item.categoryIds.map(id => branchForCategory.get(id)).filter(Boolean));
+      if (!selected && !item.categoryIds.length) assigned.add('');
+      const year = Number(item.date.slice(0, 4));
+      const band = bands[Math.floor((year - firstYear) / periodWidth)];
+      for (const branchId of assigned) {
+        if (!band.has(branchId)) band.set(branchId, []);
+        band.get(branchId).push(item);
+      }
+    }
+
+    const groups = [...scope, { id: '', name: '未分类' }];
+    return `<p class="panel-note period-range">从 ${firstYear} 年起每 ${periodWidth} 年一段。项目中最新记录为 ${lastYear} 年。</p>
+      <div class="period-bands">${bands.map((band, offset) => {
+        const start = firstYear + offset * periodWidth;
+        const end = Math.min(9999, start + periodWidth - 1);
+        return `<section class="period-band"><h3>${start}–${end}</h3>
+          ${band.size ? `<div class="period-groups">${groups.filter(branch => band.has(branch.id)).map(branch =>
+            `<section class="period-group"><h4>${escape(branch.name)}</h4><div class="record-list">
+            ${band.get(branch.id).map(item => periodRecord(item, index)).join('')}</div></section>`).join('')}</div>`
+            : '<p class="period-gap">本时段暂无已录入的进展。</p>'}</section>`;
+      }).join('')}</div>`;
+  }
+
+  function periodRecord(item, index) {
+    return `<article class="record period-record"><div class="record-heading"><div><time datetime="${escape(item.date)}">${escape(item.date)}</time><h5>${escape(item.title)}</h5></div>${sourceLink(item.url, '查看原始成果')}</div>
+      ${recordChips(item, index)}<dl class="finding-list">
+        ${item.baseline ? `<div><dt>此前状态</dt><dd>${escape(item.baseline)}</dd></div>` : ''}
+        ${item.description ? `<div><dt>新增进展</dt><dd>${escape(item.description)}</dd></div>` : ''}
+        <div><dt>进展幅度</dt><dd>${escape(item.magnitude || '幅度待判。')}</dd></div>
+      </dl>${item.sourceLocator ? `<p class="period-source">原文位置 ${escape(item.sourceLocator)}</p>` : ''}${evidence(item, index)}</article>`;
+  }
+
+  function timeline(index) {
+    const records = [...filterByCategory(project.milestones, index)].sort((a, b) =>
+      order === 'asc' ? dateCompare(a.date, b.date) : dateCompare(b.date, a.date));
+    const groups = new Map();
+    for (const record of records) {
+      const year = record.date.slice(0, 4);
+      if (!groups.has(year)) groups.set(year, []);
+      groups.get(year).push(record);
+    }
+    const maximum = Math.max(0, ...[...groups.values()].map(entries => entries.length));
+    return `<section class="panel"><div class="panel-heading"><div><h2>进展时间线</h2><p>按记录日期排列，每条进展可以关联分类、文献和原始出处。</p></div><button type="button" class="button primary" data-edit="milestones">管理进展</button></div>
+      <div class="filters">${categorySelect(index)}<label class="filter">排序<select id="timeline-order"><option value="desc" ${order === 'desc' ? 'selected' : ''}>从新到旧</option><option value="asc" ${order === 'asc' ? 'selected' : ''}>从旧到新</option></select></label></div>
+      ${records.length ? `<div class="year-chart" aria-label="按年统计已录入的进展"><h3>各年进展记录数</h3>${[...groups.entries()].sort(([a], [b]) => dateCompare(a, b)).map(([year, entries]) => `<div class="year-bar"><a href="#year-${year}" data-year="${year}">${year}</a><span class="bar-track" aria-hidden="true"><span style="--width:${100 * entries.length / maximum}%"></span></span><span>${entries.length} 条</span></div>`).join('')}</div>
+      <div class="timeline">${[...groups.entries()].map(([year, entries]) => `<section class="year-group" id="year-${year}" tabindex="-1"><h3>${year}</h3><ol>${entries.map(item => `<li class="record milestone"><div class="record-heading"><div><time datetime="${escape(item.date)}">${escape(item.date)}</time><h4>${escape(item.title)}</h4></div>${sourceLink(item.url, '查看出处')}</div>${recordChips(item, index)}${item.description ? `<p>${escape(item.description)}</p>` : ''}${evidence(item, index)}</li>`).join('')}</ol></section>`).join('')}</div>`
+        : emptyState(categoryFilter ? '此分类暂无进展' : '还没有进展记录', '录入一条进展，补充日期和证据来源。', 'milestones', '添加进展')}
+    </section>`;
+  }
+
+  function plans(index) {
+    const records = [...filterByCategory(project.plans, index)].sort((a, b) => {
+      if (!a.date || !b.date) return Number(!a.date) - Number(!b.date);
+      return dateCompare(a.date, b.date);
+    });
+    return `<section class="panel"><div class="panel-heading"><div><h2>研究计划</h2><p>按目标日期排列研究任务，保留问题、预期产出和相关文献。</p></div><button type="button" class="button primary" data-edit="plans">管理计划</button></div>
+      <div class="filters">${categorySelect(index)}</div>
+      ${records.length ? `<ol class="roadmap">${records.map(item => `<li>
+        <div class="plan-date">${item.date ? `<time datetime="${escape(item.date)}">${escape(item.date)}</time>` : '待定日期'}</div>
+        <article class="record plan-record"><div class="record-heading"><h3>${escape(item.title)}</h3><span class="plan-status ${item.status}">${statuses[item.status]}</span></div>
+        ${recordChips(item, index)}${item.description ? `<p>${escape(item.description)}</p>` : ''}
+        ${item.deliverable ? `<div class="deliverable"><strong>预期产出</strong> ${escape(item.deliverable)}</div>` : ''}${evidence(item, index)}</article></li>`).join('')}</ol>`
+        : emptyState(categoryFilter ? '此分类暂无研究计划' : '还没有研究计划', '从待验证的问题或尚未覆盖的方向出发，写下下一步。', 'plans', '添加计划')}
+    </section>`;
+  }
+
+  function navigate(view) {
+    if (location.hash === `#${view}`) render();
+    else location.hash = view;
+  }
+
+  function exportProject() {
+    const url = URL.createObjectURL(new Blob([JSON.stringify(project, null, 2) + '\n'], { type: 'application/json' }));
+    const link = document.createElement('a');
+    link.href = url;
+    link.download = 'research-atlas.json';
+    document.body.append(link);
+    link.click();
+    link.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+    notify('已导出项目 JSON。');
+  }
+
+  function requestReplacement(next, message, confirmation, edit = false) {
+    pendingReplacement = { next, confirmation, edit };
+    document.querySelector('#replace-message').textContent = message;
+    replaceDialog.returnValue = 'cancel';
+    replaceDialog.showModal();
+  }
+
+  let reviewToFocus = '';
+  let mappingToFocus = '';
+  function focusReview() {
+    const target = [...document.querySelectorAll('[data-review-card]')].find(item => item.dataset.reviewCard === reviewToFocus);
+    const mappingIndex = mappingToFocus;
+    reviewToFocus = '';
+    mappingToFocus = '';
+    if (!target) return;
+    target.querySelector('details').open = true;
+    const row = [...target.querySelectorAll('[data-mapping-row]')].find(item => item.dataset.mappingRow === mappingIndex);
+    const focus = row || target;
+    focus.focus({ preventScroll: true });
+    focus.scrollIntoView({ block: row ? 'center' : 'start' });
+  }
+
+  function focusCategoryEvidence() {
+    evidenceToFocus = false;
+    const panel = document.querySelector('#category-evidence');
+    panel?.focus({ preventScroll: true });
+    panel?.scrollIntoView({ block: 'start' });
+  }
+
+  function updateCategoryEvidence() {
+    const index = indexProject();
+    const selected = evidenceSelection(index);
+    document.querySelector('#evidence-filter').value = selected;
+    document.querySelector('#evidence-results').innerHTML = categoryEvidence(index, selected);
+  }
+
+  layout.addEventListener('toggle', event => {
+    const branch = event.target;
+    if (!branch.isConnected || !branch.dataset.mapBranch) return;
+    if (branch.open) openBranches.add(branch.dataset.mapBranch);
+    else openBranches.delete(branch.dataset.mapBranch);
+  }, true);
+
+  document.addEventListener('click', event => {
+    if (event.defaultPrevented || event.ctrlKey || event.shiftKey || event.metaKey || event.altKey) return;
+    const action = event.target.closest('[data-edit], [data-action], [data-category], [data-review], [data-evidence-category], [data-period-branch], [data-year], .skip-link');
+    if (!projectMenu.contains(event.target)) projectMenu.open = false;
+    if (!action) return;
+    if (action.classList.contains('skip-link')) {
+      event.preventDefault();
+      document.querySelector('#main').focus();
+      return;
+    }
+    if (action.dataset.edit) editor.open(action.dataset.edit);
+    if (action.dataset.category) {
+      event.preventDefault();
+      categoryFilter = action.dataset.category;
+      navigate('timeline');
+    }
+    if (action.dataset.periodBranch) {
+      event.preventDefault();
+      periodCategory = action.dataset.periodBranch;
+      const alreadyOnPeriods = currentView() === 'periods';
+      navigate('periods');
+      if (alreadyOnPeriods) document.querySelector('#period-category')?.focus({ preventScroll: true });
+    }
+    if (action.dataset.review) {
+      event.preventDefault();
+      reviewToFocus = action.dataset.review;
+      mappingToFocus = action.dataset.mappingIndex || '';
+      if (currentView() === 'reviews') focusReview();
+      else navigate('reviews');
+    }
+    if (action.dataset.evidenceCategory) {
+      event.preventDefault();
+      evidenceFilter = action.dataset.evidenceCategory;
+      if (currentView() === 'overview') {
+        updateCategoryEvidence();
+        focusCategoryEvidence();
+      } else {
+        evidenceToFocus = true;
+        navigate('overview');
+      }
+    }
+    if (action.dataset.year) {
+      event.preventDefault();
+      const target = document.getElementById(`year-${action.dataset.year}`);
+      target?.focus({ preventScroll: true });
+      target?.scrollIntoView({ block: 'start' });
+    }
+    if (!action.dataset.action) return;
+    projectMenu.open = false;
+    switch (action.dataset.action) {
+      case 'new': requestReplacement(model.blank(), '新建空白项目会替换当前项目。可以先导出现有数据。', '已新建空白项目。', true); break;
+      case 'demo': requestReplacement(model.demo(), '载入线上版本会替换当前浏览器中的项目。可以先导出现有数据。', '已载入线上版本。'); break;
+      case 'import': importInput.click(); break;
+      case 'export': exportProject(); break;
+    }
+  });
+
+  document.addEventListener('change', event => {
+    if (event.target.id === 'evidence-filter') {
+      evidenceFilter = event.target.value;
+      updateCategoryEvidence();
+      return;
+    }
+    if (event.target.id === 'category-filter') categoryFilter = event.target.value;
+    else if (event.target.id === 'timeline-order') order = event.target.value;
+    else if (event.target.id === 'period-category') periodCategory = event.target.value;
+    else if (event.target.id === 'period-width' && periodWidths.includes(Number(event.target.value))) periodWidth = Number(event.target.value);
+    else return;
+    render();
+    document.getElementById(event.target.id)?.focus({ preventScroll: true });
+  });
+
+  importInput.addEventListener('change', async () => {
+    const file = importInput.files[0];
+    importInput.value = '';
+    if (!file) return;
+    try {
+      const next = model.validate(JSON.parse((await file.text()).replace(/^\uFEFF/, '')));
+      requestReplacement(next, `导入「${next.title}」会替换当前项目。可以先导出现有数据。`, '已导入项目。');
+    } catch (error) {
+      notify(`导入失败。${error instanceof SyntaxError ? '请选择有效的 JSON 文件。' : error.message}`);
+    }
+  });
+
+  replaceDialog.addEventListener('close', () => {
+    const replacement = pendingReplacement;
+    pendingReplacement = undefined;
+    if (replaceDialog.returnValue !== 'replace' || !replacement) return;
+    categoryFilter = '';
+    periodCategory = '';
+    periodWidth = 3;
+    evidenceFilter = null;
+    openBranches = null;
+    order = 'desc';
+    const persisted = saveProject(replacement.next);
+    navigate('overview');
+    notify(replacement.confirmation + (persisted ? '' : '浏览器存储不可用，请导出 JSON 保存。'));
+    if (replacement.edit) editor.open('project');
+  });
+
+  window.addEventListener('hashchange', () => {
+    render();
+    if (reviewToFocus) focusReview();
+    else if (evidenceToFocus) focusCategoryEvidence();
+    else {
+      window.scrollTo(0, 0);
+      document.querySelector('#main').focus({ preventScroll: true });
+    }
+  });
+
+  render();
+})();
+
+</script></body>
+</html>

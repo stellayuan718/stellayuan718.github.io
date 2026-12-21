@@ -1,0 +1,687 @@
+{
+  "version": 1,
+  "title": "AI 辅助天线机理分析与生成 · 五篇综述导读",
+  "description": "先读文献页前五篇综述，再按分支对照十篇原始研究。三年分期采用原始研究公开年份，空白表示未收录。两篇 IEEE 综述同属一个专题。光子学仅供方法迁移。未核实统一检索截止日。",
+  "reviews": [
+    {
+      "id": "s1",
+      "title": "Characteristic Modes – Progress, Overview, and Emerging Topics",
+      "authors": "Lau, Čapek & Hassan",
+      "year": 2022,
+      "url": "https://doi.org/10.1109/MAP.2022.3145719",
+      "summary": "综述 1 · IEEE Antennas and Propagation Magazine｜模式的物理意义与馈电选择。加入馈电可能改变原有模式。跨频跟踪有助于设计多频激励。"
+    },
+    {
+      "id": "s2",
+      "title": "Computational Aspects of Characteristic Mode Decomposition: An Overview",
+      "authors": "Čapek & Schab",
+      "year": 2022,
+      "url": "https://doi.org/10.1109/MAP.2021.3127527",
+      "summary": "综述 2 · IEEE Antennas and Propagation Magazine｜模态计算、收敛与跨频跟踪。数值精度和模态叠加收敛决定可用模式范围。"
+    },
+    {
+      "id": "s3",
+      "title": "Multiport Single Element MIMO Antenna Systems: A Review",
+      "authors": "Sheriff, Abdul Rahim, Chattha & Geok",
+      "year": 2023,
+      "url": "https://doi.org/10.3390/s23020747",
+      "summary": "综述 3 · Sensors｜共用辐射体、多端口与隔离机制。同一辐射体可以支持多端口，评价需结合端口与系统指标。"
+    },
+    {
+      "id": "s4",
+      "title": "A comprehensive review of AI and machine learning techniques in antenna design optimization and measurement",
+      "authors": "Gajbhiye, Singh & Sharma",
+      "year": 2025,
+      "url": "https://doi.org/10.1007/s44291-025-00084-9",
+      "summary": "综述 4 · Discover Electronics｜天线预测、优化与测量的任务分类。深度网络用于天线设计及性能建模，任务覆盖不同输入和目标。"
+    },
+    {
+      "id": "s5",
+      "title": "Deep learning in nano-photonics: inverse design and beyond",
+      "authors": "Wiecha, Arbouet, Girard & Muskens",
+      "year": 2021,
+      "url": "https://doi.org/10.1364/PRJ.415960",
+      "summary": "综述 5 · Photonics Research｜跨领域方法参照 · 从隐变量提取知识与逆向设计。综述展示了用低维表示探查响应复杂性和隐含物理概念的案例。"
+    },
+    {
+      "id": "r1",
+      "title": "Shape Synthesis Based on Topology Sensitivity",
+      "url": "https://arxiv.org/abs/1808.02479",
+      "year": 2018,
+      "authors": "Čapek、Jelínek、Gustafsson",
+      "summary": "用基函数评估局部拓扑变化。可评估局部变化的敏感度，避免对每个候选重新求逆。基函数支撑域与像素边界需要对齐。"
+    },
+    {
+      "id": "r2",
+      "title": "Characteristic Mode Analysis of a Ka-Band CPW-Slot-Couple Fed Patch Antenna with Enhanced Bandwidth and Gain",
+      "url": "https://www.mdpi.com/2079-9292/11/15/2395",
+      "year": 2022,
+      "authors": "Yang 等",
+      "summary": "寄生贴片开槽调近两个谐振。CM3 向 CM2 靠近，两个模式共同拓展工作带宽。可作为盲测案例，不能跨结构沿用编号。"
+    },
+    {
+      "id": "r3",
+      "title": "Inference-Time Physics-Guided Inverse Design of Pixelated Patch Antennas via EM-Video Diffusion",
+      "url": "https://ieeexplore.ieee.org/abstract/document/11675643/",
+      "year": 2026,
+      "authors": "M. Kim、J. Oh",
+      "summary": "在复近场序列上训练扩散先验。把场分布学习与推理时的设计目标分开。未据此验证显式模式编辑。"
+    },
+    {
+      "id": "r4",
+      "title": "Physics-Augmented Graph Transformers for Patch-Antenna Forward and Inverse Design",
+      "url": "https://arxiv.org/abs/2610.05004",
+      "year": 2026,
+      "authors": "Epstein、Nehemia、Suchowski、Wolf",
+      "summary": "复电流辅助监督连接几何与远场。在八万样本 CST 基准上，GPS+PAIS 的方向图 MSE 为 0.17，PSNR 为 19.67。仅为该任务报告值，不与 S₁₁ 误差比较。"
+    },
+    {
+      "id": "r5",
+      "title": "Wide band characteristic mode tracking utilizing far-field patterns",
+      "url": "https://portal.research.lu.se/en/publications/wide-band-characteristic-mode-tracking-utilizing-far-field-patter/",
+      "year": 2015,
+      "authors": "Zachary Miers、Buon Kiong Lau",
+      "summary": "用辐射方向图跟踪特征模。减少多个特征值匹配到同一电流的歧义。跨几何和近简并模式仍需单独检验。"
+    },
+    {
+      "id": "r6",
+      "title": "GNN-Based Electromagnetic Operator Learning for Wideband Antenna Analysis with Physics-Preserving Surface Current Representation",
+      "url": "https://doi.org/10.1109/CSRSWTC71154.2026.11669378",
+      "year": 2026,
+      "authors": "D. Qi 等",
+      "summary": "在导体表面学习宽频算子。将学习对象限制到导体表面，方便图卷积处理。需复核基板近似对频移的影响。"
+    },
+    {
+      "id": "r7",
+      "title": "Inversion-Free Evaluation of Nearest Neighbors in Method of Moments",
+      "url": "https://arxiv.org/abs/1902.05975",
+      "year": 2019,
+      "authors": "Čapek、Jelínek、Gustafsson",
+      "summary": "加速相邻构型的响应评估。可复用已有求解信息评估邻近构型。单独导出的 S 参数曲线不含所需矩阵。"
+    },
+    {
+      "id": "r8",
+      "title": "Novel Physics-Aware Attention-Based Machine Learning Approach for Mutual Coupling Modeling",
+      "url": "https://arxiv.org/abs/2507.09561",
+      "year": 2025,
+      "authors": "Can Wang 等",
+      "summary": "物理感知网络预测互阻抗。引入传播关系约束阵列互耦预测。注意力权重不能充当互阻抗。"
+    },
+    {
+      "id": "r9",
+      "title": "Array Synthesis in Terms of Characteristic Modes and Generalized Scattering Matrices",
+      "url": "https://arxiv.org/abs/2403.02046",
+      "year": 2024,
+      "authors": "Leonardo Mörlein、Dirk Manteuffel",
+      "summary": "在阵列综合中显式保留特征模。可在综合过程中计入阵元间的相互作用。阵元端口和贴片内部区域的定义不同。"
+    },
+    {
+      "id": "r10",
+      "title": "A Manifold-Based Framework for Coupling-Aware Surrogate Optimization of Antenna Arrays Using Characteristic Modes",
+      "url": "https://arxiv.org/abs/2605.23851",
+      "year": 2026,
+      "authors": "Leonardo Mörlein、Dirk Manteuffel",
+      "summary": "把特征模用于耦合感知代理优化。在考虑互耦的同时以模式信息组织优化变量。没有直接验证单贴片的拓扑生成。"
+    }
+  ],
+  "categories": [
+    {
+      "id": "c1",
+      "name": "宽频复电流表征",
+      "description": "保留受激表面电流的幅相、馈电参考和网格面积。比较跨频重建与远场重建，检查模型是否利用了电流的空间对应关系。",
+      "parentId": ""
+    },
+    {
+      "id": "c2",
+      "name": "工作模式与谐振",
+      "description": "沿频率跟踪模式，用远场和电流重叠交叉核对。区分匹配谷、输入电抗过零和特征值过零。",
+      "parentId": ""
+    },
+    {
+      "id": "c3",
+      "name": "结构干预与电流路径",
+      "description": "编辑枝节、缝隙和导体桥，测量同一模式的频移与电流重排，检验强电流区域是否决定谐振。",
+      "parentId": ""
+    },
+    {
+      "id": "c4",
+      "name": "耦合与模态综合",
+      "description": "从多端口阻抗和散射矩阵研究阵列互耦。向单贴片迁移时，用间距扫描和局部场验证区域之间的相互作用。",
+      "parentId": ""
+    },
+    {
+      "id": "c5",
+      "name": "机理引导的新结构生成",
+      "description": "比较方向图、复近场和显式模式条件。生成拓扑不同的结构后，独立复算模式、效率与扰动响应。",
+      "parentId": ""
+    }
+  ],
+  "mappings": [
+    {
+      "reviewId": "s1",
+      "categoryId": "c2",
+      "section": "§III · Myth 2、3",
+      "mechanism": "结构本征模式与实际馈电的关系",
+      "observation": "对读方法 · 比较有无馈电的模式形状和加权贡献",
+      "finding": "加入馈电可能改变原有模式。跨频跟踪有助于设计多频激励。",
+      "note": "本项目建议 · 将无激励 PEC 与受激铜模型分开验证。"
+    },
+    {
+      "reviewId": "s1",
+      "categoryId": "c3",
+      "section": "§III · Myth 2，文献 [32] 附近",
+      "mechanism": "馈电构件也会改变边界条件",
+      "observation": "对读方法 · 改变馈电位置并保留未改动的参照解",
+      "finding": "馈电综合需要考虑新增结构对模式的扰动。",
+      "note": "本项目建议 · 把馈电编辑和辐射片编辑分组。"
+    },
+    {
+      "reviewId": "s1",
+      "categoryId": "c4",
+      "section": "§III · Myth 4",
+      "mechanism": "模态远场正交性的含义",
+      "observation": "对读方法 · 比较多种分解下的场内积",
+      "finding": "正交远场分解不具有唯一性。",
+      "note": "本项目建议 · 不能仅凭远场正交宣称端口解耦。"
+    },
+    {
+      "reviewId": "s2",
+      "categoryId": "c1",
+      "section": "§III、§IV.B–C",
+      "mechanism": "矩阵离散、动态范围和截断",
+      "observation": "对读方法 · 逐渐增加保留模态，检查电流重建残差",
+      "finding": "数值精度和模态叠加收敛决定可用模式范围。",
+      "note": "本项目建议 · 分别测量电流与远场重建误差。"
+    },
+    {
+      "reviewId": "s2",
+      "categoryId": "c2",
+      "section": "§V Tracking，图示及文献 [42]",
+      "mechanism": "相关性配对与对称性约束",
+      "observation": "对读方法 · 检查相邻频率配对和交叉附近的特征值轨迹",
+      "finding": "模式跟踪存在物理约束，简单编号或相关性可能引起误配。",
+      "note": "本项目建议 · 近简并处比较子空间，对照原始研究 r5。"
+    },
+    {
+      "reviewId": "s3",
+      "categoryId": "c4",
+      "section": "§2、§4.1",
+      "mechanism": "共用导体时的不同激励路径",
+      "observation": "对读方法 · 对比单辐射体双端口构型的隔离及相关性",
+      "finding": "同一辐射体可以支持多端口，评价需结合端口与系统指标。",
+      "note": "本项目建议 · 内部区域缺少天然端口，不能直接套用 S₂₁。"
+    },
+    {
+      "reviewId": "s3",
+      "categoryId": "c3",
+      "section": "§4.1 · 双端口实例",
+      "mechanism": "端口布局与隔离结构",
+      "observation": "对读方法 · 对照不同共享辐射体和馈电构型",
+      "finding": "隔离技术与具体布局相关，跨论文的频段和尺寸不统一。",
+      "note": "本项目建议 · 固定几何与频段后扫描间距，避免跨论文直接排名。"
+    },
+    {
+      "reviewId": "s4",
+      "categoryId": "c1",
+      "section": "§2.1、§3.1",
+      "mechanism": "深度网络学习结构与响应的映射",
+      "observation": "对读方法 · 区分输入结构、监督量和评估指标",
+      "finding": "深度网络用于天线设计及性能建模，任务覆盖不同输入和目标。",
+      "note": "本项目建议 · 增加仅频谱监督对照，检验复电流监督的额外价值。"
+    },
+    {
+      "reviewId": "s4",
+      "categoryId": "c5",
+      "section": "§2.2–2.5、§3.2",
+      "mechanism": "强化学习与群体优化",
+      "observation": "对读方法 · 区分顺序决策、群体搜索和代理回归",
+      "finding": "不同算法承担搜索或预测任务，不能只按模型名称比较。",
+      "note": "本项目建议 · 等全波调用预算比较搜索与生成。"
+    },
+    {
+      "reviewId": "s5",
+      "categoryId": "c1",
+      "section": "图 6b–d，文献 [116–117]",
+      "mechanism": "瓶颈层与隐含物理概念",
+      "observation": "对读方法 · 改变隐层维度和几何参数，追踪激活变化",
+      "finding": "综述展示了用低维表示探查响应复杂性和隐含物理概念的案例。",
+      "note": "本项目建议 · 隐变量与天线模式的对应关系需要独立验证。"
+    },
+    {
+      "reviewId": "s5",
+      "categoryId": "c3",
+      "section": "图 6b，文献 [116]",
+      "mechanism": "参数变化与潜变量响应",
+      "observation": "对读方法 · 比较不同设计变化对应的瓶颈神经元响应",
+      "finding": "激活变化可提示哪些参数影响预测。",
+      "note": "本项目建议 · 用未参与训练的局部编辑复算检验解释。"
+    },
+    {
+      "reviewId": "s5",
+      "categoryId": "c5",
+      "section": "§2.A–B、图 6a、6e",
+      "mechanism": "代理搜索、直接逆向和可实现响应空间",
+      "observation": "对读方法 · 检查生成结构经独立正向求解后的响应",
+      "finding": "综述区分了代理辅助优化与直接反演，也展示了探索可实现响应范围的方法。",
+      "note": "本项目建议 · 光学案例不提供 GHz 像素天线的达标率。"
+    },
+    {
+      "reviewId": "r1",
+      "categoryId": "c3",
+      "section": "Abstract",
+      "mechanism": "以矩量法基函数作为自由度",
+      "observation": "计算移除局部自由度后的目标变化",
+      "finding": "可评估局部变化的敏感度，避免对每个候选重新求逆。",
+      "note": "基函数支撑域与像素边界需要对齐。"
+    },
+    {
+      "reviewId": "r2",
+      "categoryId": "c2",
+      "section": "§2.2 Characteristic Mode Analysis 及摘要",
+      "mechanism": "利用槽引入感性加载",
+      "observation": "对照开槽前后模态频率、表面电流与带宽",
+      "finding": "CM3 向 CM2 靠近，两个模式共同拓展工作带宽。",
+      "note": "可作为盲测案例，不能跨结构沿用编号。"
+    },
+    {
+      "reviewId": "r2",
+      "categoryId": "c3",
+      "section": "§2.2 Characteristic Mode Analysis 及摘要",
+      "mechanism": "利用槽引入感性加载",
+      "observation": "对照开槽前后模态频率、表面电流与带宽",
+      "finding": "CM3 向 CM2 靠近，两个模式共同拓展工作带宽。",
+      "note": "可作为盲测案例，不能跨结构沿用编号。"
+    },
+    {
+      "reviewId": "r3",
+      "categoryId": "c5",
+      "section": "会议摘要，EM-video 与 TreeG",
+      "mechanism": "把不同频率的复切向近场排列为序列",
+      "observation": "推理时用物理算子评价去噪路径",
+      "finding": "把场分布学习与推理时的设计目标分开。",
+      "note": "未据此验证显式模式编辑。"
+    },
+    {
+      "reviewId": "r3",
+      "categoryId": "c1",
+      "section": "会议摘要，EM-video 与 TreeG",
+      "mechanism": "把不同频率的复切向近场排列为序列",
+      "observation": "推理时用物理算子评价去噪路径",
+      "finding": "把场分布学习与推理时的设计目标分开。",
+      "note": "未据此验证显式模式编辑。"
+    },
+    {
+      "reviewId": "r4",
+      "categoryId": "c1",
+      "section": "项目论文第 1 页 Abstract",
+      "mechanism": "图网络在网格节点预测复电流",
+      "observation": "打乱电流对应关系和非物理辅助任务对照",
+      "finding": "在八万样本 CST 基准上，GPS+PAIS 的方向图 MSE 为 0.17，PSNR 为 19.67。",
+      "note": "仅为该任务报告值，不与 S₁₁ 误差比较。"
+    },
+    {
+      "reviewId": "r4",
+      "categoryId": "c5",
+      "section": "项目论文第 1 页 Abstract",
+      "mechanism": "图网络在网格节点预测复电流",
+      "observation": "打乱电流对应关系和非物理辅助任务对照",
+      "finding": "在八万样本 CST 基准上，GPS+PAIS 的方向图 MSE 为 0.17，PSNR 为 19.67。",
+      "note": "仅为该任务报告值，不与 S₁₁ 误差比较。"
+    },
+    {
+      "reviewId": "r5",
+      "categoryId": "c2",
+      "section": "Abstract",
+      "mechanism": "跨频率比较模态远场",
+      "observation": "计算远场方向图互相关",
+      "finding": "减少多个特征值匹配到同一电流的歧义。",
+      "note": "跨几何和近简并模式仍需单独检验。"
+    },
+    {
+      "reviewId": "r6",
+      "categoryId": "c1",
+      "section": "会议摘要，MoM 与 RWG",
+      "mechanism": "用等效介电常数近似基板",
+      "observation": "在二维导体表面以 RWG 基函数表示电流",
+      "finding": "将学习对象限制到导体表面，方便图卷积处理。",
+      "note": "需复核基板近似对频移的影响。"
+    },
+    {
+      "reviewId": "r7",
+      "categoryId": "c3",
+      "section": "Abstract",
+      "mechanism": "利用矩阵低秩更新",
+      "observation": "比较相邻拓扑的矩量法解",
+      "finding": "可复用已有求解信息评估邻近构型。",
+      "note": "单独导出的 S 参数曲线不含所需矩阵。"
+    },
+    {
+      "reviewId": "r8",
+      "categoryId": "c4",
+      "section": "Abstract",
+      "mechanism": "把格林函数信息引入自适应损失",
+      "observation": "在线性偶极子阵列上预测阻抗矩阵",
+      "finding": "引入传播关系约束阵列互耦预测。",
+      "note": "注意力权重不能充当互阻抗。"
+    },
+    {
+      "reviewId": "r9",
+      "categoryId": "c4",
+      "section": "Abstract",
+      "mechanism": "结合特征模与广义散射矩阵",
+      "observation": "以阵元模态辐射响应描述阵列",
+      "finding": "可在综合过程中计入阵元间的相互作用。",
+      "note": "阵元端口和贴片内部区域的定义不同。"
+    },
+    {
+      "reviewId": "r9",
+      "categoryId": "c2",
+      "section": "Abstract",
+      "mechanism": "结合特征模与广义散射矩阵",
+      "observation": "以阵元模态辐射响应描述阵列",
+      "finding": "可在综合过程中计入阵元间的相互作用。",
+      "note": "阵元端口和贴片内部区域的定义不同。"
+    },
+    {
+      "reviewId": "r10",
+      "categoryId": "c4",
+      "section": "Abstract",
+      "mechanism": "对模态表示进行流形建模",
+      "observation": "在阵列综合中使用代理优化",
+      "finding": "在考虑互耦的同时以模式信息组织优化变量。",
+      "note": "没有直接验证单贴片的拓扑生成。"
+    },
+    {
+      "reviewId": "r10",
+      "categoryId": "c5",
+      "section": "Abstract",
+      "mechanism": "对模态表示进行流形建模",
+      "observation": "在阵列综合中使用代理优化",
+      "finding": "在考虑互耦的同时以模式信息组织优化变量。",
+      "note": "没有直接验证单贴片的拓扑生成。"
+    }
+  ],
+  "milestones": [
+    {
+      "id": "m1",
+      "title": "用基函数评估局部拓扑变化",
+      "date": "2018",
+      "description": "以矩量法基函数作为自由度。计算移除局部自由度后的目标变化。",
+      "categoryIds": [
+        "c3"
+      ],
+      "reviewIds": [
+        "r1"
+      ],
+      "url": "https://arxiv.org/abs/1808.02479",
+      "baseline": "逐像素改变几何",
+      "magnitude": "可评估局部变化的敏感度，避免对每个候选重新求逆。",
+      "sourceLocator": "Shape Synthesis Based on Topology Sensitivity · Abstract"
+    },
+    {
+      "id": "m2",
+      "title": "寄生贴片开槽调近两个谐振",
+      "date": "2022",
+      "description": "利用槽引入感性加载。对照开槽前后模态频率、表面电流与带宽。",
+      "categoryIds": [
+        "c2",
+        "c3"
+      ],
+      "reviewIds": [
+        "r2"
+      ],
+      "url": "https://www.mdpi.com/2079-9292/11/15/2395",
+      "baseline": "原有 CM2 与 CM3 频率分离",
+      "magnitude": "CM3 向 CM2 靠近，两个模式共同拓展工作带宽。",
+      "sourceLocator": "Characteristic Mode Analysis of a Ka-Band CPW-Slot-Couple Fed Patch Antenna with Enhanced Bandwidth and Gain · §2.2 Characteristic Mode Analysis 及摘要"
+    },
+    {
+      "id": "m3",
+      "title": "在复近场序列上训练扩散先验",
+      "date": "2026",
+      "description": "把不同频率的复切向近场排列为序列。推理时用物理算子评价去噪路径。",
+      "categoryIds": [
+        "c5",
+        "c1"
+      ],
+      "reviewIds": [
+        "r3"
+      ],
+      "url": "https://ieeexplore.ieee.org/abstract/document/11675643/",
+      "baseline": "在像素几何上直接生成",
+      "magnitude": "把场分布学习与推理时的设计目标分开。",
+      "sourceLocator": "Inference-Time Physics-Guided Inverse Design of Pixelated Patch Antennas via EM-Video Diffusion · 会议摘要，EM-video 与 TreeG"
+    },
+    {
+      "id": "m4",
+      "title": "复电流辅助监督连接几何与远场",
+      "date": "2026",
+      "description": "图网络在网格节点预测复电流。打乱电流对应关系和非物理辅助任务对照。",
+      "categoryIds": [
+        "c1",
+        "c5"
+      ],
+      "reviewIds": [
+        "r4"
+      ],
+      "url": "https://arxiv.org/abs/2610.05004",
+      "baseline": "直接回归辐射方向图",
+      "magnitude": "在八万样本 CST 基准上，GPS+PAIS 的方向图 MSE 为 0.17，PSNR 为 19.67。",
+      "sourceLocator": "Physics-Augmented Graph Transformers for Patch-Antenna Forward and Inverse Design · 项目论文第 1 页 Abstract"
+    },
+    {
+      "id": "m5",
+      "title": "用辐射方向图跟踪特征模",
+      "date": "2015",
+      "description": "跨频率比较模态远场。计算远场方向图互相关。",
+      "categoryIds": [
+        "c2"
+      ],
+      "reviewIds": [
+        "r5"
+      ],
+      "url": "https://portal.research.lu.se/en/publications/wide-band-characteristic-mode-tracking-utilizing-far-field-patter/",
+      "baseline": "仅按特征电流相关性配对",
+      "magnitude": "减少多个特征值匹配到同一电流的歧义。",
+      "sourceLocator": "Wide band characteristic mode tracking utilizing far-field patterns · Abstract"
+    },
+    {
+      "id": "m6",
+      "title": "在导体表面学习宽频算子",
+      "date": "2026",
+      "description": "用等效介电常数近似基板。在二维导体表面以 RWG 基函数表示电流。",
+      "categoryIds": [
+        "c1"
+      ],
+      "reviewIds": [
+        "r6"
+      ],
+      "url": "https://doi.org/10.1109/CSRSWTC71154.2026.11669378",
+      "baseline": "介质体离散增加未知量",
+      "magnitude": "将学习对象限制到导体表面，方便图卷积处理。",
+      "sourceLocator": "GNN-Based Electromagnetic Operator Learning for Wideband Antenna Analysis with Physics-Preserving Surface Current Representation · 会议摘要，MoM 与 RWG"
+    },
+    {
+      "id": "m7",
+      "title": "加速相邻构型的响应评估",
+      "date": "2019",
+      "description": "利用矩阵低秩更新。比较相邻拓扑的矩量法解。",
+      "categoryIds": [
+        "c3"
+      ],
+      "reviewIds": [
+        "r7"
+      ],
+      "url": "https://arxiv.org/abs/1902.05975",
+      "baseline": "每次编辑重新求解矩阵",
+      "magnitude": "可复用已有求解信息评估邻近构型。",
+      "sourceLocator": "Inversion-Free Evaluation of Nearest Neighbors in Method of Moments · Abstract"
+    },
+    {
+      "id": "m8",
+      "title": "物理感知网络预测互阻抗",
+      "date": "2025",
+      "description": "把格林函数信息引入自适应损失。在线性偶极子阵列上预测阻抗矩阵。",
+      "categoryIds": [
+        "c4"
+      ],
+      "reviewIds": [
+        "r8"
+      ],
+      "url": "https://arxiv.org/abs/2507.09561",
+      "baseline": "从几何直接学习耦合响应",
+      "magnitude": "引入传播关系约束阵列互耦预测。",
+      "sourceLocator": "Novel Physics-Aware Attention-Based Machine Learning Approach for Mutual Coupling Modeling · Abstract"
+    },
+    {
+      "id": "m9",
+      "title": "在阵列综合中显式保留特征模",
+      "date": "2024",
+      "description": "结合特征模与广义散射矩阵。以阵元模态辐射响应描述阵列。",
+      "categoryIds": [
+        "c4",
+        "c2"
+      ],
+      "reviewIds": [
+        "r9"
+      ],
+      "url": "https://arxiv.org/abs/2403.02046",
+      "baseline": "阵元间互耦影响合成场",
+      "magnitude": "可在综合过程中计入阵元间的相互作用。",
+      "sourceLocator": "Array Synthesis in Terms of Characteristic Modes and Generalized Scattering Matrices · Abstract"
+    },
+    {
+      "id": "m10",
+      "title": "把特征模用于耦合感知代理优化",
+      "date": "2026",
+      "description": "对模态表示进行流形建模。在阵列综合中使用代理优化。",
+      "categoryIds": [
+        "c4",
+        "c5"
+      ],
+      "reviewIds": [
+        "r10"
+      ],
+      "url": "https://arxiv.org/abs/2605.23851",
+      "baseline": "直接在阵列设计参数中搜索",
+      "magnitude": "在考虑互耦的同时以模式信息组织优化变量。",
+      "sourceLocator": "A Manifold-Based Framework for Coupling-Aware Surrogate Optimization of Antenna Arrays Using Characteristic Modes · Abstract"
+    }
+  ],
+  "plans": [
+    {
+      "id": "p0",
+      "title": "01　核对受激电流和场数据",
+      "date": "",
+      "categoryIds": [
+        "c1",
+        "c2"
+      ],
+      "reviewIds": [
+        "r4",
+        "r6",
+        "s1",
+        "s2"
+      ],
+      "description": "检查现有七个结构的导出项。补齐馈电参考、复电流、网格和收敛信息，分开保存 PEC 模态与铜损耗受激解。",
+      "status": "planned",
+      "deliverable": "样本清单和单例宽频电流图"
+    },
+    {
+      "id": "p1",
+      "title": "02　盲测双模展宽",
+      "date": "",
+      "categoryIds": [
+        "c2",
+        "c3"
+      ],
+      "reviewIds": [
+        "r2",
+        "r5",
+        "s1",
+        "s2"
+      ],
+      "description": "隐藏开槽后的曲线，先预测哪个模式移动。用远场重叠核对配对，并分别标出匹配谷和特征值过零点。",
+      "status": "planned",
+      "deliverable": "开槽前后模式轨迹和预测误差"
+    },
+    {
+      "id": "p2",
+      "title": "03　比较热点与真正影响谐振的区域",
+      "date": "",
+      "categoryIds": [
+        "c3",
+        "c1"
+      ],
+      "reviewIds": [
+        "r1",
+        "r7",
+        "s1",
+        "s3",
+        "s5"
+      ],
+      "description": "三副天线分别做原型、A、B、AB 和同面积对照。比较切断与延长后的频移方向，模式消失单列。",
+      "status": "planned",
+      "deliverable": "15 个受激算例及效应表"
+    },
+    {
+      "id": "p3",
+      "title": "04　从宽频电流学习模式",
+      "date": "",
+      "categoryIds": [
+        "c1",
+        "c2"
+      ],
+      "reviewIds": [
+        "r4",
+        "r5",
+        "r6",
+        "s2",
+        "s4",
+        "s5"
+      ],
+      "description": "扩大样本后按母结构分组留出。比较 SVD、矢量拟合和自监督重建，核查相位、模式稳定性及跨拓扑迁移。",
+      "status": "idea",
+      "deliverable": "留出频点误差、模式图谱与失败样本"
+    },
+    {
+      "id": "p4",
+      "title": "05　核验耦合解释",
+      "date": "",
+      "categoryIds": [
+        "c4",
+        "c3"
+      ],
+      "reviewIds": [
+        "r8",
+        "r9",
+        "r10",
+        "s1",
+        "s2",
+        "s3"
+      ],
+      "description": "扫寄生间距，用近场和联合编辑检验耦合解释。报告可替代模型，避免将非加性直接当作耦合系数。",
+      "status": "idea",
+      "deliverable": "带置信范围的区域与模式关联图"
+    },
+    {
+      "id": "p5",
+      "title": "06　保留机理，改变拓扑",
+      "date": "",
+      "categoryIds": [
+        "c5",
+        "c2"
+      ],
+      "reviewIds": [
+        "r3",
+        "r4",
+        "r10",
+        "s4",
+        "s5"
+      ],
+      "description": "比较等预算 S₁₁、场和模式条件生成。独立复算后再次编辑目标区域，检查一个模式移动时另一个是否稳定。",
+      "status": "idea",
+      "deliverable": "全波机理符合率、非目标漂移和拓扑多样性"
+    }
+  ]
+}
