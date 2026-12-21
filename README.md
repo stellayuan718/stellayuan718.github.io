@@ -33,3 +33,9 @@
 5. 等待 [Pages 构建](https://github.com/stellayuan718/stellayuan718.github.io/actions) 完成，再用无痕窗口检查固定入口和下载数据。浏览器中曾保存的修改不会自动合并进公开版本。
 
 界面基于 Zoey 的 [Research Atlas 源码](https://github.com/Zoey-lovereading/research-atlas)，数据采用 review-chronology 格式。
+
+## 研究对象与专题研读
+
+[研究对象](https://stellayuan718.github.io/#objects) · [前沿追踪](https://stellayuan718.github.io/#front-1) · [仿真预算](https://stellayuan718.github.io/#front-2) · [超体积](https://stellayuan718.github.io/#front-3) · [等性能多解](https://stellayuan718.github.io/#front-4)
+
+在网站仓库修改 PARETO.md，保留研究对象和四篇综述共五个二级标题，运行 `python3 sync_atlas.py` 后连同 index.html 一起发布。专题研读独立于浏览器内的个人编辑和项目导出。同步更新本地固定文档。

@@ -331,6 +331,7 @@ dialog::backdrop { background: #162a23a6; }
       <a class="brand" href="#overview" aria-label="研究图谱首页"><span class="brand-mark" aria-hidden="true">✳</span><span><strong>研究图谱</strong><small>Research Atlas</small></span></a>
       <nav id="navigation" class="navigation" aria-label="项目视图">
         <a href="#thesis" data-view="thesis"><span aria-hidden="true">◈</span>论文主线</a>
+        <a href="#objects" data-view="study"><span aria-hidden="true">◎</span>研究对象与研读</a>
         <a href="#pareto" data-view="pareto"><span aria-hidden="true">◩</span>帕累托专题</a>
         <a href="#overview" data-view="overview"><span aria-hidden="true">◫</span>分类与进展</a>
         <a href="#surveys" data-view="surveys"><span aria-hidden="true">▥</span>综述导读</a>
@@ -3613,6 +3614,7 @@ dialog::backdrop { background: #162a23a6; }
 
   function currentView() {
     const name = location.hash.slice(1);
+    if (/^(objects|front-[1-4])$/.test(name)) return 'study';
     if ((!name || /^thesis-[1-5]$/.test(name)) && project.plans.some(p=>p.id==='phase1')) return 'thesis';
     if ((!name || /^surveys-[A-E]$/.test(name)) && project.reviews.some(r => r.id.startsWith('read'))) return 'surveys';
     return views.includes(name) ? name : 'overview';
@@ -3673,7 +3675,7 @@ dialog::backdrop { background: #162a23a6; }
         <h1>${escape(project.title)}</h1>
         ${project.description ? `<p>${escape(project.description)}</p>` : ''}
       </div>`;
-    layout.innerHTML = { thesis, pareto, overview, surveys, connections, reviews, periods, timeline, plans }[view](index);
+    layout.innerHTML = { study, thesis, pareto, overview, surveys, connections, reviews, periods, timeline, plans }[view](index);
   }
 
   function emptyState(title, detail, section, action) {
@@ -3692,7 +3694,7 @@ dialog::backdrop { background: #162a23a6; }
     const n=Number(active.id.slice(-1));
     const [question,...method]=active.description.split('？');
     return `<section class="panel guide">
-    <div class="panel-heading"><h2>论文主线</h2><div class="inline-actions"><a href="#surveys" class="button">按五篇综述阅读</a><a href="#pareto" class="button primary">帕累托专题</a></div></div>
+    <div class="panel-heading"><h2>论文主线</h2><div class="inline-actions"><a href="#objects" class="button">研究对象</a><a href="#surveys" class="button">按五篇综述阅读</a><a href="#pareto" class="button primary">帕累托专题</a></div></div>
     <article class="research-title"><small>候选题目一 · 研究总纲</small><h3>人工智能驱动的天线电磁机理发现与多目标性能边界拓展研究</h3>
     <small>候选题目二 · 侧重可验证的机理解析</small><h3>人工智能辅助的天线电磁机理解析与帕累托前沿拓展研究</h3>
     <p>两个题目共用下列实验。若新规律能预测未见结构的干预结果，才使用“发现”。前沿拓展以全波复核过的已知非支配解集为基准。</p></article>
@@ -3722,6 +3724,24 @@ dialog::backdrop { background: #162a23a6; }
       <div><small>候选坐标　(${x.toFixed(2)}, ${y.toFixed(2)})</small><h3>HV　${old.toFixed(3)} → ${total.toFixed(3)}</h3><p>新增覆盖　${(total-old).toFixed(3)}</p><p>${message}</p><small>仅为示意数据。两个目标均最大化，参考点为 (0, 0)。蓝色为原覆盖，橙圈为候选。</small></div>`;
   }
 
+  const frontNotes = [
+  "研究对象 · 受限空间内的多模辐射结构\n\n建议以有限地板上的单端口宽带天线为首轮对象。研究问题是，在相同安装空间与损耗条件下，馈电和几何怎样改变电流路径、模态激励与耦合，哪些变化能扩展带宽与效率之间的已知权衡？像素化只作为一种几何编码。\n\n### 第一组 · 用已知机理考核 AI\n\n从矩形贴片到探针馈电 U 槽贴片。[Borchardt 与 LaPointe 的机理研究](https://arxiv.org/abs/1906.00252) 将经典实例解释为贴片谐振与槽及探针构成的 LC 谐振之间的耦合。这个案例提供可核对的物理假设。仅凭两个匹配谷无法确认两个辐射模式。\n\n固定外形与材料，分别调整槽臂长度、探针位置，再做双因素扰动。让模型事先预测阻抗变化、两个共振的相对移动和电流相位关系。用全波结果比较单一绕流路径解释与双谐振耦合解释。若两者都能拟合同一条曲线，优先选两者预测分歧最大的下一次扰动。\n\n### 第二组 · 跨结构检验\n\n保留寄生耦合贴片整族作盲测。调整间隙和寄生片长度，追踪寄生片电流占比、相对相位和双峰间距。检验从开槽结构学到的耦合描述能否预测未见结构的响应。若需重新标定，单列少样本迁移结果。\n\n再用印刷单极子或 PIFA 检验地板回流的作用。改变短路位置或辐射臂长度，记录地板电流与方向图。若地板、净空或馈电规范变化，独立建立基线。现有 12×12 像素样本用于比较不同编码的搜索能力。\n\n### 从证据到生成\n\n每个样本保存几何、材料、端口参考面、复阻抗、复表面电流、远场、辐射效率及网格版本。以端口相位为基准，在公共观测面比较场。跨拓扑时比较区域电流、远场相关性和扰动响应，近简并模式按子空间跟踪。\n\n设置仅用性能、加入场信息、加入扰动监督三组。按结构族分割数据，检查共振移动方向命中率和频移误差。只有通过未见扰动验证的规律才转成生成操作，例如在指定区域改变耦合间隙。用等幅随机编辑和低敏感区编辑作对照。\n\n### 两条证据链\n\n机理发现要看等性能结构的响应差异能否复现。性能拓展要看相同包络、地板、材料、馈电和制造规则下，包含目标频点的连续 −10 dB 分数带宽与固定频带最低辐射效率能否共同提供新权衡。预先冻结方向图约束。多频任务另报各频带覆盖，不能跨越失配区计算连续带宽。\n\n先在相同设计域比较等预算算法，再开放新结构族，分别报告搜索收益和设计域变化。若只找到等性能新路径，计入机理库。若只看到指标增长，暂不归因于特定机理。\n",
+  "F1 · 如何沿天线前沿追踪结构变化\n\nKoziel 与 Bekasiewicz · [期刊原文](https://doi.org/10.1002/mmce.21190) · 已核对摘要与书目，待全文核对章节和案例。\n\n### 技术分类与代表工作\n\n将多目标任务拆成一系列带约束的单目标问题，沿权衡方向改变要求，用邻近解启动下一次求解。局部代理缩小拟合范围，多保真校正利用不同精度的响应。需要分别记录节约了多少次求解以及走过哪些前沿区段。\n\n综述引文中的 [2016 年逐点识别与局部代理研究](https://doi.org/10.1109/TAP.2016.2550034) 提供天线实例。延伸阅读包括[区域分割](https://doi.org/10.1049/iet-map.2017.0635)和[多保真约束建模](https://doi.org/10.1049/iet-map.2018.5184)，用于比较局部模型的覆盖范围与精度成本。\n\n### 本课题的空白与检验\n\n连续追踪会不会漏掉另一条电流路径？从带宽端和效率端分别出发，补充独立多起点搜索。若两条轨迹在同一性能区间对应不同场分布，先排查网格误差和模态编号交换，再交给 F4 做等性能配对。轨迹跳变本身不足以证明模态切换。\n",
+  "F2 · 哪些结构值得再做一次全波仿真\n\nChugh 等 · [期刊原文](https://doi.org/10.1007/s00500-017-2965-0) · [作者存档全文](https://jyx.jyu.fi/bitstream/handle/123456789/63792/asurveyonhandlingcomputationallyexpensive.pdf?sequence=1) · 全文研读，章节与引文编号依存档稿。\n\n### 先决定近似什么 · §3.1、§3.7、§5\n\n综述整理了 2008—2016 年的 45 种算法。问题近似改变求解模型，例如减少数值计算量。函数近似直接预测昂贵的目标或约束。适应度近似估计选择时需要的优劣关系。三者分别可能丢失局部场、误判约束或排错候选顺序。后面三种风险是我们对天线任务的推演。\n\n### 再决定何时纠错 · §3.2—3.6、图 3\n\n函数近似最常见。单模型分 Kriging 与其他模型，多模型可选择或组合预测。固定代数后更新适合安排批量计算，自适应更新依赖误差或搜索状态。读算法时分开核对模型如何参与搜索、哪些点调用真值、哪些旧点保留，以及训练开销如何增长。\n\n### 代表论文与进展 · 表 1、表 2\n\nKnowles 的 ParEGO [71] 以标量化处理多个目标，适合作为早期基线。Zhang 等的 MOEA/D-EGO [148] 把高斯过程与分解搜索结合，可沿多个权衡方向提出候选。[Chugh 等的 K-RVEA](https://doi.org/10.1109/TEVC.2016.2622301) [18] 结合参考向量、角度惩罚距离与不确定性，在收敛和覆盖之间调整更新策略，同时限制训练档案规模。\n\n### 证据的边界 · §4.1—4.4\n\n作者建议先按目标维数、决策维数和真值预算选算法。表 2 中仅两种算法在超过 30 个变量的任务上测试，仅六种考虑变量上下界之外的约束。这个统计限于该综述样本。直接移植到高维拓扑和细缝制造约束仍需实测。\n\n### 本课题的空白与检验\n\n一个代理可能准确预测带宽，却把相反的共振移动方向平均掉。用同一批初始样本分别运行性能改进采样、预测不确定性采样和机理假设分歧采样。第三组专门选择两个解释给出相反频移预测的局部编辑。把成对全波计算都计入预算。\n\n同时记录达到指定 HV 所需成本、不可制造率和盲测频移方向命中率。若只提高解释准确率，将其作为机理发现收益。若也改善前沿，再用 F3 验证。\n",
+  "F3 · 如何判断前沿真的拓展了\n\nShang 等 · [期刊原文](https://doi.org/10.1109/TEVC.2020.3013290) · 已核对摘要与书目，待全文核对章节和案例。\n\n### 技术分类与代表工作\n\n摘要涵盖超体积计算、固定解数下的最优分布、子集选择、以 HV 驱动的优化算法以及指标扩展。计算关心怎样求覆盖量，最优分布关心点应放在哪里，子集选择关心已有候选中保留哪些。三者对实验设计的影响不同。\n\n综述引用的 [Ishibuchi 等参考点研究](https://doi.org/10.1162/evco_a_00226) 讨论公平比较。后续独立工作 [Daulton 等的噪声多目标贝叶斯优化](https://proceedings.neurips.cc/paper/2021/hash/11704817e347269b7254e744b5e22dac-Abstract.html) 将带噪改进量用于并行选点。预测改进仍须实算核实。\n\n### 本课题的空白与检验\n\n固定目标方向、归一化范围和共同参考点。比较相同全波预算下各自的 HV，再算新解与历史档案合并后的净增量。重复种子并更换预设参考点，标出排名是否改变。对新增部分逐点复核网格、效率与制造公差。\n\n给每个点附上经干预验证的机理标签。删除某个解族后重算覆盖量，可评估该族独有的覆盖区域。不同族共享贡献，不能将删除效应简单相加，也不能据此认定电磁因果关系。零增量解仍可进入 F4。\n",
+  "F4 · 性能相同的天线能否依靠不同机理工作\n\nTanabe 与 Ishibuchi · [期刊原文](https://doi.org/10.1109/TEVC.2019.2909744) · [作者全文](https://arxiv.org/abs/2009.13347) · 全文研读，章节与引文编号依作者稿。\n\n### 等价解的边界 · §II 定义 1—2\n\n不同决策向量的目标向量相距不超过容差 δ，可被视为等价。δ 放宽后可能包含受支配解。这里的多模态指不同的优化解族，与单个天线支持多个电磁模式分属两个概念。\n\n### 四条技术路线 · §III 表 I\n\n表 I 汇集 18 种方法。支配排序路线中，Liang 等的 DN-NSGA-II [24] 在决策空间衡量拥挤程度。分解路线中，Tanabe 与 Ishibuchi 的 MOEA/D-AD [36] 允许同一权衡方向保留多个解，用邻域关系决定竞争，仍需设定邻域参数。\n\n集合路线中，Ulrich 等的 DIOP [22] 同时维护前沿档案与交付解集，在目标质量和决策多样性之间加权。后处理路线 [17] 先获得权衡点，再补找等价设计。前者适合持续保留多解，后者便于从现有天线档案启动，但初始前沿遗漏的区段很难靠局部补搜恢复。\n\n### 研究进展与缺口 · §IV 表 II、§V 表 III 与图 4\n\n作者把测试问题、解族分布和评价指标分别梳理。图 4 在 SYM-PART1 上用 5000 个参考解比较两组结果。A1 的 IGDX 为 15.92，A2 为 0.25，按决策空间距离选 A2。目标空间 IGD 分别为 0.06 和 0.81，排序反转。该例是基准问题演示，未提供天线性能数据。\n\n真实天线通常缺少完整的等价解集。参数维数和编码也可能不同。直接比较像素距离会把几何差异误读为物理差异。应公开容差、档案容量和评估预算，并分别报告目标覆盖与解族覆盖。\n\n### 本课题的空白与检验\n\n按带宽和效率各自的数值误差与工程容差配对，再排除平移、镜像和重新网格化造成的重复。对候选比较相位对齐后的复远场、回流区域和模态子空间。场差异只用于提名。\n\n随后分别编辑预测敏感区与对照区，比较两种结构的频移、效率及方向图变化。盲测中稳定出现不同响应才保留为不同机理候选。把可重复的编辑送回 F1 追踪相邻权衡区，检验它能否带来新增覆盖。\n"
+];
+  function study(){
+    const n=Number(location.hash.slice(-1))||0;
+    const [title,...blocks]=frontNotes[n].trim().split(/\n+/);
+    const tabs=['研究对象','F1 前沿追踪','F2 仿真预算','F3 超体积','F4 等性能多解'];
+    const inline=s=>escape(s).replace(/\[([^\]]+)\]\((https:\/\/[^)]+)\)/g,'<a href="$2" target="_blank" rel="noopener">$1 ↗</a>');
+    return `<section class="panel guide"><div class="panel-heading"><h2>机理发现与前沿拓展</h2><a class="button" href="#pareto">回到帕累托专题</a></div>
+    <nav class="inline-actions">${tabs.map((label,i)=>`<a class="button ${i===n?'primary':''}" href="#${i?'front-'+i:'objects'}">${label}</a>`).join('')}</nav>
+    <article style="max-width:48rem;line-height:1.85;overflow-wrap:anywhere"><h3>${escape(title)}</h3>
+    ${blocks.map(s=>s.startsWith('### ')?`<h3>${inline(s.slice(4))}</h3>`:`<p>${inline(s)}</p>`).join('')}</article>
+    <div class="inline-actions"><a class="button" href="#thesis-${[1,4,1,4,5][n]}">对应论文阶段</a><a class="button" href="#surveys">原五篇综述</a><a class="button primary" href="#${n===4?'objects':'front-'+(n+1)}">${tabs[(n+1)%5]} →</a></div></section>`;
+  }
   function pareto(index) {
     const list=project.mappings.filter(m=>/^pf[0-3]$/.test(m.reviewId));
     return `<section class="panel guide"><div class="panel-heading"><h2>帕累托前沿与性能边界</h2><a href="#thesis-4" class="button">回到阶段四</a></div>
@@ -3729,11 +3749,11 @@ dialog::backdrop { background: #162a23a6; }
     <h3>新结构让前沿扩大了吗？</h3><div class="inline-actions" id="choices">${[['same','等性能异构'],['worse','被已有解支配'],['better','新增覆盖']].map(([v,l])=>`<button type="button" class="button" data-front="${v}" aria-pressed="${v==='better'}">${l}</button>`).join('')}</div>
     <div id="front-demo" aria-live="polite">${frontExample('better')}</div>
     <p class="panel-note">联合增益 = HV(基线 ∪ 新解) − HV(基线)。它衡量对已有档案的补充。比较方法本身还需在等预算下报告各自的 HV，并检查参考点敏感性。</p>
-    <h3>四篇专题综述</h3><p>据摘要、期刊书目和可核对的参考文献整理。年份采用卷期年，实验建议是本项目判断。</p>
+    <h3>四篇专题综述</h3><p>F2、F4 已研读全文。F1、F3 依据摘要与书目整理。年份采用卷期年，实验建议是本项目判断。</p>
     <div class="guide-grid">${list.map(m=>{
        const r=index.reviews.get(m.reviewId);
        const cited=project.milestones.filter(w=>w.reviewIds.includes(r.id));
-       return `<section><small>专题 ${Number(r.id.slice(-1))+1} · ${escape(r.year)}</small><h4>${escape(m.observation)}</h4><p>${sourceLink(r.url,r.title)}</p><small>${escape(r.authors)} · ${escape(r.summary)}</small><p>${escape(m.finding)}</p><p><b>用于本课题　</b>${escape(m.note)}</p><details><summary>已核对的原始引文（${cited.length}）</summary>${cited.map(w=>`<p>${reading(w.reviewIds[0],index)}</p>`).join('')}</details></section>`;
+       return `<section><small>专题 ${Number(r.id.slice(-1))+1} · ${escape(r.year)}</small><h4>${escape(m.observation)}</h4><a class="button" href="#front-${Number(r.id.slice(-1))+1}">${["pf1","pf3"].includes(r.id)?"全文研读":"摘要与书目"} →</a><p>${sourceLink(r.url,r.title)}</p><small>${escape(r.authors)} · ${escape(r.summary)}</small><p>${escape(m.finding)}</p><p><b>用于本课题　</b>${escape(m.note)}</p><details><summary>已核对的原始引文（${cited.length}）</summary>${cited.map(w=>`<p>${reading(w.reviewIds[0],index)}</p>`).join('')}</details></section>`;
     }).join('')}</div>
     <h3>十项原始研究</h3><p>点击题名直达原文。标有专题序号的论文按 DOI 与综述书目匹配，独立补查的论文另列来源。</p>
     ${project.milestones.filter(m=>/^pm\d+$/.test(m.id)).sort((a,b)=>dateCompare(a.date,b.date)).map(m=>`<article class="guide-work"><strong>${escape(m.date)}</strong><div><h4>${escape(m.title)}</h4><p>${escape(m.description)} ${escape(m.magnitude)}</p>${sourceLink(m.url,index.reviews.get(m.reviewIds[0])?.title||m.title)}<small>${escape(m.sourceLocator)}</small></div></article>`).join('')}

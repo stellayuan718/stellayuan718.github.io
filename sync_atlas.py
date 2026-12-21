@@ -17,3 +17,14 @@ start = html.index(marker) + len(marker)
 _, length = json.JSONDecoder().raw_decode(html[start:])
 snapshot = json.dumps(data, indent=2, ensure_ascii=False).replace("<", r"\u003c")
 page.write_text(html[:start] + snapshot + html[start+length:], encoding="utf8")
+
+# Keep the shared reading guide separate from user-editable browser records.
+notes = (root / "PARETO.md").read_text(encoding="utf8").split("\n## ")[1:]
+if len(notes) != 5:
+    raise ValueError("Expected research object and four review sections")
+marker = "const frontNotes = "
+html = page.read_text(encoding="utf8")
+start = html.index(marker) + len(marker)
+_, length = json.JSONDecoder().raw_decode(html[start:])
+snapshot = json.dumps(notes, ensure_ascii=False, indent=2).replace("<", r"\u003c")
+page.write_text(html[:start] + snapshot + html[start+length:], encoding="utf8")
